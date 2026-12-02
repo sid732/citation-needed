@@ -7,7 +7,9 @@ license-files = ["LICENSE"]
 readme = "README.md"
 authors = [{ name = "Siddharth Nashikkar" }]
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "langchain-core>=1.8.5",
+]
 
 [project.scripts]
 citation-needed = "citation_needed.cli:main"
@@ -24,6 +26,7 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["SIM905"]
 
 [tool.mypy]
 strict = true
@@ -35,6 +38,7 @@ addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importli
 
 [dependency-groups]
 dev = [
+    "langgraph>=1.2.25",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.6",

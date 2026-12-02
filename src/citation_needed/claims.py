@@ -1,0 +1,493 @@
+"""Find the checkable claims in a piece of text.
+
+A claim is a value that can be matched without a model: a number, an amount of money, a
+percentage, a date, a code or identifier, a quoted string, or a proper name. Each claim
+carries its normalized value and the words around it, which matching uses as anchors.
+"""
+
+import re
+from collections.abc import Iterable
+from dataclasses import dataclass, field
+from datetime import date
+from decimal import Decimal
+from enum import StrEnum
+from typing import Self
+
+from citation_needed.text import (
+    STOPWORDS,
+    at_sentence_start,
+    bare,
+    folded,
+    sentence_bounds,
+    stem,
+    words,
+)
+
+
+class Kind(StrEnum):
+    MONEY = "money"
+    PERCENT = "percent"
+    QUANTITY = "quantity"
+    DATE = "date"
+    CODE = "code"
+    QUOTE = "quote"
+    NAME = "name"
+
+
+@dataclass(frozen=True, slots=True)
+class DateValue:
+    year: int | None
+    month: int | None = None
+    day: int | None = None
+
+    def __str__(self) -> str:
+        text = "----" if self.year is None else f"{self.year:04d}"
+        if self.month is not None:
+            text += f"-{self.month:02d}"
+            if self.day is not None:
+                text += f"-{self.day:02d}"
+        return text
+
+    @property
+    def parts(self) -> tuple[int | None, int | None, int | None]:
+        return (self.year, self.month, self.day)
+
+    def covers(self, other: "DateValue") -> bool:
+        """True if this date states everything other states, and agrees with it."""
+        return all(b is None or a == b for a, b in zip(self.parts, other.parts, strict=True))
+
+    def as_date(self) -> date | None:
+        if self.year is None or self.month is None or self.day is None:
+            return None
+        return date(self.year, self.month, self.day)
+
+
+Value = Decimal | DateValue | str
+
+
+@dataclass(frozen=True, slots=True)
+class Claim:
+    kind: Kind
+    value: Value
+    text: str
+    start: int
+    end: int
+    unit: str | None = None
+    number: Decimal | None = None
+    written_unit: str | None = None
+    context: frozenset[str] = field(default=frozenset(), compare=False)
+    snippet: str = field(default="", compare=False)
+
+
+@dataclass(frozen=True, slots=True)
+class Vocabulary:
+    """Which words a corpus writes in lowercase, and which it capitalizes mid-sentence.
+
+    A capitalized word that never shows up in lowercase is probably a name.
+    """
+
+    lower: frozenset[str] = frozenset()
+    capitalized: frozenset[str] = frozenset()
+
+    @classmethod
+    def build(cls, texts: Iterable[str]) -> Self:
+        lower: set[str] = set()
+        capitalized: set[str] = set()
+        for text in texts:
+            for start, _, word in words(text):
+                if word.islower():
+                    lower.add(word)
+                    lower.add(stem(word))
+                elif word[0].isupper() and not at_sentence_start(text, start):
+                    capitalized.add(bare(word).lower())
+        return cls(frozenset(lower), frozenset(capitalized))
+
+
+_MONTHS = {
+    name: number
+    for number, names in enumerate(
+        [
+            ("jan", "january"),
+            ("feb", "february"),
+            ("mar", "march"),
+            ("apr", "april"),
+            ("may",),
+            ("jun", "june"),
+            ("jul", "july"),
+            ("aug", "august"),
+            ("sep", "sept", "september"),
+            ("oct", "october"),
+            ("nov", "november"),
+            ("dec", "december"),
+        ],
+        start=1,
+    )
+    for name in names
+}
+_MONTH = (
+    r"(?P<mon>Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?"
+    r"|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?"
+)
+_DAY = r"(?P<d>\d{1,2})(?:st|nd|rd|th)?"
+_DATE_PATTERNS = [
+    re.compile(
+        r"\b(?P<y>\d{4})-(?P<m>\d{2})-(?P<d>\d{2})"
+        r"(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?(?![\w-])"
+    ),
+    re.compile(r"\b(?P<m>\d{1,2})/(?P<d>\d{1,2})/(?P<y>\d{4}|\d{2})\b"),
+    re.compile(rf"\b{_MONTH}\s+{_DAY},?\s+(?P<y>\d{{4}})\b"),
+    re.compile(rf"\b{_DAY}\s+{_MONTH},?\s+(?P<y>\d{{4}})\b"),
+    re.compile(rf"\b{_MONTH},?\s+(?P<y>\d{{4}})\b"),
+    re.compile(rf"\b{_MONTH}\s+{_DAY}\b(?!,?\s*\d)"),
+    re.compile(r"\b(?P<y>\d{4})-(?P<m>\d{2})\b(?!-)"),
+]
+
+_QUOTE = re.compile(r'"([^"\n]{3,400})"|“([^”\n]{3,400})”')
+_KNOWN_TERMS = frozenset(
+    {"ICD-9", "ICD-10", "ICD-10-CM", "ICD-10-PCS", "COVID-19", "SARS-COV-2", "UTF-8", "B2B"}
+)
+_LETTER_CODES = [
+    re.compile(r"\b[A-TV-Z]\d[0-9AB]\.[0-9A-TV-Z]{1,4}\b"),
+    re.compile(r"\b[A-Z0-9]+(?:-[A-Z0-9]+)+\b"),
+    re.compile(r"\b[A-Z]{1,4}\d{5,}\b"),
+    re.compile(r"\b[A-V]\d{4}\b"),
+]
+_CUE = re.compile(r"\b(?:ICD(?:-10(?:-CM)?)?|diagnos[ie]s|dx|CPT|HCPCS|LOINC|codes?)\b", re.I)
+_CUED_CODES = [
+    re.compile(r"\b[A-TV-Z]\d[0-9AB]\b"),
+    re.compile(r"\b\d{4}[0-9FTU]\b"),
+    re.compile(r"\b\d{1,5}-\d\b"),
+]
+_DIGIT_GROUPS = re.compile(r"\b\d{2,}(?:-\d{2,}){2,}\b")
+
+_NUMBER = re.compile(r"(?<![\w.,/])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?!\.?\d|,\d{3})")
+_ONES = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+_TEENS = ["ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen"]
+_TEENS += ["sixteen", "seventeen", "eighteen", "nineteen"]
+_TENS = ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+_WORD_VALUES = {w: i for i, w in enumerate(_ONES, start=1)}
+_WORD_VALUES.update({w: i for i, w in enumerate(_TEENS, start=10)})
+_WORD_VALUES.update({w: i * 10 for i, w in enumerate(_TENS, start=2)})
+_NUMBER_WORD = re.compile(
+    rf"\b({'|'.join(_TENS + _TEENS + _ONES[1:])})(?:[- ]({'|'.join(_ONES)}))?\b", re.I
+)
+
+_PERCENT = re.compile(r"\s?(?:%|-?percent\b|per cent\b|pct\b)")
+_SCALE = re.compile(
+    r"(?:\s?(?P<word>hundred|thousand|million|billion|trillion)\b|(?P<abbr>k|K|M|MM|mn|bn|B)\b)"
+)
+_SCALES = {
+    "hundred": 100,
+    "thousand": 1_000,
+    "k": 1_000,
+    "million": 1_000_000,
+    "m": 1_000_000,
+    "mm": 1_000_000,
+    "mn": 1_000_000,
+    "billion": 1_000_000_000,
+    "b": 1_000_000_000,
+    "bn": 1_000_000_000,
+    "trillion": 1_000_000_000_000,
+}
+_CURRENCY_AFTER = re.compile(r"\s?(?:dollars?|USD)\b")
+_CURRENCY_BEFORE = re.compile(r"(?:US\$|\$|USD\s?|€|£)\s?$")
+_CURRENCIES = {"$": "USD", "US$": "USD", "USD": "USD", "€": "EUR", "£": "GBP"}
+_ATTACHED_UNIT = re.compile(r"-?([A-Za-zµμ]{1,8}(?:/[A-Za-z0-9.]+)?)\b")
+_SPACED_UNIT = re.compile(r"[ -]([A-Za-zµμ]+(?:/[A-Za-z0-9.]+)?)(?:\s+([A-Za-z]+))?")
+_LIST_MARKER = re.compile(r"[.)]\s")
+
+_DURATIONS = {
+    "second": ("second", 1),
+    "sec": ("second", 1),
+    "minute": ("minute", 1),
+    "min": ("minute", 1),
+    "hour": ("hour", 1),
+    "hr": ("hour", 1),
+    "day": ("day", 1),
+    "week": ("day", 7),
+    "wk": ("day", 7),
+    "month": ("month", 1),
+    "mo": ("month", 1),
+    "year": ("month", 12),
+    "yr": ("month", 12),
+}
+_UNIT_ABBREVIATIONS = frozenset(
+    "mg mcg g kg lb ml l dl iu mmhg cm mm m km bpm hz kb mb gb tb ms mg/dl mg/kg kg/m2".split()
+)
+_ORDINALS = frozenset({"st", "nd", "rd", "th"})
+
+_COMMON_CAPITALIZED = frozenset(
+    """
+    i dear sincerely regards re subject thank thanks please hello hi yes no ok note summary
+    mr mrs ms dr prof st jr sr am pm q1 q2 q3 q4 monday tuesday wednesday thursday friday
+    saturday sunday
+    """.split()
+) | frozenset(_MONTHS)
+
+_WINDOW = 8
+
+
+class _Scan:
+    def __init__(self, text: str) -> None:
+        self.text = text
+        self.taken = bytearray(len(text))
+        self.found: list[Claim] = []
+
+    def free(self, start: int, end: int) -> bool:
+        return not any(self.taken[start:end])
+
+    def take(self, start: int, end: int) -> None:
+        self.taken[start:end] = b"\x01" * (end - start)
+
+    def add(self, kind: Kind, value: Value, start: int, end: int, **extra: object) -> None:
+        self.take(start, end)
+        self.found.append(
+            Claim(
+                kind=kind,
+                value=value,
+                text=self.text[start:end],
+                start=start,
+                end=end,
+                context=_context(self.text, start, end),
+                snippet=_snippet(self.text, start, end),
+                **extra,  # type: ignore[arg-type]
+            )
+        )
+
+
+def extract_claims(text: str, vocab: Vocabulary | None = None) -> list[Claim]:
+    """Every claim in text, in order. Pass a vocabulary built from the whole run for names."""
+    scan = _Scan(text)
+    _quotes(scan)
+    _dates(scan)
+    _letter_codes(scan)
+    _digit_codes(scan)
+    _numbers(scan)
+    _names(scan, vocab or Vocabulary.build([text]))
+    return sorted(scan.found, key=lambda c: c.start)
+
+
+def _quotes(scan: _Scan) -> None:
+    for m in _QUOTE.finditer(scan.text):
+        inner = m.group(1) or m.group(2)
+        value = folded(inner).strip(" .,;:")
+        if len(value) >= 12 and len(value.split()) >= 3:
+            scan.add(Kind.QUOTE, value, m.start(), m.end())
+
+
+def _letter_codes(scan: _Scan) -> None:
+    for pattern in _LETTER_CODES:
+        for m in pattern.finditer(scan.text):
+            code = m.group()
+            if not scan.free(m.start(), m.end()):
+                continue
+            if code.upper() in _KNOWN_TERMS:
+                scan.take(m.start(), m.end())
+                continue
+            if "-" in code and not (
+                len(code) >= 5 and any(c.isdigit() for c in code) and any(c.isalpha() for c in code)
+            ):
+                continue
+            scan.add(Kind.CODE, code.replace(".", "").upper(), m.start(), m.end())
+
+
+def _dates(scan: _Scan) -> None:
+    for pattern in _DATE_PATTERNS:
+        for m in pattern.finditer(scan.text):
+            if not scan.free(m.start(), m.end()):
+                continue
+            value = _date_value(m)
+            if value is not None:
+                scan.add(Kind.DATE, value, m.start(), m.end())
+
+
+def _date_value(m: re.Match[str]) -> DateValue | None:
+    groups = m.groupdict()
+    year = int(groups["y"]) if groups.get("y") else None
+    if year is not None and year < 100:
+        year += 2000 if year < 70 else 1900
+    if groups.get("mon"):
+        month: int | None = _MONTHS[groups["mon"].lower().rstrip(".")]
+    else:
+        month = int(groups["m"]) if groups.get("m") else None
+    day = int(groups["d"]) if groups.get("d") else None
+    if year is not None and not 1800 <= year <= 2200:
+        return None
+    if month is not None and not 1 <= month <= 12:
+        return None
+    if day is not None:
+        try:
+            date(year or 2000, month or 1, day)
+        except ValueError:
+            return None
+    return DateValue(year, month, day)
+
+
+def _digit_codes(scan: _Scan) -> None:
+    text = scan.text
+    for m in _DIGIT_GROUPS.finditer(text):
+        if scan.free(m.start(), m.end()):
+            scan.add(Kind.CODE, m.group(), m.start(), m.end())
+    for pattern in _CUED_CODES:
+        for m in pattern.finditer(text):
+            if scan.free(m.start(), m.end()) and _CUE.search(
+                text[max(0, m.start() - 40) : m.start()]
+            ):
+                scan.add(Kind.CODE, m.group().upper(), m.start(), m.end())
+
+
+def _numbers(scan: _Scan) -> None:
+    text = scan.text
+    for m in _NUMBER.finditer(text):
+        start, end = m.span()
+        if not scan.free(start, end) or _is_list_marker(text, start, end):
+            continue
+        number = Decimal(m.group(1).replace(",", "") + (m.group(2) or ""))
+        plain_year = m.group(2) is None and "," not in m.group(1) and len(m.group(1)) == 4
+        _number_claim(scan, number, start, end, plain_year and 1800 <= number <= 2200)
+    for m in _NUMBER_WORD.finditer(text):
+        start, end = m.span()
+        if not scan.free(start, end):
+            continue
+        tens, ones = m.group(1).lower(), (m.group(2) or "").lower()
+        if ones and tens not in _TENS:
+            continue
+        number = Decimal(_WORD_VALUES[tens] + _WORD_VALUES.get(ones, 0))
+        _number_claim(scan, number, start, end, False, needs_unit=True)
+
+
+def _is_list_marker(text: str, start: int, end: int) -> bool:
+    line_start = text.rfind("\n", 0, start) + 1
+    return not text[line_start:start].strip() and bool(_LIST_MARKER.match(text, end))
+
+
+def _number_claim(
+    scan: _Scan, number: Decimal, start: int, end: int, year: bool, needs_unit: bool = False
+) -> None:
+    text = scan.text
+    before = _CURRENCY_BEFORE.search(text[max(0, start - 5) : start])
+    currency = _CURRENCIES[before.group().strip()] if before else None
+    if before:
+        start -= len(before.group())
+
+    if not currency and (pm := _PERCENT.match(text, end)):
+        scan.add(Kind.PERCENT, number, start, pm.end(), number=number)
+        return
+
+    amount = number
+    if sm := _SCALE.match(text, end):
+        abbr = sm.group("abbr")
+        if sm.group("word") or currency or abbr in ("M", "B", "bn", "mn", "MM"):
+            scale = (sm.group("word") or abbr).lower()
+            amount = number * _SCALES[scale]
+            end = sm.end()
+
+    if not currency and (cm := _CURRENCY_AFTER.match(text, end)):
+        currency, end = "USD", cm.end()
+    if currency:
+        scan.add(Kind.MONEY, amount, start, end, unit=currency, number=amount)
+        return
+
+    unit, end = _unit(text, end)
+    if unit in _ORDINALS:
+        return
+    if year and unit is None and amount == number:
+        scan.add(Kind.DATE, DateValue(int(number)), start, end)
+        return
+    if needs_unit and unit is None:
+        return
+    canonical, factor = _DURATIONS.get(unit, (unit, 1)) if unit else (None, 1)
+    scan.add(
+        Kind.QUANTITY,
+        amount * factor,
+        start,
+        end,
+        unit=canonical,
+        number=amount,
+        written_unit=unit,
+    )
+
+
+def _unit(text: str, end: int) -> tuple[str | None, int]:
+    if m := _ATTACHED_UNIT.match(text, end):
+        return stem(m.group(1)), m.end()
+    m = _SPACED_UNIT.match(text, end)
+    if not m:
+        return None, end
+    first, second = m.group(1), m.group(2)
+    if _is_known_unit(first):
+        return stem(first), m.end(1)
+    if second and _is_known_unit(second) and first.islower() and first not in STOPWORDS:
+        return stem(second), m.end(2)
+    if first[0].islower() and first not in STOPWORDS:
+        return stem(first), m.end(1)
+    return None, end
+
+
+def _is_known_unit(word: str) -> bool:
+    low = word.lower()
+    return low in _UNIT_ABBREVIATIONS or stem(low) in _DURATIONS
+
+
+def _names(scan: _Scan, vocab: Vocabulary) -> None:
+    text = scan.text
+    run: list[tuple[int, int, str]] = []
+    for start, end, word in [*words(text), (len(text) + 1, len(text) + 1, "")]:
+        is_name = bool(word) and scan.free(start, end) and _is_name_word(text, start, word, vocab)
+        joined = bool(run) and text[run[-1][1] : start] == " "
+        if is_name and (not run or joined):
+            run.append((start, end, word))
+            continue
+        if run:
+            first, last = run[0][0], run[-1][1]
+            value = " ".join(bare(w).lower() for _, _, w in run)
+            scan.add(Kind.NAME, value, first, last)
+        run = [(start, end, word)] if is_name else []
+
+
+def _is_name_word(text: str, start: int, word: str, vocab: Vocabulary) -> bool:
+    w = bare(word)
+    low = w.lower()
+    if len(w) < 2 or not w[0].isupper() or low in _COMMON_CAPITALIZED or low in STOPWORDS:
+        return False
+    if any(c.isdigit() for c in w) or (w.isupper() and len(w) <= 4):
+        return True
+    if not w.isupper() and any(c.isupper() for c in w[1:]):
+        return True
+    if low in vocab.lower or stem(low) in vocab.lower:
+        return False
+    return not at_sentence_start(text, start) or low in vocab.capitalized
+
+
+def _context(text: str, start: int, end: int) -> frozenset[str]:
+    lo, hi = sentence_bounds(text, start)
+    before: list[str] = []
+    after: list[str] = []
+    for s, e, word in words(text[lo:hi]):
+        s, e = s + lo, e + lo
+        low = word.lower()
+        if low in STOPWORDS or len(low) < 2:
+            continue
+        if e <= start:
+            before.append(stem(low))
+        elif s >= end:
+            after.append(stem(low))
+    return frozenset(before[-_WINDOW:] + after[:_WINDOW])
+
+
+def _snippet(text: str, start: int, end: int, width: int = 120) -> str:
+    lo, hi = sentence_bounds(text, start)
+    head = tail = ""
+    if hi - lo > width:
+        left = max(lo, start - (width - (end - start)) // 2)
+        right = min(hi, left + width)
+        if left > lo:
+            space = text.find(" ", left, start)
+            left = space + 1 if space >= 0 else left
+            head = "..."
+        if right < hi:
+            space = text.rfind(" ", end, right)
+            right = space if space >= 0 else right
+            tail = "..."
+        lo, hi = left, right
+    return head + " ".join(text[lo:hi].split()) + tail

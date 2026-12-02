@@ -1,0 +1,5 @@
+{"format": "citation-needed-trace", "version": 1}
+{"seq": 0, "kind": "input", "text": "{\"messages\": \"Write a board brief on Acme Robotics.\"}"}
+{"seq": 1, "kind": "tool", "node": "researcher", "step": 1, "name": "web_search", "text": "Acme Robotics reported revenue of $4.2 million in fiscal 2024, and revenue grew 13% year over year. It was founded on March 3, 2015 by Dana Whitfield."}
+{"seq": 2, "kind": "message", "node": "researcher", "step": 1, "text": "Acme Robotics had revenue of $4.2 million in 2024. Revenue grew 31% year over year. Founded by Dana Whitfield. It likely leads the market with 40% share."}
+{"seq": 3, "kind": "message", "node": "writer/draft", "step": 1, "text": "Board brief: Acme Robotics (founded 2015 by Dana Whitfeld) earned 4.2 million dollars in 2024, up 31% year over year, with 40% market share. CEO Marco Bellini expects growth to continue."}
