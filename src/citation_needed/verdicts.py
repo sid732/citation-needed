@@ -1,0 +1,181 @@
+"""Walk a trace in order and give every claim in every agent message a verdict."""
+
+import re
+from collections import Counter
+from collections.abc import Iterable
+from dataclasses import dataclass
+from enum import StrEnum
+
+from citation_needed.claims import Claim, Kind, Vocabulary, extract_claims
+from citation_needed.match import (
+    anchors,
+    change,
+    closest_wording,
+    quote_change,
+    supports,
+)
+from citation_needed.text import folded, readable, sentence_bounds, word_line
+from citation_needed.trace import Event, Trace
+
+
+class Verdict(StrEnum):
+    GROUNDED = "grounded"
+    RELAYED = "relayed"
+    MUTATED = "mutated"
+    FABRICATED = "fabricated"
+
+    @property
+    def ok(self) -> bool:
+        return self in (Verdict.GROUNDED, Verdict.RELAYED)
+
+
+@dataclass(frozen=True, slots=True)
+class Ref:
+    """A place in the trace: the event, the text around the match, and the claim if there is one."""
+
+    event: Event
+    excerpt: str
+    claim: Claim | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class ClaimCheck:
+    """The verdict on one claim in one agent message.
+
+    source: the tool result or input the value traces to. For a mutated claim, the text it
+        was changed from.
+    via: the earlier agent message the claim was copied from, if it was copied.
+    origin: for a bad claim copied from an earlier message, the message where it first appeared.
+    """
+
+    event: Event
+    claim: Claim
+    verdict: Verdict
+    source: Ref | None = None
+    via: Ref | None = None
+    origin: Ref | None = None
+    note: str = ""
+
+
+@dataclass(frozen=True, slots=True)
+class _Indexed:
+    event: Event
+    text: str
+    claims: list[Claim]
+    folded: str
+    words: str
+
+
+def check_trace(trace: Trace) -> list[ClaimCheck]:
+    texts = [readable(event.text) for event in trace]
+    vocab = Vocabulary.build(texts)
+    sources: list[_Indexed] = []
+    messages: list[_Indexed] = []
+    checks: list[ClaimCheck] = []
+    for event, text in zip(trace, texts, strict=True):
+        item = _Indexed(event, text, extract_claims(text, vocab), folded(text), word_line(text))
+        if event.is_source:
+            sources.append(item)
+            continue
+        found = [_check(claim, item, sources, messages, checks) for claim in item.claims]
+        checks.extend(found)
+        messages.append(item)
+    return checks
+
+
+def summarize(checks: Iterable[ClaimCheck]) -> Counter[Verdict]:
+    return Counter(check.verdict for check in checks)
+
+
+def _check(
+    claim: Claim,
+    item: _Indexed,
+    sources: list[_Indexed],
+    messages: list[_Indexed],
+    earlier: list[ClaimCheck],
+) -> ClaimCheck:
+    event = item.event
+    if found := _support(claim, sources):
+        return ClaimCheck(event, claim, Verdict.GROUNDED, source=found)
+
+    if previous := _relay(claim, earlier):
+        via = Ref(previous.event, previous.claim.snippet, previous.claim)
+        if previous.verdict.ok:
+            return ClaimCheck(event, claim, Verdict.RELAYED, source=previous.source, via=via)
+        return ClaimCheck(
+            event,
+            claim,
+            previous.verdict,
+            source=previous.source,
+            via=via,
+            origin=previous.origin or via,
+            note=previous.note,
+        )
+
+    if changed := _change(claim, sources + messages):
+        ref, note = changed
+        return ClaimCheck(event, claim, Verdict.MUTATED, source=ref, note=note)
+    return ClaimCheck(event, claim, Verdict.FABRICATED)
+
+
+def _support(claim: Claim, sources: list[_Indexed]) -> Ref | None:
+    if claim.kind is Kind.QUOTE:
+        for item in reversed(sources):
+            if str(claim.value) in item.folded:
+                return Ref(item.event, str(claim.value))
+        return None
+    if claim.kind is Kind.NAME:
+        for item in reversed(sources):
+            if f" {claim.value} " in item.words:
+                return Ref(item.event, _excerpt(item.text, str(claim.value)))
+        return None
+    best: tuple[int, int, Ref] | None = None
+    for item in sources:
+        for candidate in item.claims:
+            if supports(candidate, claim):
+                key = (anchors(candidate, claim), item.event.seq)
+                if best is None or key > best[:2]:
+                    best = (*key, Ref(item.event, candidate.snippet, candidate))
+    return best[2] if best else None
+
+
+def _relay(claim: Claim, earlier: list[ClaimCheck]) -> ClaimCheck | None:
+    for check in reversed(earlier):
+        if supports(check.claim, claim):
+            return check
+    return None
+
+
+def _change(claim: Claim, earlier: list[_Indexed]) -> tuple[Ref, str] | None:
+    best: tuple[tuple[int, int, int], Ref, str] | None = None
+    for item in earlier:
+        if claim.kind is Kind.QUOTE:
+            score, wording = closest_wording(str(claim.value), item.folded)
+            found = quote_change(score)
+            if found:
+                key = (round(score * 100), 1, item.event.seq)
+                if best is None or key > best[0]:
+                    best = (key, Ref(item.event, wording), found[0])
+            continue
+        for candidate in item.claims:
+            found = change(candidate, claim)
+            if not found:
+                continue
+            note, shaped = found
+            shared = anchors(candidate, claim)
+            loose = claim.kind in (Kind.CODE, Kind.NAME)
+            if not loose and shared < (1 if shaped else 2):
+                continue
+            key = (shared, int(shaped), item.event.seq)
+            if best is None or key > best[0]:
+                best = (key, Ref(item.event, candidate.snippet, candidate), note)
+    return (best[1], best[2]) if best else None
+
+
+def _excerpt(text: str, phrase: str) -> str:
+    pattern = r"\b" + r"\W+".join(re.escape(w) for w in phrase.split()) + r"\b"
+    m = re.search(pattern, text, re.IGNORECASE)
+    if not m:
+        return phrase
+    lo, hi = sentence_bounds(text, m.start())
+    return " ".join(text[lo:hi].split())[:160]

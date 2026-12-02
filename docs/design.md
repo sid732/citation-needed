@@ -1,6 +1,6 @@
 # citation-needed: design
 
-Status: draft, December 1, 2026. Nothing is built yet.
+Status: draft, December 1, 2026. Built so far: capture, the trace format, claim extraction, matching, the grounded, relayed, mutated and fabricated verdicts, and the terminal and JSON reports.
 
 ## Problem
 
@@ -20,6 +20,23 @@ Checks on the final answer (groundedness against retrieved context) can tell you
 - It works on any LangGraph graph, including subagents inside a deep-agent harness.
 - An alternate reader builds the same trace after the fact from checkpoint history (`get_state_history`), for graphs that keep messages in state.
 - The trace format is plain JSONL, so adapters for other frameworks can come later.
+- `TraceRecorder.add_source()` records text the agents read that didn't come through a tool, such as a file loaded in graph code.
+- A model reply with no text and only tool calls is skipped by default, because tool arguments are mostly search queries, not statements. Agents that answer through structured output built on tool calling need `TraceRecorder(tool_calls=True)`.
+
+### Trace format
+
+The first line is a header: `{"format": "citation-needed-trace", "version": 1}`. Every line after it is one event:
+
+| Field | Meaning |
+|---|---|
+| `seq` | Order in the run, from 0. |
+| `kind` | `input`, `tool`, `retriever` or `message`. Everything except `message` counts as a source. |
+| `node` | The node that produced it, with parent graphs joined by `/`: `writer/draft`. |
+| `step` | The LangGraph step. |
+| `name` | The tool or retriever name, or the message's `name`. |
+| `text` | The text. JSON text is read as JSON, so keys sit next to their values. |
+
+Missing fields are left out.
 
 ### Claims
 
@@ -32,7 +49,13 @@ v0.1 checks only claims with an anchor that can be matched without a model:
 - named organizations, drugs and products
 - quoted strings
 
-Extraction is deterministic: patterns plus normalization, so "$4.2 million" and "4,200,000 dollars" compare equal, and so do "13 percent" and "13%". A claim is the value, its unit and the words around it. Common values like "2" or "2024" appear everywhere, so a match needs the same value and at least one shared anchor word within a small window.
+Extraction is deterministic: patterns plus normalization, so "$4.2 million" and "4,200,000 dollars" compare equal, and so do "13 percent" and "13%", and "6 weeks" and "42 days". A claim is the value, its unit and the words around it. Common values like "2" or "2024" appear everywhere, so a match needs the same value and at least one shared anchor word within a small window. The anchor words are up to 8 words on each side, in the same sentence, minus stopwords. A shared unit counts as an anchor.
+
+Some values are rare enough that the value alone is a match, with no anchor needed: codes and identifiers, quoted strings, names, full dates, and numbers with three or more significant digits.
+
+Names are capitalized words that the run never writes in lowercase, plus acronyms and mixed-case words like "HbA1c". A capitalized word at the start of a sentence counts only if the run also capitalizes it mid-sentence. A short list of words that are capitalized for other reasons ("Dear", "Dr", month names) never counts.
+
+Values inside a quoted string are not checked separately. The quote is checked as a whole.
 
 Claims with no anchor ("the patient tried physical therapy first") are out of scope for v0.1.
 
@@ -48,6 +71,8 @@ For each claim in each agent message, the tracer looks backward through the run:
 | mutated | The nearest match in context has a different value: transposed digits, a scale or unit change, a shifted date. |
 | laundered | The source agent hedged it ("likely", "about", "may", "estimated"), and a later message drops the hedge. |
 | fabricated | No source, no relay, no computation. Reported as `[citation needed]`. |
+
+A mutated value needs a nearby claim of the same kind with the same anchors. Known slips are swapped digits, a value off by a power of ten, a changed unit, a shifted or swapped date, a date more precise than its source, one changed character in a code, a misspelled name, and a reworded quote. These need one shared anchor word. Any other different value needs two, so a new number in the same sentence isn't called a changed copy of an old one.
 
 When no exact match exists, an optional model check asks whether any source passage supports the claim in other words ("half" for 50%). Those calls are capped per run, and the report says how many claims needed one.
 
@@ -141,6 +166,8 @@ The HTML report marks each sentence of the letter with its source: the record, t
 
 - **A small local model may not finish deep-agent tasks.** Fallback: a research graph built in this repo, run through the CLI backend.
 - **False matches on common values.** The anchor-word rule handles this, and fixture tests cover it.
+- **Reworded relays lose their anchors.** "Revenue grew 13%" copied as "growth of 13%" shares no anchor word after stemming, so the copy reads as fabricated. Possible fixes are synonym pairs or the model fallback.
+- **Visibility.** A tool result counts as a source for every later message, even one from a parallel branch that never saw it.
 - **Trace size on long runs.** Store tool results once and refer to them by id.
 - **Licenses:**
   - Synthea is Apache 2.0, and its output is synthetic.
