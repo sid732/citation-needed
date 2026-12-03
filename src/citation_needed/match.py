@@ -3,7 +3,7 @@
 from decimal import Decimal
 from difflib import SequenceMatcher
 
-from citation_needed.claims import Claim, DateValue, Kind
+from citation_needed.claims import Claim, DateValue, Kind, is_measure
 
 _NUMERIC = frozenset({Kind.MONEY, Kind.PERCENT, Kind.QUANTITY})
 _QUOTE_SIMILARITY = 0.75
@@ -41,12 +41,25 @@ def same_value(source: Claim, claim: Claim) -> bool:
     if claim.kind is Kind.QUANTITY:
         if a == b and source.unit == claim.unit:
             return True
-        if claim.unit is None:
-            return claim.number == source.number
-        return source.unit is None and claim.number == source.number
+        if claim.number != source.number:
+            return False
+        if claim.unit is None or source.unit is None:
+            return True
+        return _same_thing(source, claim)
     if claim.kind is Kind.MONEY:
         return a == b and source.unit == claim.unit
     return a == b
+
+
+def _same_thing(source: Claim, claim: Claim) -> bool:
+    """For counts with different nouns after them ("1,200 hospital accounts" and "1,200
+    accounts"), true when one noun shows up next to the other value. Two units of measure
+    (weeks and months) never count as the same.
+    """
+    was, now = source.written_unit, claim.written_unit
+    if not was or not now or (is_measure(was) and is_measure(now)):
+        return False
+    return now in source.context or was in claim.context
 
 
 def supports(source: Claim, claim: Claim) -> bool:

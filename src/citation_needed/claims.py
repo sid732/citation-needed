@@ -415,16 +415,17 @@ def _unit(text: str, end: int) -> tuple[str | None, int]:
     if not m:
         return None, end
     first, second = m.group(1), m.group(2)
-    if _is_known_unit(first):
+    if is_measure(first):
         return stem(first), m.end(1)
-    if second and _is_known_unit(second) and first.islower() and first not in STOPWORDS:
+    if second and is_measure(second) and first.islower() and first not in STOPWORDS:
         return stem(second), m.end(2)
     if first[0].islower() and first not in STOPWORDS:
         return stem(first), m.end(1)
     return None, end
 
 
-def _is_known_unit(word: str) -> bool:
+def is_measure(word: str) -> bool:
+    """True for units of measure (weeks, mg, kg/m2), as opposed to counted nouns (visits)."""
     low = word.lower()
     return low in _UNIT_ABBREVIATIONS or stem(low) in _DURATIONS
 
