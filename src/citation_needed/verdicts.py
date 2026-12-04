@@ -21,12 +21,21 @@ from citation_needed.trace import Event, Trace
 class Verdict(StrEnum):
     GROUNDED = "grounded"
     RELAYED = "relayed"
+    LAUNDERED = "laundered"
     MUTATED = "mutated"
     FABRICATED = "fabricated"
 
     @property
     def ok(self) -> bool:
+        """True for claims that trace to a source."""
         return self in (Verdict.GROUNDED, Verdict.RELAYED)
+
+    @property
+    def tone(self) -> str:
+        """How reports color it: ok, warn (laundered) or bad."""
+        if self is Verdict.LAUNDERED:
+            return "warn"
+        return "ok" if self.ok else "bad"
 
 
 @dataclass(frozen=True, slots=True)
@@ -43,7 +52,7 @@ class ClaimCheck:
     """The verdict on one claim in one agent message.
 
     source: the tool result or input the value traces to. For a mutated claim, the text it
-        was changed from.
+        was changed from. For a laundered one, the hedged statement.
     via: the earlier agent message the claim was copied from, if it was copied.
     origin: for a bad claim copied from an earlier message, the message where it first appeared.
     """
@@ -96,11 +105,17 @@ def _check(
 ) -> ClaimCheck:
     event = item.event
     if found := _support(claim, sources):
+        hedge = found.claim.hedge if found.claim else None
+        if hedge and not claim.hedge:
+            return ClaimCheck(event, claim, Verdict.LAUNDERED, source=found, note=hedge)
         return ClaimCheck(event, claim, Verdict.GROUNDED, source=found)
 
     if previous := _relay(claim, earlier):
         via = Ref(previous.event, previous.claim.snippet, previous.claim)
         if previous.verdict.ok:
+            hedge = previous.claim.hedge
+            if hedge and not claim.hedge:
+                return ClaimCheck(event, claim, Verdict.LAUNDERED, source=via, via=via, note=hedge)
             return ClaimCheck(event, claim, Verdict.RELAYED, source=previous.source, via=via)
         return ClaimCheck(
             event,
@@ -129,14 +144,14 @@ def _support(claim: Claim, sources: list[_Indexed]) -> Ref | None:
             if f" {claim.value} " in item.words:
                 return Ref(item.event, _excerpt(item.text, str(claim.value)))
         return None
-    best: tuple[int, int, Ref] | None = None
+    best: tuple[tuple[bool, int, int], Ref] | None = None
     for item in sources:
         for candidate in item.claims:
             if supports(candidate, claim):
-                key = (anchors(candidate, claim), item.event.seq)
-                if best is None or key > best[:2]:
-                    best = (*key, Ref(item.event, candidate.snippet, candidate))
-    return best[2] if best else None
+                key = (not candidate.hedge, anchors(candidate, claim), item.event.seq)
+                if best is None or key > best[0]:
+                    best = (key, Ref(item.event, candidate.snippet, candidate))
+    return best[1] if best else None
 
 
 def _relay(claim: Claim, earlier: list[ClaimCheck]) -> ClaimCheck | None:

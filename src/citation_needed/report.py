@@ -7,23 +7,24 @@ from typing import Any
 
 from citation_needed.verdicts import ClaimCheck, Ref, Verdict, summarize
 
-_COLORS = {
-    Verdict.GROUNDED: "32",
-    Verdict.RELAYED: "32",
-    Verdict.MUTATED: "31",
-    Verdict.FABRICATED: "31",
-}
+_COLORS = {"ok": "32", "warn": "33", "bad": "31"}
 _INDENT = " " * 14
 
 
 def explain(check: ClaimCheck) -> str:
     source, via, origin = check.source, check.via, check.origin
-    if check.verdict is Verdict.GROUNDED and source:
+    verdict = check.verdict
+    if verdict is Verdict.GROUNDED and source:
         return f"from {source.event.label()}"
-    if check.verdict is Verdict.RELAYED and via:
+    if verdict is Verdict.RELAYED and via:
         where = f", which has it from {source.event.label()}" if source else ""
         return f"copied from {via.event.label()}{where}"
-    if check.verdict is Verdict.MUTATED and source:
+    if verdict is Verdict.LAUNDERED and source:
+        said = f'{_said(source)} with "{check.note}"'
+        if origin:
+            return f"hedge dropped in {origin.event.label()}: {said}"
+        return f"{said}, stated here as fact"
+    if verdict is Verdict.MUTATED and source:
         said = _said(source)
         if origin:
             return f"changed in {origin.event.label()}: {said} ({check.note})"
@@ -48,7 +49,7 @@ def render_text(
         for check in group:
             verdict = f"{check.verdict:<12}"
             if color:
-                verdict = f"\033[{_COLORS[check.verdict]}m{verdict}\033[0m"
+                verdict = f"\033[{_COLORS[check.verdict.tone]}m{verdict}\033[0m"
             lines.append(f"  {verdict}{check.claim.text}")
             lines.append(f"{_INDENT}{explain(check)}")
             if not check.verdict.ok and check.claim.snippet != check.claim.text:

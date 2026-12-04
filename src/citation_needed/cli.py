@@ -27,10 +27,10 @@ def main(argv: list[str] | None = None) -> int:
     check.add_argument("--json", action="store_true", help="print JSON instead of text")
     check.add_argument(
         "--fail-on",
-        default="fabricated,mutated",
+        default="fabricated,mutated,laundered",
         metavar="VERDICTS",
         help="comma-separated verdicts that make the exit code 1, or 'none' "
-        "(default: fabricated,mutated)",
+        "(default: fabricated,mutated,laundered)",
     )
 
     args = parser.parse_args(argv)

@@ -75,6 +75,7 @@ class Claim:
     unit: str | None = None
     number: Decimal | None = None
     written_unit: str | None = None
+    hedge: str | None = field(default=None, compare=False)
     context: frozenset[str] = field(default=frozenset(), compare=False)
     snippet: str = field(default="", compare=False)
 
@@ -226,6 +227,33 @@ _COMMON_CAPITALIZED = frozenset(
 
 _WINDOW = 8
 
+_VALUE_HEDGES = [
+    tuple(p.split())
+    for p in [
+        "about",
+        "around",
+        "approximately",
+        "approx",
+        "roughly",
+        "nearly",
+        "almost",
+        "circa",
+        "some",
+        "up to",
+        "as much as",
+        "as many as",
+        "an estimated",
+        "estimated",
+    ]
+]
+_CLAIM_HEDGES = frozenset(
+    """
+    likely probably possibly perhaps maybe may might could reportedly apparently allegedly
+    appears appear seems seem suggests suggest believed expected projected unconfirmed
+    unverified estimated estimate potentially presumably
+    """.split()
+)
+
 
 class _Scan:
     def __init__(self, text: str) -> None:
@@ -248,6 +276,7 @@ class _Scan:
                 text=self.text[start:end],
                 start=start,
                 end=end,
+                hedge=_hedge(self.text, start, end),
                 context=_context(self.text, start, end),
                 snippet=_snippet(self.text, start, end),
                 **extra,  # type: ignore[arg-type]
@@ -474,6 +503,24 @@ def _context(text: str, start: int, end: int) -> frozenset[str]:
         elif s >= end:
             after.append(stem(low))
     return frozenset(before[-_WINDOW:] + after[:_WINDOW])
+
+
+def _hedge(text: str, start: int, end: int) -> str | None:
+    """The hedge word that qualifies the claim, if any: "likely", "about", "estimated"."""
+    lo, hi = sentence_bounds(text, start)
+    before = [w for s, _, w in words(text[lo:start])]
+    after = [w for s, _, w in words(text[end:hi])]
+    if text[max(lo, start - 2) : start].strip() == "~":
+        return "~"
+    near = [w.lower() for w in before[-3:]]
+    for phrase in _VALUE_HEDGES:
+        n = len(phrase)
+        if any(tuple(near[i : i + n]) == phrase for i in range(len(near) - n + 1)):
+            return " ".join(phrase)
+    for word in [*before[-8:], *after[:4]]:
+        if word in _CLAIM_HEDGES:
+            return word
+    return None
 
 
 def _snippet(text: str, start: int, end: int, width: int = 120) -> str:
