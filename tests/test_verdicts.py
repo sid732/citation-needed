@@ -215,3 +215,54 @@ def test_names_are_matched_as_whole_words() -> None:
     )
     assert verdict(checks, "Raman").verdict is Verdict.GROUNDED
     assert verdict(checks, "Mass General Brigham").verdict is Verdict.FABRICATED
+
+
+def test_laundered_from_a_hedged_source() -> None:
+    checks = run(
+        ("tool", "Analysts say Acme likely holds 40% of the warehouse market."),
+        ("writer", "Acme holds 40% of the warehouse market."),
+    )
+    check = verdict(checks, "40%")
+    assert check.verdict is Verdict.LAUNDERED
+    assert check.note == "likely"
+    assert check.source is not None and check.source.event.seq == 0
+
+
+def test_hedge_kept_is_grounded() -> None:
+    checks = run(
+        ("tool", "Acme likely holds 40% of the warehouse market."),
+        ("writer", "Acme probably holds 40% of the warehouse market."),
+    )
+    assert verdict(checks, "40%").verdict is Verdict.GROUNDED
+
+
+def test_unhedged_source_wins_over_a_hedged_one() -> None:
+    checks = run(
+        ("tool", "Acme may hold 40% of the warehouse market."),
+        ("tool", "Acme holds 40% of the warehouse market, per its filing."),
+        ("writer", "Acme holds 40% of the warehouse market."),
+    )
+    assert verdict(checks, "40%").verdict is Verdict.GROUNDED
+
+
+def test_laundered_by_a_later_agent() -> None:
+    checks = run(
+        ("tool", "Acme serves about 1,200 hospital accounts."),
+        ("analyst", "Acme serves about 1,200 hospital accounts."),
+        ("writer", "Acme hospital accounts: 1,200 accounts in total."),
+    )
+    assert verdict(checks, "1,200 hospital", seq=1).verdict is Verdict.GROUNDED
+    check = verdict(checks, "1,200 accounts", seq=2)
+    assert check.verdict is Verdict.LAUNDERED
+    assert check.note == "about"
+
+
+def test_laundering_carries_to_later_copies() -> None:
+    checks = run(
+        ("tool", "Revenue was an estimated $4.2 million in 2024."),
+        ("analyst", "Revenue was $4.2 million in 2024."),
+        ("writer", "Revenue was $4.2 million last year."),
+    )
+    assert verdict(checks, "$4.2 million", seq=1).verdict is Verdict.LAUNDERED
+    later = verdict(checks, "$4.2 million", seq=2)
+    assert later.verdict is Verdict.LAUNDERED
