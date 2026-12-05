@@ -7,7 +7,7 @@ from typing import Any
 
 from citation_needed.verdicts import ClaimCheck, Ref, Verdict, summarize
 
-_COLORS = {"ok": "32", "warn": "33", "bad": "31"}
+_COLORS = {"ok": "32", "calc": "33", "warn": "33", "bad": "31"}
 _INDENT = " " * 14
 
 
@@ -19,6 +19,9 @@ def explain(check: ClaimCheck) -> str:
     if verdict is Verdict.RELAYED and via:
         where = f", which has it from {source.event.label()}" if source else ""
         return f"copied from {via.event.label()}{where}"
+    if verdict is Verdict.COMPUTED:
+        places = ", ".join(dict.fromkeys(ref.event.label() for ref in check.inputs))
+        return f"= {check.note}, from {places}"
     if verdict is Verdict.LAUNDERED and source:
         said = f'{_said(source)} with "{check.note}"'
         if origin:
@@ -100,6 +103,7 @@ def _check_dict(check: ClaimCheck) -> dict[str, Any]:
         "source": _ref_dict(check.source),
         "via": _ref_dict(check.via),
         "origin": _ref_dict(check.origin),
+        "inputs": [_ref_dict(ref) for ref in check.inputs],
     }
 
 

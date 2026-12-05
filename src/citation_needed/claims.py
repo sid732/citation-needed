@@ -75,6 +75,7 @@ class Claim:
     unit: str | None = None
     number: Decimal | None = None
     written_unit: str | None = None
+    step: Decimal | None = field(default=None, compare=False)
     hedge: str | None = field(default=None, compare=False)
     context: frozenset[str] = field(default=frozenset(), compare=False)
     snippet: str = field(default="", compare=False)
@@ -399,8 +400,9 @@ def _number_claim(
     if before:
         start -= len(before.group())
 
+    step = Decimal(1).scaleb(min(0, _exponent(number)))
     if not currency and (pm := _PERCENT.match(text, end)):
-        scan.add(Kind.PERCENT, number, start, pm.end(), number=number)
+        scan.add(Kind.PERCENT, number, start, pm.end(), number=number, step=step)
         return
 
     amount = number
@@ -409,12 +411,13 @@ def _number_claim(
         if sm.group("word") or currency or abbr in ("M", "B", "bn", "mn", "MM"):
             scale = (sm.group("word") or abbr).lower()
             amount = number * _SCALES[scale]
+            step *= _SCALES[scale]
             end = sm.end()
 
     if not currency and (cm := _CURRENCY_AFTER.match(text, end)):
         currency, end = "USD", cm.end()
     if currency:
-        scan.add(Kind.MONEY, amount, start, end, unit=currency, number=amount)
+        scan.add(Kind.MONEY, amount, start, end, unit=currency, number=amount, step=step)
         return
 
     unit, end = _unit(text, end)
@@ -434,7 +437,13 @@ def _number_claim(
         unit=canonical,
         number=amount,
         written_unit=unit,
+        step=step * factor,
     )
+
+
+def _exponent(number: Decimal) -> int:
+    exponent = number.as_tuple().exponent
+    return exponent if isinstance(exponent, int) else 0
 
 
 def _unit(text: str, end: int) -> tuple[str | None, int]:
