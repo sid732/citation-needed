@@ -15,7 +15,8 @@ def explain(check: ClaimCheck) -> str:
     source, via, origin = check.source, check.via, check.origin
     verdict = check.verdict
     if verdict is Verdict.GROUNDED and source:
-        return f"from {source.event.label()}"
+        how = " (model check)" if check.by_model else ""
+        return f"from {source.event.label()}{how}"
     if verdict is Verdict.RELAYED and via:
         where = f", which has it from {source.event.label()}" if source else ""
         return f"copied from {via.event.label()}{where}"
@@ -81,7 +82,11 @@ def _summary_line(checks: Sequence[ClaimCheck]) -> str:
     parts = ", ".join(f"{counts.get(v, 0)} {v}" for v in Verdict)
     claims = "claim" if len(checks) == 1 else "claims"
     where = "message" if messages == 1 else "messages"
-    return f"{len(checks)} {claims} in {messages} agent {where}: {parts}"
+    line = f"{len(checks)} {claims} in {messages} agent {where}: {parts}"
+    by_model = sum(c.by_model for c in checks)
+    if by_model:
+        line += f" ({by_model} found by the model check)"
+    return line
 
 
 def _said(ref: Ref) -> str:
@@ -98,6 +103,7 @@ def _check_dict(check: ClaimCheck) -> dict[str, Any]:
         "value": str(check.claim.value),
         "verdict": str(check.verdict),
         "note": check.note or None,
+        "by_model": check.by_model,
         "explanation": explain(check),
         "snippet": check.claim.snippet,
         "source": _ref_dict(check.source),
