@@ -266,3 +266,51 @@ def test_laundering_carries_to_later_copies() -> None:
     assert verdict(checks, "$4.2 million", seq=1).verdict is Verdict.LAUNDERED
     later = verdict(checks, "$4.2 million", seq=2)
     assert later.verdict is Verdict.LAUNDERED
+
+
+@pytest.mark.parametrize(
+    ("message", "claim", "formula"),
+    [
+        (
+            "Revenue grew 13% year over year.",
+            "13%",
+            "($4.52 million - $4 million) / $4 million",
+        ),
+        (
+            "Revenue across both years was $8.52 million.",
+            "$8.52 million",
+            "$4.52 million + $4 million",
+        ),
+        ("Revenue rose by $520,000.", "$520,000", "$4.52 million - $4 million"),
+    ],
+)
+def test_computed(message: str, claim: str, formula: str) -> None:
+    source = "Revenue was $4.52 million in 2024 and $4 million in 2023."
+    check = verdict(run(("tool", source), ("analyst", message)), claim)
+    assert check.verdict is Verdict.COMPUTED
+    assert check.note == formula
+    assert [ref.event.seq for ref in check.inputs] == [0, 0]
+
+
+def test_computed_needs_anchor_words() -> None:
+    checks = run(
+        ("tool", "The clinic saw 2 walk-ins and 5 referrals."),
+        ("writer", "Acme holds 40% of the warehouse market."),
+    )
+    assert verdict(checks, "40%").verdict is Verdict.FABRICATED
+
+
+def test_computed_respects_the_written_precision() -> None:
+    source = "Revenue was $4.52 million in 2024 and $4 million in 2023."
+    checks = run(("tool", source), ("analyst", "Revenue grew 13.5% last year."))
+    assert verdict(checks, "13.5%").verdict is not Verdict.COMPUTED
+
+
+def test_copy_of_a_computed_value_is_relayed() -> None:
+    source = "Revenue was $4.52 million in 2024 and $4 million in 2023."
+    checks = run(
+        ("tool", source),
+        ("analyst", "Revenue grew 13% year over year."),
+        ("writer", "Revenue grew 13% last year."),
+    )
+    assert verdict(checks, "13%", seq=2).verdict is Verdict.RELAYED

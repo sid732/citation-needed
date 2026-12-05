@@ -1,7 +1,9 @@
 """Decide whether one claim backs up another, and if not, whether it looks like a changed copy."""
 
+from collections.abc import Sequence
 from decimal import Decimal
 from difflib import SequenceMatcher
+from itertools import permutations
 
 from citation_needed.claims import Claim, DateValue, Kind, is_measure
 
@@ -179,3 +181,45 @@ def _number_change(source: Claim, claim: Claim) -> tuple[str, bool]:
 def _significant(number: Decimal) -> str:
     digits = format(abs(number), "f").replace(".", "")
     return digits.strip("0") or "0"
+
+
+def computation(claim: Claim, operands: Sequence[Claim]) -> tuple[str, Claim, Claim] | None:
+    """Two values whose sum, difference, share or percent change gives the claim's value,
+    to within the precision the claim is written at. Each value must share an anchor word
+    with the claim, so unrelated numbers that happen to add up don't count.
+    """
+    target = claim.value
+    if claim.kind not in _NUMERIC or not isinstance(target, Decimal) or not claim.step:
+        return None
+    if target == 0:
+        return None
+    tolerance = claim.step / 2
+    usable = [
+        op
+        for op in operands
+        if op.kind in (Kind.MONEY, Kind.QUANTITY)
+        and isinstance(op.value, Decimal)
+        and op.value != 0
+        and anchors(op, claim) > 0
+    ]
+    best: tuple[int, str, Claim, Claim] | None = None
+    for a, b in permutations(usable, 2):
+        if a.kind is not b.kind or a.unit != b.unit or a.value == b.value:
+            continue
+        x, y = a.value, b.value
+        assert isinstance(x, Decimal) and isinstance(y, Decimal)
+        if claim.kind is Kind.PERCENT:
+            options = [
+                (x / y * 100, f"{a.text} / {b.text}"),
+                ((x - y) / y * 100, f"({a.text} - {b.text}) / {b.text}"),
+            ]
+        elif a.kind is claim.kind and a.unit == claim.unit:
+            options = [(x + y, f"{a.text} + {b.text}"), (x - y, f"{a.text} - {b.text}")]
+        else:
+            continue
+        for value, formula in options:
+            if abs(abs(value) - target) <= tolerance:
+                score = anchors(a, claim) + anchors(b, claim)
+                if best is None or score > best[0]:
+                    best = (score, formula, a, b)
+    return best[1:] if best else None

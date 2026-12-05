@@ -27,7 +27,9 @@ def test_check_reports_problems_and_fails(capsys: pytest.CaptureFixture[str]) ->
     assert "[citation needed], first appeared in researcher [2]" in out
     assert "Marco Bellini" in out
     assert "grounded  " not in out
-    assert out.rstrip().endswith("8 grounded, 0 relayed, 0 laundered, 3 mutated, 3 fabricated")
+    assert out.rstrip().endswith(
+        "8 grounded, 0 relayed, 0 computed, 0 laundered, 3 mutated, 3 fabricated"
+    )
 
 
 def test_check_all_lists_grounded_claims(capsys: pytest.CaptureFixture[str]) -> None:

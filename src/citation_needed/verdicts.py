@@ -11,6 +11,7 @@ from citation_needed.match import (
     anchors,
     change,
     closest_wording,
+    computation,
     quote_change,
     supports,
 )
@@ -21,18 +22,21 @@ from citation_needed.trace import Event, Trace
 class Verdict(StrEnum):
     GROUNDED = "grounded"
     RELAYED = "relayed"
+    COMPUTED = "computed"
     LAUNDERED = "laundered"
     MUTATED = "mutated"
     FABRICATED = "fabricated"
 
     @property
     def ok(self) -> bool:
-        """True for claims that trace to a source."""
-        return self in (Verdict.GROUNDED, Verdict.RELAYED)
+        """True for claims that trace to a source, directly or by arithmetic."""
+        return self in (Verdict.GROUNDED, Verdict.RELAYED, Verdict.COMPUTED)
 
     @property
     def tone(self) -> str:
-        """How reports color it: ok, warn (laundered) or bad."""
+        """How reports color it: ok, calc (computed), warn (laundered) or bad."""
+        if self is Verdict.COMPUTED:
+            return "calc"
         if self is Verdict.LAUNDERED:
             return "warn"
         return "ok" if self.ok else "bad"
@@ -55,6 +59,7 @@ class ClaimCheck:
         was changed from. For a laundered one, the hedged statement.
     via: the earlier agent message the claim was copied from, if it was copied.
     origin: for a bad claim copied from an earlier message, the message where it first appeared.
+    inputs: for a computed claim, the values it was computed from.
     """
 
     event: Event
@@ -64,6 +69,7 @@ class ClaimCheck:
     via: Ref | None = None
     origin: Ref | None = None
     note: str = ""
+    inputs: tuple[Ref, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -116,7 +122,14 @@ def _check(
             hedge = previous.claim.hedge
             if hedge and not claim.hedge:
                 return ClaimCheck(event, claim, Verdict.LAUNDERED, source=via, via=via, note=hedge)
-            return ClaimCheck(event, claim, Verdict.RELAYED, source=previous.source, via=via)
+            return ClaimCheck(
+                event,
+                claim,
+                Verdict.RELAYED,
+                source=previous.source,
+                via=via,
+                inputs=previous.inputs,
+            )
         return ClaimCheck(
             event,
             claim,
@@ -126,6 +139,10 @@ def _check(
             origin=previous.origin or via,
             note=previous.note,
         )
+
+    if computed := _compute(claim, sources, earlier):
+        formula, inputs = computed
+        return ClaimCheck(event, claim, Verdict.COMPUTED, note=formula, inputs=inputs)
 
     if changed := _change(claim, sources + messages):
         ref, note = changed
@@ -159,6 +176,26 @@ def _relay(claim: Claim, earlier: list[ClaimCheck]) -> ClaimCheck | None:
         if supports(check.claim, claim):
             return check
     return None
+
+
+def _compute(
+    claim: Claim, sources: list[_Indexed], earlier: list[ClaimCheck]
+) -> tuple[str, tuple[Ref, ...]] | None:
+    where: dict[int, Event] = {}
+    operands: list[Claim] = []
+    for item in sources:
+        for c in item.claims:
+            where[id(c)] = item.event
+            operands.append(c)
+    for check in earlier:
+        if check.verdict.ok:
+            where[id(check.claim)] = check.event
+            operands.append(check.claim)
+    found = computation(claim, operands)
+    if found is None:
+        return None
+    formula, a, b = found
+    return formula, (Ref(where[id(a)], a.snippet, a), Ref(where[id(b)], b.snippet, b))
 
 
 def _change(claim: Claim, earlier: list[_Indexed]) -> tuple[Ref, str] | None:
