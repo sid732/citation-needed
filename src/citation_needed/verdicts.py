@@ -3,10 +3,11 @@
 import re
 from collections import Counter
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import StrEnum
 
 from citation_needed.claims import Claim, Kind, Vocabulary, extract_claims
+from citation_needed.judge import Judge
 from citation_needed.match import (
     anchors,
     change,
@@ -15,7 +16,16 @@ from citation_needed.match import (
     quote_change,
     supports,
 )
-from citation_needed.text import folded, readable, sentence_bounds, word_line
+from citation_needed.text import (
+    STOPWORDS,
+    folded,
+    readable,
+    sentence_bounds,
+    sentences,
+    stem,
+    word_line,
+    words,
+)
 from citation_needed.trace import Event, Trace
 
 
@@ -60,6 +70,7 @@ class ClaimCheck:
     via: the earlier agent message the claim was copied from, if it was copied.
     origin: for a bad claim copied from an earlier message, the message where it first appeared.
     inputs: for a computed claim, the values it was computed from.
+    by_model: True if the model check found the source, not exact matching.
     """
 
     event: Event
@@ -70,6 +81,7 @@ class ClaimCheck:
     origin: Ref | None = None
     note: str = ""
     inputs: tuple[Ref, ...] = ()
+    by_model: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -81,9 +93,25 @@ class _Indexed:
     words: str
 
 
-def check_trace(trace: Trace) -> list[ClaimCheck]:
+@dataclass(slots=True)
+class _Fallback:
+    judge: Judge | None
+    calls_left: int
+    passages: list[tuple[Event, str, frozenset[str]]] = field(default_factory=list)
+
+
+def check_trace(
+    trace: Trace, *, judge: Judge | None = None, max_model_calls: int = 20
+) -> list[ClaimCheck]:
+    """Give every claim in every agent message a verdict.
+
+    With a judge, claims that would be fabricated get one more look: the judge sees the
+    source sentences that share the most words with the claim and says whether any of them
+    states it. At most max_model_calls claims go to the judge per trace.
+    """
     texts = [readable(event.text) for event in trace]
     vocab = Vocabulary.build(texts)
+    fallback = _Fallback(judge, max_model_calls)
     sources: list[_Indexed] = []
     messages: list[_Indexed] = []
     checks: list[ClaimCheck] = []
@@ -91,8 +119,10 @@ def check_trace(trace: Trace) -> list[ClaimCheck]:
         item = _Indexed(event, text, extract_claims(text, vocab), folded(text), word_line(text))
         if event.is_source:
             sources.append(item)
+            if judge is not None:
+                fallback.passages.extend(_passages(event, text))
             continue
-        found = [_check(claim, item, sources, messages, checks) for claim in item.claims]
+        found = [_check(claim, item, sources, messages, checks, fallback) for claim in item.claims]
         checks.extend(found)
         messages.append(item)
     return checks
@@ -108,6 +138,7 @@ def _check(
     sources: list[_Indexed],
     messages: list[_Indexed],
     earlier: list[ClaimCheck],
+    fallback: _Fallback,
 ) -> ClaimCheck:
     event = item.event
     if found := _support(claim, sources):
@@ -147,6 +178,9 @@ def _check(
     if changed := _change(claim, sources + messages):
         ref, note = changed
         return ClaimCheck(event, claim, Verdict.MUTATED, source=ref, note=note)
+
+    if judged := _ask_model(claim, fallback):
+        return ClaimCheck(event, claim, Verdict.GROUNDED, source=judged, by_model=True)
     return ClaimCheck(event, claim, Verdict.FABRICATED)
 
 
@@ -222,6 +256,38 @@ def _change(claim: Claim, earlier: list[_Indexed]) -> tuple[Ref, str] | None:
             if best is None or key > best[0]:
                 best = (key, Ref(item.event, candidate.snippet, candidate), note)
     return (best[1], best[2]) if best else None
+
+
+def _passages(event: Event, text: str) -> list[tuple[Event, str, frozenset[str]]]:
+    found = []
+    for start, end in sentences(text):
+        sentence = " ".join(text[start:end].split())
+        if sentence:
+            found.append((event, sentence, _stems(sentence)))
+    return found
+
+
+def _ask_model(claim: Claim, fallback: _Fallback) -> Ref | None:
+    if fallback.judge is None or fallback.calls_left <= 0:
+        return None
+    wanted = _stems(claim.snippet)
+    scored = [(len(wanted & p[2]), i, p) for i, p in enumerate(fallback.passages)]
+    ranked = sorted((s for s in scored if s[0] > 0), key=lambda s: (-s[0], -s[1]))[:5]
+    if not ranked:
+        return None
+    fallback.calls_left -= 1
+    picked = [p for _, _, p in ranked]
+    index = fallback.judge(claim, [sentence for _, sentence, _ in picked])
+    if index is None:
+        return None
+    event, sentence, _ = picked[index]
+    return Ref(event, sentence)
+
+
+def _stems(text: str) -> frozenset[str]:
+    return frozenset(
+        stem(w) for _, _, w in words(text) if w.lower() not in STOPWORDS and len(w) > 1
+    )
 
 
 def _excerpt(text: str, phrase: str) -> str:

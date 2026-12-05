@@ -2,6 +2,7 @@
 
 import json
 import re
+from functools import lru_cache
 from typing import Any
 
 STOPWORDS = frozenset(
@@ -65,17 +66,26 @@ def _abbreviation_before(text: str, dot: int) -> bool:
     return text[start:dot].lower().strip("(\"'") in _ABBREVIATIONS
 
 
-def sentence_bounds(text: str, pos: int) -> tuple[int, int]:
+@lru_cache(maxsize=256)
+def sentences(text: str) -> tuple[tuple[int, int], ...]:
+    """(start, end) of every sentence in text. Line breaks also end a sentence."""
+    spans = []
     start = 0
     for m in _SENTENCE_END.finditer(text):
         dot = m.start() - 1
         if "\n" not in m.group() and text[dot] == "." and _abbreviation_before(text, dot):
             continue
-        if m.end() <= pos:
-            start = m.end()
-        elif m.start() >= pos:
-            return start, m.start()
-    return start, len(text)
+        spans.append((start, m.start()))
+        start = m.end()
+    spans.append((start, len(text)))
+    return tuple((s, e) for s, e in spans if e > s)
+
+
+def sentence_bounds(text: str, pos: int) -> tuple[int, int]:
+    for start, end in sentences(text):
+        if start <= pos < end:
+            return start, end
+    return pos, pos
 
 
 def at_sentence_start(text: str, pos: int) -> bool:

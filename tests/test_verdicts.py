@@ -1,5 +1,8 @@
+from collections.abc import Sequence
+
 import pytest
 
+from citation_needed.claims import Claim
 from citation_needed.trace import Event, EventKind, Trace
 from citation_needed.verdicts import ClaimCheck, Verdict, check_trace
 
@@ -314,3 +317,46 @@ def test_copy_of_a_computed_value_is_relayed() -> None:
         ("writer", "Revenue grew 13% last year."),
     )
     assert verdict(checks, "13%", seq=2).verdict is Verdict.RELAYED
+
+
+def test_model_check_finds_a_reworded_source() -> None:
+    asked: list[tuple[str, list[str]]] = []
+
+    def judge(claim: Claim, passages: Sequence[str]) -> int | None:
+        asked.append((claim.text, list(passages)))
+        return 0
+
+    trace = Trace.of(
+        [
+            Event(
+                0, EventKind.TOOL, "Half of the members renewed their plans in 2024.", name="search"
+            ),
+            Event(1, EventKind.MESSAGE, "In 2024, 50% of members renewed.", node="writer"),
+        ]
+    )
+    checks = check_trace(trace, judge=judge)
+    check = verdict(checks, "50%")
+    assert check.verdict is Verdict.GROUNDED and check.by_model
+    assert check.source is not None and "Half of the members" in check.source.excerpt
+    assert asked == [("50%", ["Half of the members renewed their plans in 2024."])]
+
+
+def test_model_check_is_capped_and_skips_claims_with_no_candidates() -> None:
+    calls = 0
+
+    def judge(claim: Claim, passages: Sequence[str]) -> int | None:
+        nonlocal calls
+        calls += 1
+        return None
+
+    trace = Trace.of(
+        [
+            Event(0, EventKind.TOOL, "Members renewed their plans.", name="search"),
+            Event(
+                1, EventKind.MESSAGE, "Members: 50%, 60%, 70% renewed. Zebras: 9 stripes.", node="w"
+            ),
+        ]
+    )
+    checks = check_trace(trace, judge=judge, max_model_calls=2)
+    assert calls == 2
+    assert all(c.verdict is Verdict.FABRICATED for c in checks)
