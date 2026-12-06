@@ -4,7 +4,9 @@ import argparse
 import os
 import sys
 from importlib.metadata import version
+from pathlib import Path
 
+from citation_needed.html_report import render_html
 from citation_needed.report import render_json, render_text
 from citation_needed.trace import Trace, TraceFormatError
 from citation_needed.verdicts import Verdict, check_trace
@@ -25,6 +27,7 @@ def main(argv: list[str] | None = None) -> int:
     check.add_argument("--all", action="store_true", help="also list claims that check out")
     check.add_argument("--final", action="store_true", help="only report on the last agent message")
     check.add_argument("--json", action="store_true", help="print JSON instead of text")
+    check.add_argument("--html", metavar="PATH", help="also write an HTML report to PATH")
     check.add_argument(
         "--fail-on",
         default="fabricated,mutated,laundered",
@@ -46,6 +49,9 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     checks = check_trace(trace)
+    if args.html:
+        Path(args.html).write_text(render_html(trace, checks, title=args.trace), encoding="utf-8")
+        print(f"wrote {args.html}", file=sys.stderr)
     if args.final and trace.messages:
         last = trace.messages[-1].seq
         checks = [c for c in checks if c.event.seq == last]
