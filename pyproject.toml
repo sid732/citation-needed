@@ -9,6 +9,7 @@ authors = [{ name = "Siddharth Nashikkar" }]
 requires-python = ">=3.11"
 dependencies = [
     "langchain-core>=1.8.5",
+    "langgraph>=1.2.25",
 ]
 
 [project.scripts]
@@ -38,7 +39,6 @@ addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importli
 
 [dependency-groups]
 dev = [
-    "langgraph>=1.2.25",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.6",

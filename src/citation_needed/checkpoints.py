@@ -64,3 +64,20 @@ def _event(seq: int, message: BaseMessage, node: str | None, step: int | None) -
     if isinstance(message, HumanMessage | SystemMessage):
         return Event(seq, EventKind.INPUT, text, name=message.name)
     return None
+
+
+def trace_from_messages(messages: Iterable[Any], *, skip: Iterable[str] = ()) -> Trace:
+    """A trace from a plain list of messages, in order, with no node information.
+
+    Messages whose name is in skip are left out, so a gate's own feedback never counts as
+    a source.
+    """
+    skipped = set(skip)
+    events: list[Event] = []
+    for message in messages:
+        if not isinstance(message, BaseMessage) or (message.name and message.name in skipped):
+            continue
+        event = _event(len(events), message, None, None)
+        if event is not None:
+            events.append(event)
+    return Trace(tuple(events))
