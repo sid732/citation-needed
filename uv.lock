@@ -255,22 +255,24 @@ version = "0.1.0.dev0"
 source = { editable = "." }
 dependencies = [
     { name = "langchain-core" },
+    { name = "langgraph" },
 ]
 
 [package.dev-dependencies]
 dev = [
-    { name = "langgraph" },
     { name = "mypy" },
     { name = "pytest" },
     { name = "ruff" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "langchain-core", specifier = ">=1.8.5" }]
+requires-dist = [
+    { name = "langchain-core", specifier = ">=1.8.5" },
+    { name = "langgraph", specifier = ">=1.2.25" },
+]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "langgraph", specifier = ">=1.2.25" },
     { name = "mypy", specifier = ">=2.4.1" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "ruff", specifier = ">=0.17.6" },
