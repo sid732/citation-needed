@@ -105,3 +105,12 @@ def test_to_text() -> None:
     assert to_text([{"type": "text", "text": "a"}, {"type": "tool_use", "id": "x"}]) == "a"
     assert to_text(AIMessage("hello")) == "hello"
     assert to_text({"n": 1, "doc": Document("body")}) == '{"n": 1, "doc": "body"}'
+
+
+def test_skip_tag_leaves_a_model_call_out() -> None:
+    model = GenericFakeChatModel(messages=iter([AIMessage("acme revenue 2024"), AIMessage("Hi.")]))
+    recorder = TraceRecorder()
+    config: Any = {"callbacks": [recorder]}
+    model.with_config(tags=[TraceRecorder.SKIP_TAG]).invoke("queries?", config)
+    model.invoke("answer?", config)
+    assert [e.text for e in recorder.trace.messages] == ["Hi."]
