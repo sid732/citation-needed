@@ -24,8 +24,12 @@ class TraceRecorder(BaseCallbackHandler):
     Set tool_calls=True to also record the arguments of tool calls a model makes with no
     text content. Turn it on when agents answer through structured output built on tool
     calling, so their answers are checked too.
+
+    Model calls tagged SKIP_TAG are left out, for output that states nothing, like search
+    queries: model.with_config(tags=[TraceRecorder.SKIP_TAG]).
     """
 
+    SKIP_TAG = "citation-needed:skip"
     raise_error = False
 
     def __init__(self, *, tool_calls: bool = False) -> None:
@@ -33,6 +37,7 @@ class TraceRecorder(BaseCallbackHandler):
         self.tool_calls = tool_calls
         self._events: list[Event] = []
         self._runs: dict[UUID, tuple[str | None, int | None, str | None]] = {}
+        self._skipped: set[UUID] = set()
         self._lock = threading.Lock()
 
     @property
@@ -69,6 +74,9 @@ class TraceRecorder(BaseCallbackHandler):
         metadata: dict[str, Any] | None = None,
         **kwargs: Any,
     ) -> None:
+        if self.SKIP_TAG in (tags or []):
+            self._skipped.add(run_id)
+            return
         self._start(run_id, metadata, None)
 
     def on_llm_start(
@@ -82,6 +90,9 @@ class TraceRecorder(BaseCallbackHandler):
         metadata: dict[str, Any] | None = None,
         **kwargs: Any,
     ) -> None:
+        if self.SKIP_TAG in (tags or []):
+            self._skipped.add(run_id)
+            return
         self._start(run_id, metadata, None)
 
     def on_llm_end(
@@ -93,6 +104,9 @@ class TraceRecorder(BaseCallbackHandler):
         tags: list[str] | None = None,
         **kwargs: Any,
     ) -> None:
+        if run_id in self._skipped:
+            self._skipped.discard(run_id)
+            return
         node, step, _ = self._runs.pop(run_id, (None, None, None))
         for generations in response.generations:
             for generation in generations:
@@ -107,6 +121,10 @@ class TraceRecorder(BaseCallbackHandler):
                 else:
                     text = generation.text
                 self._add(EventKind.MESSAGE, text, node=node, step=step, name=name)
+
+    def on_llm_error(self, error: BaseException, *, run_id: UUID, **kwargs: Any) -> None:
+        self._runs.pop(run_id, None)
+        self._skipped.discard(run_id)
 
     def on_tool_start(
         self,
