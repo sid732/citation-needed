@@ -82,6 +82,25 @@ def test_list_markers_are_not_claims() -> None:
     assert kinds("1. Review the chart\n2) Draft") == []
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Criterion 5 is met.",
+        "See criteria (1)-(4) above.",
+        "Criteria (1), (2) and (3) apply.",
+        "Section 2.1 and pages 4-6 cover it.",
+        "Item No. 7 and #12 shipped.",
+    ],
+)
+def test_document_labels_are_not_claims(text: str) -> None:
+    assert extract_claims(text) == []
+
+
+def test_numbers_after_a_label_still_count() -> None:
+    claims = extract_claims("Section 3 and 40% of plans, step 2 and 45 patients.")
+    assert [c.text for c in claims] == ["40%", "45 patients"]
+
+
 def test_word_numbers_need_a_unit() -> None:
     assert kinds("two of them") == []
     assert kinds("one patient") == []

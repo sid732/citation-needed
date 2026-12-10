@@ -197,6 +197,18 @@ _CURRENCIES = {"$": "USD", "US$": "USD", "USD": "USD", "€": "EUR", "£": "GBP"
 _ATTACHED_UNIT = re.compile(r"-?([A-Za-zµμ]{1,8}(?:/[A-Za-z0-9.]+)?)\b")
 _SPACED_UNIT = re.compile(r"[ -]([A-Za-zµμ]+(?:/[A-Za-z0-9.]+)?)(?:\s+([A-Za-z]+))?")
 _LIST_MARKER = re.compile(r"[.)]\s")
+# Numbers that name a part of a document ("criterion 4", "section 2.1", "No. 3") are
+# references, not facts, and are not checked.
+_LABEL_WORDS = (
+    "criterion criteria section sections step steps part parts item items page pages "
+    "chapter chapters figure fig table tables line lines rule rules appendix exhibit "
+    "paragraph question questions option options article articles"
+)
+_LABELED = re.compile(
+    rf"(?:\b(?:{'|'.join(_LABEL_WORDS.split())})\.?\s*#?|\bno\.|#)\s*\(?\d+(?:\.\d+)*\)?"
+    r"(?:\s*[-\u2013]\s*\(?\d+(?:\.\d+)*\)?|\s*(?:,|and|or)\s*\(\d+\))*",
+    re.I,
+)
 
 _DURATIONS = {
     "second": ("second", 1),
@@ -368,9 +380,12 @@ def _digit_codes(scan: _Scan) -> None:
 
 def _numbers(scan: _Scan) -> None:
     text = scan.text
+    labels = [m.span() for m in _LABELED.finditer(text)]
     for m in _NUMBER.finditer(text):
         start, end = m.span()
         if not scan.free(start, end) or _is_list_marker(text, start, end):
+            continue
+        if any(a <= start < b for a, b in labels):
             continue
         number = Decimal(m.group(1).replace(",", "") + (m.group(2) or ""))
         plain_year = m.group(2) is None and "," not in m.group(1) and len(m.group(1)) == 4
