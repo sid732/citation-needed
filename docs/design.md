@@ -1,6 +1,6 @@
 # citation-needed: design
 
-Status: draft, December 1, 2026. Built so far: capture, the trace format, claim extraction, matching, the grounded, relayed, mutated and fabricated verdicts, and the terminal and JSON reports.
+Status: draft, December 1, 2026, updated December 13. Built so far: capture, the trace format, claim extraction, matching, all six verdicts, the model check, the terminal, JSON and HTML reports, the gate, and the appeal demo.
 
 ## Problem
 
@@ -72,22 +72,29 @@ For each claim in each agent message, the tracer looks backward through the run:
 | laundered | The source agent hedged it ("likely", "about", "may", "estimated"), and a later message drops the hedge. |
 | fabricated | No source, no relay, no computation. Reported as `[citation needed]`. |
 
+The checks run in that order of preference: a source first, then a relay, then arithmetic, then a near miss. When several sources have the value, an unhedged one wins.
+
+A hedge counts only next to the claim. Value hedges ("about", "roughly", "nearly", "up to", "~") must sit within three words before the value. Claim hedges ("likely", "may", "might", "could", "estimated", "reportedly") count within eight words before or four after. "May" the month never counts.
+
+Computed values need operands that each share an anchor word with the claim. The tracer tries sums, differences, shares and percent changes of pairs, and accepts a result within half the claim's last digit.
+
 A mutated value needs a nearby claim of the same kind with the same anchors. Known slips are swapped digits, a value off by a power of ten, a changed unit, a shifted or swapped date, a date more precise than its source, one changed character in a code, a misspelled name, and a reworded quote. These need one shared anchor word. Any other different value needs two, so a new number in the same sentence isn't called a changed copy of an old one.
 
-When no exact match exists, an optional model check asks whether any source passage supports the claim in other words ("half" for 50%). Those calls are capped per run, and the report says how many claims needed one.
+When no exact match exists, an optional model check asks whether any source passage supports the claim in other words ("half" for 50%). It runs only on claims that would otherwise be fabricated. The model gets the five source sentences that share the most words with the claim and names the one that supports it, or none. Calls are capped at 20 per run by default, and the report says how many claims needed one.
 
 ### Output
 
 - **Terminal report** in the style of a linter: verdict, claim, where it first appeared, and the nearest source.
-- **HTML report:** the final text with each sentence colored green (sourced), amber (laundered or computed) or red (fabricated or mutated). Hovering a sentence shows its chain back to the tool result.
-- **JSON** for CI, with an exit code that fails on the verdicts listed in `fail_on`.
+- **HTML report:** one self-contained file. The final text has each sentence colored green (sourced or relayed), blue (computed), amber (laundered) or red (fabricated or mutated), by its worst claim. Each claim links to an entry that quotes its source, and the quote links to the source text. Earlier agent messages and the sources follow, folded.
+- **JSON** for CI, with an exit code that fails on the verdicts listed in `fail_on` (default: fabricated, mutated and laundered).
 
 ### Gate
 
 `citation_gate` runs after an agent node.
 
-- If a new claim is fabricated or mutated, the gate returns a `Command` that sends the agent back with "cite or remove" feedback, up to N retries.
-- After that, it calls `interrupt()` so a person can approve, edit or drop the claim.
+- It reads the run from the `TraceRecorder` in the graph's callbacks, or from the messages in state when there is none, and checks the agent's latest message.
+- If a claim gets a verdict in `fail_on` (default: fabricated, mutated, laundered), the gate returns a `Command` that sends the agent back with feedback: each claim, its verdict and what the source says, and "use the value your sources give, keep their hedge, or remove the claim". It does this up to `max_retries` times (default 2).
+- After that, it calls `interrupt()` with the problem claims. A person resumes with `"approve"`, `"drop"` (removes the sentences that hold them) or `{"edit": text}`. With `ask_human=False` it moves on instead.
 - With the gate off, the tracer only reports.
 
 ### OKF export (v0.2)
@@ -107,9 +114,9 @@ Grounded claims can be written as an Open Knowledge Format bundle. Each claim be
 
 A LangGraph `StateGraph` writes an appeal for a denied claim. All of its inputs are synthetic or public:
 
-- **Patient record:** Synthea FHIR R4.
-- **Denial letter:** a template.
-- **Coverage policy:** a CMS Local Coverage Determination, which is public domain.
+- **Patient record:** one Synthea FHIR R4 patient, trimmed to 32 resources. She has type 2 diabetes with kidney disease and insulin prescriptions since 2016.
+- **Denial letter:** a sample notice from a fictional Medicare Advantage plan. It denies a continuous glucose monitor and its supplies because the records "do not show that the member is insulin-treated".
+- **Coverage policy:** passages from the CMS Local Coverage Determination "Glucose Monitors" (L33822), which is public domain.
 
 | Node | Job |
 |---|---|
@@ -117,9 +124,10 @@ A LangGraph `StateGraph` writes an appeal for a denied claim. All of its inputs 
 | denial_reader | Pulls the denial reason, codes, dates and plan out of the letter. |
 | chart_agent | Finds the matching facts in the patient record. |
 | policy_agent | Finds the policy criteria that apply, using BM25 over the policy's sections. |
-| writer | Drafts the letter. |
+| writer | Drafts the letter from the other agents' reports, without the raw search results. |
+| citation_gate | Checks the letter, and sends it back or stops for a person. |
 
-The HTML report marks each sentence of the letter with its source: the record, the policy or the denial. Any sentence with no source gets `[citation needed]`.
+The HTML report marks each sentence of the letter with its source: the record, the policy or the denial. Any sentence with no source gets `[citation needed]`. Fixture tests run the whole graph with a scripted model, including a draft the gate sends back.
 
 ## Model backends
 
