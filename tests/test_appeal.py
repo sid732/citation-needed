@@ -22,7 +22,7 @@ DENIAL_REPORT = (
     "Items: E2103, 1 unit, billed $245.00. A4239, 3 units, billed $595.50.\n"
     "Reason: the records sent with this claim do not show that the member is insulin-treated "
     "or has a history of problematic hypoglycemia, so criterion 4 of L33822 is not met.\n"
-    "Deadline: December 6, 2026. Address: Appeals Unit, P.O. Box 4420, Worcester, MA 01613."
+    "Deadline: February 4, 2027. Address: Appeals Unit, P.O. Box 4420, Worcester, MA 01613."
 )
 CHART_REPORT = (
     "Humulin was first prescribed on 2016-08-15 by Dr. Margarita Abbott. Dr. Otha Roberts "
@@ -133,10 +133,14 @@ def fake_claude(tmp_path: Path, reply: dict[str, Any]) -> str:
 
 
 def test_claude_cli_model(tmp_path: Path) -> None:
-    command = fake_claude(tmp_path, {"is_error": False, "result": "Hello."})
+    usage = {"input_tokens": 3, "cache_read_input_tokens": 7, "output_tokens": 2}
+    command = fake_claude(tmp_path, {"is_error": False, "result": "Hello.", "usage": usage})
     model = ChatClaudeCLI(command=command, model="sonnet")
     reply = model.invoke([SystemMessage("Be brief."), HumanMessage("Hi")])
     assert reply.text == "Hello."
+    assert isinstance(reply, AIMessage) and reply.usage_metadata is not None
+    assert reply.usage_metadata["input_tokens"] == 10
+    assert reply.usage_metadata["output_tokens"] == 2
     call = json.loads((tmp_path / "call.json").read_text())
     assert call["stdin"] == "Hi"
     argv = call["argv"]

@@ -8,6 +8,7 @@ Writes trace.jsonl, report.html and letter.txt to the output directory.
 import argparse
 import sys
 from collections.abc import Callable
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -29,17 +30,20 @@ def run(
     *,
     judge: BaseChatModel | None = None,
     decide: Callable[[dict[str, Any]], Any] | None = None,
+    today: date | None = None,
 ) -> tuple[str, list[ClaimCheck]]:
     """Run the graph once, write the files, and return the letter and the checks.
 
     decide(payload) answers the gate when it stops for a person. By default it asks on
-    the terminal.
+    the terminal. today is the letter date, by default the current date.
     """
     model_check = ModelJudge(judge) if judge is not None else None
     recorder = TraceRecorder()
     graph = build_graph(model, checkpointer=InMemorySaver(), judge=model_check)
     config: Any = {"configurable": {"thread_id": "appeal"}, "callbacks": [recorder]}
-    state = graph.invoke({"denial": denial_notice()}, config)
+    day = today or date.today()
+    inputs = {"denial": denial_notice(), "today": f"{day:%B} {day.day}, {day.year}"}
+    state = graph.invoke(inputs, config)
     while state.get("__interrupt__"):
         payload = state["__interrupt__"][0].value
         state = graph.invoke(Command(resume=(decide or _ask)(payload)), config)

@@ -124,6 +124,7 @@ def _feedback(problems: list[ClaimCheck], key: str) -> Any:
         "Some claims in your last answer don't trace to a source:\n"
         + "\n".join(lines)
         + "\nFor each one, use the value your sources give, keep their hedge, or remove the claim."
+        + " Reply with the whole revised answer only, with no notes about the changes."
     )
     if key == "messages":
         return [HumanMessage(text, name=GATE_NAME)]

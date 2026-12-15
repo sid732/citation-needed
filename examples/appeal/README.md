@@ -25,7 +25,7 @@ The runner uses the `claude` command-line tool, signed in with your own account:
 uv run python -m examples.appeal.run --out appeal-run
 ```
 
-Options: `--model` picks the model (passed to `claude --model`), `--config-dir` sets `CLAUDE_CONFIG_DIR`, and `--judge MODEL` turns on the model check. A run makes about 12 model calls, more when the gate sends the writer back.
+Options: `--model` picks the model (passed to `claude --model`), `--config-dir` sets `CLAUDE_CONFIG_DIR`, and `--judge MODEL` turns on the model check. A run makes about 12 model calls, more when the gate sends the writer back. The letter is dated the day you run it; `run(today=...)` sets another date.
 
 It prints the letter and the check of its last draft, and writes three files:
 
