@@ -94,7 +94,22 @@ class ChatClaudeCLI(BaseChatModel):
             content = json.dumps(reply["structured_output"])
         else:
             content = str(reply.get("result", ""))
-        return ChatResult(generations=[ChatGeneration(message=AIMessage(content))])
+        usage = reply.get("usage") or {}
+        sent = sum(
+            int(usage.get(key) or 0)
+            for key in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
+        )
+        received = int(usage.get("output_tokens") or 0)
+        message = AIMessage(
+            content,
+            usage_metadata={
+                "input_tokens": sent,
+                "output_tokens": received,
+                "total_tokens": sent + received,
+            },
+            response_metadata={"duration_ms": reply.get("duration_ms"), "model": self.model},
+        )
+        return ChatResult(generations=[ChatGeneration(message=message)])
 
 
 def _split(messages: Sequence[BaseMessage]) -> tuple[str, str]:

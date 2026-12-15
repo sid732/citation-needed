@@ -45,6 +45,7 @@ class Node(Protocol):
 
 class State(TypedDict, total=False):
     denial: str
+    today: str
     messages: Annotated[list[AnyMessage], add_messages]
     reported: Annotated[list[str], operator.add]
     instruction: str
@@ -80,8 +81,10 @@ word with their numbers. Plain text, no preamble."""
 WRITER = """You write an appeal letter from the ordering practitioner to the health plan's
 appeals unit. Use only facts from the team's reports. Keep every date, code, amount and
 name exactly as the reports give them, and do not add facts of your own. Address the
-reason for the denial point by point against the policy criteria. Under 350 words, plain
-text, no placeholders."""
+reason for the denial point by point against the policy criteria. Date the letter with
+the date you are given. Under 350 words, plain text, no placeholders. Reply with the letter
+only: no notes before or after it. If you get feedback on a draft, reply with the whole
+revised letter, and nothing about what you changed."""
 
 
 def build_graph(model: BaseChatModel, *, checkpointer: Any = None, **gate: Any) -> Any:
@@ -166,7 +169,8 @@ def _searcher(model: BaseChatModel, name: str, tool: BaseTool, instructions: str
 
 def _writer(model: BaseChatModel) -> Node:
     def writer(state: State) -> dict[str, Any]:
-        messages: list[BaseMessage] = [SystemMessage(WRITER), HumanMessage(reports(state))]
+        brief = f"Letter date: {state.get('today', '')}\n\n{reports(state)}"
+        messages: list[BaseMessage] = [SystemMessage(WRITER), HumanMessage(brief)]
         for m in state.get("messages", []):
             if m.name == "writer":
                 messages.append(AIMessage(m.text))
