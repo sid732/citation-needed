@@ -31,7 +31,7 @@ ignore = ["SIM905"]
 
 [tool.mypy]
 strict = true
-files = ["src", "tests", "examples"]
+files = ["src", "tests", "examples", "studies"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
