@@ -1,15 +1,19 @@
 """Decide whether one claim backs up another, and if not, whether it looks like a changed copy."""
 
+import re
 from collections.abc import Sequence
 from decimal import Decimal
 from difflib import SequenceMatcher
 from itertools import permutations
 
 from citation_needed.claims import Claim, DateValue, Kind, is_measure
+from citation_needed.text import STOPWORDS, bare, words
 
 _NUMERIC = frozenset({Kind.MONEY, Kind.PERCENT, Kind.QUANTITY})
 _QUOTE_SIMILARITY = 0.75
 _NAME_SIMILARITY = 0.8
+_NAME_GAP = 3
+_QUOTE_GAP = re.compile(r"\s*(?:\[[^\]]*\]|\.\.\.|\u2026)\s*")
 
 
 def anchors(source: Claim, claim: Claim) -> int:
@@ -86,6 +90,76 @@ def change(source: Claim, claim: Claim) -> tuple[str, bool] | None:
     return _number_change(source, claim)
 
 
+def same_unit(source: Claim, claim: Claim) -> bool:
+    """True if two numbers count or measure the same kind of thing."""
+    if source.kind is not claim.kind:
+        return False
+    if claim.kind is Kind.PERCENT:
+        return True
+    return claim.unit is not None and claim.unit == source.unit
+
+
+def quote_in(quote: str, text: str) -> bool:
+    """True if text has the quote. An ellipsis or a bracketed edit ("expand[s]") in the quote
+    stands for words left out or changed, so the pieces around it only have to appear in order.
+    """
+    if quote in text:
+        return True
+    pieces = [p for p in _QUOTE_GAP.split(quote) if p]
+    if len(pieces) < 2:
+        return False
+    at = 0
+    for piece in pieces:
+        found = text.find(piece, at)
+        if found < 0:
+            return False
+        at = found + len(piece)
+    return True
+
+
+class Tokens:
+    """The words of a source, indexed for finding names in it."""
+
+    def __init__(self, text: str) -> None:
+        self.words = [bare(w).lower() for _, _, w in words(text)]
+        self.where: dict[str, list[int]] = {}
+        for i, w in enumerate(self.words):
+            self.where.setdefault(w, []).append(i)
+        kept = [i for i, w in enumerate(self.words) if w not in STOPWORDS]
+        self.initials = "".join(self.words[i][0] for i in kept)
+        self.initial_at = kept
+
+    def spans(self, word: str) -> list[tuple[int, int]]:
+        """Where a word of a name appears: as itself, as its plural or singular, or, for an
+        acronym, as the words it stands for ("HHS" in "Health and Human Services").
+        """
+        low = bare(word).lower()
+        forms = {low, low + "s"}
+        if low.endswith("s") and len(low) > 3:
+            forms.add(low[:-1])
+        found = [(i, i + 1) for form in forms for i in self.where.get(form, [])]
+        if word.isupper() and word.isalpha() and 2 <= len(word) <= 6:
+            at = self.initials.find(low)
+            while at >= 0:
+                first, last = self.initial_at[at], self.initial_at[at + len(low) - 1]
+                if last - first < 2 * len(low):
+                    found.append((first, last + 1))
+                at = self.initials.find(low, at + 1)
+        return found
+
+    def has_name(self, name: str) -> bool:
+        """True if every word of the name appears, in order, with at most a few words between
+        them: "President Reagan" in "President Ronald Reagan".
+        """
+        parts = name.split()
+        ends = {end for _, end in self.spans(parts[0])}
+        for part in parts[1:]:
+            ends = {e for s, e in self.spans(part) if any(0 <= s - x <= _NAME_GAP for x in ends)}
+            if not ends:
+                return False
+        return bool(ends)
+
+
 def similarity(a: str, b: str) -> float:
     return SequenceMatcher(None, a, b, autojunk=False).ratio()
 
@@ -151,12 +225,13 @@ def _date_change(was: DateValue, now: DateValue) -> tuple[str, bool]:
         direction = "later" if days > 0 else "earlier"
         plural = "" if abs(days) == 1 else "s"
         return f"{abs(days)} day{plural} {direction}", abs(days) <= 31
-    if now.year is not None and was.year is not None and now.year != was.year:
+    same_month = now.month is None or was.month is None or now.month == was.month
+    if now.year is not None and was.year is not None and now.year != was.year and same_month:
         return "year changed", abs(now.year - was.year) == 1
     return "different date", False
 
 
-def _number_change(source: Claim, claim: Claim) -> tuple[str, bool]:
+def _number_change(source: Claim, claim: Claim) -> tuple[str, bool] | None:
     was = source.number if source.number is not None else source.value
     now = claim.number if claim.number is not None else claim.value
     assert isinstance(was, Decimal) and isinstance(now, Decimal)
@@ -166,6 +241,8 @@ def _number_change(source: Claim, claim: Claim) -> tuple[str, bool]:
         and claim.written_unit
         and source.written_unit != claim.written_unit
     ):
+        if not (is_measure(source.written_unit) and is_measure(claim.written_unit)):
+            return None  # the same count of two different things is not a changed copy
         return f"unit changed from {source.written_unit} to {claim.written_unit}", True
     a, b = _significant(was), _significant(now)
     if a != b and sorted(a) == sorted(b):
@@ -194,6 +271,8 @@ def computation(claim: Claim, operands: Sequence[Claim]) -> tuple[str, Claim, Cl
     if target == 0:
         return None
     tolerance = claim.step / 2
+    if claim.kind is Kind.QUANTITY and claim.unit == "day":
+        return _days_between(claim, target, tolerance, operands)
     usable = [
         op
         for op in operands
@@ -222,4 +301,24 @@ def computation(claim: Claim, operands: Sequence[Claim]) -> tuple[str, Claim, Cl
                 score = anchors(a, claim) + anchors(b, claim)
                 if best is None or score > best[0]:
                     best = (score, formula, a, b)
+    return best[1:] if best else None
+
+
+def _days_between(
+    claim: Claim, target: Decimal, tolerance: Decimal, operands: Sequence[Claim]
+) -> tuple[str, Claim, Claim] | None:
+    """Two full dates the claim's number of days lies between ("14 days before the visit")."""
+    dated = []
+    for op in operands:
+        if isinstance(op.value, DateValue) and anchors(op, claim) > 0:
+            day = op.value.as_date()
+            if day is not None:
+                dated.append((day, op))
+    best: tuple[int, str, Claim, Claim] | None = None
+    for (d1, a), (d2, b) in permutations(dated, 2):
+        if d1 >= d2 or abs(Decimal((d2 - d1).days) - target) > tolerance:
+            continue
+        score = anchors(a, claim) + anchors(b, claim)
+        if best is None or score > best[0]:
+            best = (score, f"{a.text} to {b.text}", a, b)
     return best[1:] if best else None

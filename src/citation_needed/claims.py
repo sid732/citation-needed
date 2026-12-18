@@ -77,6 +77,7 @@ class Claim:
     written_unit: str | None = None
     step: Decimal | None = field(default=None, compare=False)
     hedge: str | None = field(default=None, compare=False)
+    attributed: bool = field(default=False, compare=False)
     context: frozenset[str] = field(default=frozenset(), compare=False)
     snippet: str = field(default="", compare=False)
 
@@ -144,7 +145,7 @@ _DATE_PATTERNS = [
     re.compile(r"\b(?P<y>\d{4})-(?P<m>\d{2})\b(?!-)"),
 ]
 
-_QUOTE = re.compile(r'"([^"\n]{3,400})"|“([^”\n]{3,400})”')
+_QUOTE = re.compile(r'"([^"\n]*)"|“([^”\n]*)”')
 _KNOWN_TERMS = frozenset(
     {"ICD-9", "ICD-10", "ICD-10-CM", "ICD-10-PCS", "COVID-19", "SARS-COV-2", "UTF-8", "B2B"}
 )
@@ -162,7 +163,7 @@ _CUED_CODES = [
 ]
 _DIGIT_GROUPS = re.compile(r"\b\d{2,}(?:-\d{2,}){2,}\b")
 
-_NUMBER = re.compile(r"(?<![\w.,/])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?!\.?\d|,\d{3})")
+_NUMBER = re.compile(r"(?<![\w.,/])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?!\.?\d|,\d{3}|/\d)")
 _ONES = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 _TEENS = ["ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen"]
 _TEENS += ["sixteen", "seventeen", "eighteen", "nineteen"]
@@ -194,21 +195,34 @@ _SCALES = {
 _CURRENCY_AFTER = re.compile(r"\s?(?:dollars?|USD)\b")
 _CURRENCY_BEFORE = re.compile(r"(?:US\$|\$|USD\s?|€|£)\s?$")
 _CURRENCIES = {"$": "USD", "US$": "USD", "USD": "USD", "€": "EUR", "£": "GBP"}
-_ATTACHED_UNIT = re.compile(r"-?([A-Za-zµμ]{1,8}(?:/[A-Za-z0-9.]+)?)\b")
-_SPACED_UNIT = re.compile(r"[ -]([A-Za-zµμ]+(?:/[A-Za-z0-9.]+)?)(?:\s+([A-Za-z]+))?")
+_ATTACHED_UNIT = re.compile(r"-?([A-Za-zµμ]{1,8}(?:/[A-Za-z0-9.]*[A-Za-z0-9])?)\b")
+_SPACED_UNIT = re.compile(r"[ -]([A-Za-zµμ]+(?:/[A-Za-z0-9.]*[A-Za-z0-9])?)(?:\s+([A-Za-z]+))?")
 _LIST_MARKER = re.compile(r"[.)]\s")
-# Numbers that name a part of a document ("criterion 4", "section 2.1", "No. 3") are
-# references, not facts, and are not checked.
+# Numbers that name a part of a document ("criterion 4", "section 2.1", "4.A", "No. 3") are
+# references, not facts, and are not checked. After a plural ("criteria 2 and 5") every
+# number in the list is a label.
 _LABEL_WORDS = (
-    "criterion criteria section sections step steps part parts item items page pages "
-    "chapter chapters figure fig table tables line lines rule rules appendix exhibit "
-    "paragraph question questions option options article articles"
+    "criterion section step part item page chapter figure fig table line rule appendix "
+    "exhibit paragraph question option article entry phase stage grade class type tier "
+    "round wave version"
 )
+_LABEL_PLURALS = (
+    "criteria sections steps parts items pages chapters figures tables lines rules "
+    "appendices exhibits paragraphs questions options articles entries phases stages "
+    "grades classes types tiers rounds waves versions"
+)
+_LABEL_NUMBER = r"\(?\d+(?:\.\d+)*(?:\.?[A-Za-z](?![A-Za-z])|\([a-z]\))?\)?"
+_LABEL_RANGE = rf"\s*[-\u2013]\s*{_LABEL_NUMBER}"
 _LABELED = re.compile(
-    rf"(?:\b(?:{'|'.join(_LABEL_WORDS.split())})\.?\s*#?|\bno\.|#)\s*\(?\d+(?:\.\d+)*\)?"
-    r"(?:\s*[-\u2013]\s*\(?\d+(?:\.\d+)*\)?|\s*(?:,|and|or)\s*\(\d+\))*",
+    rf"(?:\b(?:{'|'.join(_LABEL_WORDS.split())})\.?\s*#?|\bno\.|#)\s*{_LABEL_NUMBER}"
+    rf"(?:{_LABEL_RANGE}|\s*(?:,|and|or)\s*\(\d+\))*"
+    rf"|\b(?:{'|'.join(_LABEL_PLURALS.split())})\s*#?\s*{_LABEL_NUMBER}"
+    rf"(?:{_LABEL_RANGE}|\s*(?:,\s*(?:and|or|&)?|and|or|&)\s*{_LABEL_NUMBER})*"
+    r"|\b\d+(?:\.\d+)*\.[A-Z](?![A-Za-z])",
     re.I,
 )
+# A number with one capital letter attached ("4A", "12B") labels a part of a document.
+_LETTERED = re.compile(r"(?<![$€£\w.])\d{1,3}[A-H](?![A-Za-z0-9])")
 
 _DURATIONS = {
     "second": ("second", 1),
@@ -228,17 +242,37 @@ _DURATIONS = {
 _UNIT_ABBREVIATIONS = frozenset(
     "mg mcg g kg lb ml l dl iu mmhg cm mm m km bpm hz kb mb gb tb ms mg/dl mg/kg kg/m2".split()
 )
+# Spelled-out units, mapped to the abbreviation so "9 pounds" and "9 lb" compare equal.
+_UNIT_NAMES = {
+    "pound": "lb",
+    "lbs": "lb",
+    "kilogram": "kg",
+    "gram": "g",
+    "milligram": "mg",
+    "microgram": "mcg",
+    "liter": "l",
+    "litre": "l",
+    "milliliter": "ml",
+    "millilitre": "ml",
+    "kilometer": "km",
+    "kilometre": "km",
+    "centimeter": "cm",
+    "centimetre": "cm",
+    "millimeter": "mm",
+    "millimetre": "mm",
+}
 _ORDINALS = frozenset({"st", "nd", "rd", "th"})
 
 _COMMON_CAPITALIZED = frozenset(
     """
     i dear sincerely regards re subject thank thanks please hello hi yes no ok note summary
     mr mrs ms dr prof st jr sr am pm q1 q2 q3 q4 monday tuesday wednesday thursday friday
-    saturday sunday
+    saturday sunday dob dos md rn np phd attn fyi asap
     """.split()
 ) | frozenset(_MONTHS)
 
 _WINDOW = 8
+_CONTRACTIONS = frozenset({"ve", "ll", "d", "m", "re", "t"})
 
 _VALUE_HEDGES = [
     tuple(p.split())
@@ -255,6 +289,10 @@ _VALUE_HEDGES = [
         "up to",
         "as much as",
         "as many as",
+        "as high as",
+        "as low as",
+        "near",
+        "close to",
         "an estimated",
         "estimated",
     ]
@@ -263,7 +301,14 @@ _CLAIM_HEDGES = frozenset(
     """
     likely probably possibly perhaps maybe may might could reportedly apparently allegedly
     appears appear seems seem suggests suggest believed expected projected unconfirmed
-    unverified estimated estimate potentially presumably
+    unverified estimated estimate potentially presumably possible thought
+    """.split()
+)
+# Words that attribute a value to someone else. A claim that says where a figure comes from
+# ("the article gives 107", "according to the CDC") keeps whatever doubt the source had.
+_ATTRIBUTIONS = frozenset(
+    """
+    according says say said reports reported cites cited gives give puts put estimates
     """.split()
 )
 
@@ -290,6 +335,7 @@ class _Scan:
                 start=start,
                 end=end,
                 hedge=_hedge(self.text, start, end),
+                attributed=_attributed(self.text, start),
                 context=_context(self.text, start, end),
                 snippet=_snippet(self.text, start, end),
                 **extra,  # type: ignore[arg-type]
@@ -311,7 +357,9 @@ def extract_claims(text: str, vocab: Vocabulary | None = None) -> list[Claim]:
 
 def _quotes(scan: _Scan) -> None:
     for m in _QUOTE.finditer(scan.text):
-        inner = m.group(1) or m.group(2)
+        inner = m.group(1) or m.group(2) or ""
+        if len(inner) > 400:
+            continue
         value = folded(inner).strip(" .,;:")
         if len(value) >= 12 and len(value.split()) >= 3:
             scan.add(Kind.QUOTE, value, m.start(), m.end())
@@ -381,10 +429,15 @@ def _digit_codes(scan: _Scan) -> None:
 def _numbers(scan: _Scan) -> None:
     text = scan.text
     labels = [m.span() for m in _LABELED.finditer(text)]
+    labels += [m.span() for m in _LETTERED.finditer(text)]
     for m in _NUMBER.finditer(text):
         start, end = m.span()
         if not scan.free(start, end) or _is_list_marker(text, start, end):
             continue
+        if len(m.group(1)) > 1 and m.group(1).startswith("0"):
+            continue  # "07" in "07-13" is part of a date or an id, not an amount
+        if re.fullmatch(r"0\d-", text[max(0, start - 3) : start]):
+            continue  # and so is the "13"
         if any(a <= start < b for a, b in labels):
             continue
         number = Decimal(m.group(1).replace(",", "") + (m.group(2) or ""))
@@ -435,14 +488,18 @@ def _number_claim(
         scan.add(Kind.MONEY, amount, start, end, unit=currency, number=amount, step=step)
         return
 
+    number_end = end
     unit, end = _unit(text, end)
     if unit in _ORDINALS:
         return
-    if year and unit is None and amount == number:
-        scan.add(Kind.DATE, DateValue(int(number)), start, end)
+    if year and amount == number and (unit is None or not is_measure(unit)):
+        # "1938" in "the Act of 1938 followed" is a year, not a count of something.
+        scan.add(Kind.DATE, DateValue(int(number)), start, number_end)
         return
     if needs_unit and unit is None:
         return
+    if unit:
+        unit = _UNIT_NAMES.get(unit, unit)
     canonical, factor = _DURATIONS.get(unit, (unit, 1)) if unit else (None, 1)
     scan.add(
         Kind.QUANTITY,
@@ -480,7 +537,7 @@ def _unit(text: str, end: int) -> tuple[str | None, int]:
 def is_measure(word: str) -> bool:
     """True for units of measure (weeks, mg, kg/m2), as opposed to counted nouns (visits)."""
     low = word.lower()
-    return low in _UNIT_ABBREVIATIONS or stem(low) in _DURATIONS
+    return low in _UNIT_ABBREVIATIONS or stem(low) in _DURATIONS or stem(low) in _UNIT_NAMES
 
 
 def _names(scan: _Scan, vocab: Vocabulary) -> None:
@@ -503,6 +560,8 @@ def _is_name_word(text: str, start: int, word: str, vocab: Vocabulary) -> bool:
     w = bare(word)
     low = w.lower()
     if len(w) < 2 or not w[0].isupper() or low in _COMMON_CAPITALIZED or low in STOPWORDS:
+        return False
+    if "'" in w and w.split("'", 1)[1].lower() in _CONTRACTIONS:
         return False
     if any(c.isdigit() for c in w) or (w.isupper() and len(w) <= 4):
         return True
@@ -538,13 +597,19 @@ def _hedge(text: str, start: int, end: int) -> str | None:
         return "~"
     near = [w.lower() for w in before[-3:]]
     for phrase in _VALUE_HEDGES:
-        n = len(phrase)
-        if any(tuple(near[i : i + n]) == phrase for i in range(len(near) - n + 1)):
+        # Only a hedge right before the value qualifies it: in "nearly two-thirds (64%)"
+        # the "nearly" belongs to "two-thirds".
+        if tuple(near[-len(phrase) :]) == phrase:
             return " ".join(phrase)
     for word in [*before[-8:], *after[:4]]:
         if word in _CLAIM_HEDGES:
             return word
     return None
+
+
+def _attributed(text: str, start: int) -> bool:
+    lo, _ = sentence_bounds(text, start)
+    return any(w.lower() in _ATTRIBUTIONS for _, _, w in words(text[lo:start])[-8:])
 
 
 def _snippet(text: str, start: int, end: int, width: int = 120) -> str:

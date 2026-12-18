@@ -154,3 +154,74 @@ def test_snippet_is_trimmed_at_word_boundaries() -> None:
     assert snippet.startswith("...") and snippet.endswith("...")
     assert "13%" in snippet
     assert len(snippet) <= 126
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Criteria 2 and 5 may need records.",
+        "Criterion 4 requires either 4.A (insulin-treated) or 4.B (hypoglycemia).",
+        "This meets criterion 4, 4.A and 4.B.",
+        "See sections 3, 4 and 7.",
+        "It does not question criteria 1, 2, 3, or 5.",
+        "Criterion 4 is met under 4A or 4B.",
+        "the phase 3 trial of type 2 diabetes in wave 1",
+        "see entry 4 in the record",
+    ],
+)
+def test_more_document_labels(text: str) -> None:
+    assert extract_claims(text) == []
+
+
+def test_contractions_are_not_names() -> None:
+    claims = extract_claims("It isn't a claim, and I've dropped it, Dr. Roberts said.")
+    assert [c.text for c in claims] == ["Roberts"]
+
+
+def test_short_quotes_do_not_shift_quote_pairs() -> None:
+    text = '"2" and "5" are labels, not the "6" in "within six months of ordering".'
+    claims = extract_claims(text)
+    quotes = [c.text for c in claims if c.kind is Kind.QUOTE]
+    assert quotes == ['"within six months of ordering"']
+
+
+def test_common_abbreviations_are_not_names() -> None:
+    assert [c.text for c in extract_claims("Member DOB May 18, 1959, seen by an RN.")] == [
+        "May 18, 1959"
+    ]
+
+
+def test_a_year_before_a_word_is_a_year() -> None:
+    (claim,) = extract_claims("The law of 1938 followed.")
+    assert claim.kind is Kind.DATE and claim.text == "1938"
+
+
+def test_numbers_inside_dates_and_ratios_are_not_amounts() -> None:
+    claims = extract_claims("the orders (07-13, 09-07) were for Humulin 70/30")
+    assert [c.text for c in claims] == ["Humulin"]
+
+
+def test_spelled_out_units_match_abbreviations() -> None:
+    (pounds,) = extract_claims("infants over 9 pounds")
+    (lb,) = extract_claims("infants over 9 lb")
+    assert pounds.unit == lb.unit == "lb"
+    assert pounds.value == lb.value
+
+
+def test_unit_does_not_take_the_final_period() -> None:
+    (claim,) = extract_claims("No value is below 54 mg/dL.")
+    assert claim.text == "54 mg/dL"
+
+
+def test_a_hedge_qualifies_only_the_value_right_after_it() -> None:
+    (two_thirds, percent) = extract_claims("Fentanyl caused nearly two-thirds (64%) of deaths.")
+    assert two_thirds.hedge == "nearly"
+    assert percent.hedge is None
+    (claim,) = extract_claims("Thalidomide may total as high as 100 cases.")
+    assert claim.hedge == "as high as"
+
+
+def test_attribution_is_not_a_hedge() -> None:
+    (claim,) = extract_claims("Another entry gives the figure as 107 people.")
+    assert claim.hedge is None
+    assert claim.attributed

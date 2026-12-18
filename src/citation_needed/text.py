@@ -20,7 +20,7 @@ STOPWORDS = frozenset(
 _WORD = re.compile(r"[A-Za-z][A-Za-z0-9]*(?:'[A-Za-z]+)?")
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+|\n+")
 _ABBREVIATIONS = frozenset(
-    "dr mr mrs ms prof st jr sr vs etc inc ltd co no fig approx e.g i.e".split()
+    "dr mr mrs ms prof st jr sr vs etc inc ltd co no fig approx e.g i.e p.o u.s".split()
 )
 _OPENERS = " \t*_#>`\"'\u201c\u2018([-\u2022"
 _LIST_ITEM = re.compile(r"\s*(?:\d{1,3}|[A-Za-z])")
