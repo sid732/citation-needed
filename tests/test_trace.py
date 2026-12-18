@@ -18,6 +18,14 @@ def test_round_trip(tmp_path: Path) -> None:
     assert [e.seq for e in trace] == [0, 1]
 
 
+def test_gzipped_round_trip(tmp_path: Path) -> None:
+    trace = Trace.of([Event(0, EventKind.TOOL, "Revenue grew 13% in 2024.", name="search")])
+    path = tmp_path / "run.jsonl.gz"
+    trace.write(path)
+    assert path.read_bytes()[:2] == b"\x1f\x8b"
+    assert Trace.read(path) == trace
+
+
 def test_optional_fields_are_left_out() -> None:
     line = Trace.of([Event(0, EventKind.INPUT, "hi")]).dumps().splitlines()[1]
     assert line == '{"seq": 0, "kind": "input", "text": "hi"}'
