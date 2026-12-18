@@ -23,7 +23,7 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command")
 
     check = commands.add_parser("check", help="check the claims in a recorded trace")
-    check.add_argument("trace", help="trace file (.jsonl) written by TraceRecorder")
+    check.add_argument("trace", help="trace file (.jsonl or .jsonl.gz) written by TraceRecorder")
     check.add_argument("--all", action="store_true", help="also list claims that check out")
     check.add_argument("--final", action="store_true", help="only report on the last agent message")
     check.add_argument("--json", action="store_true", help="print JSON instead of text")

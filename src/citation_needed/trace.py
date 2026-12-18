@@ -1,5 +1,6 @@
 """The trace of a run: what each agent said and what each tool returned, in order."""
 
+import gzip
 import json
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
@@ -109,8 +110,17 @@ class Trace:
         return cls.of(Event.from_dict(row) for row in rows)
 
     def write(self, path: str | Path) -> None:
-        Path(path).write_text(self.dumps(), encoding="utf-8")
+        """Write the trace as JSON lines, gzipped when the name ends in .gz."""
+        path = Path(path)
+        data = self.dumps().encode("utf-8")
+        if path.suffix == ".gz":
+            data = gzip.compress(data, mtime=0)
+        path.write_bytes(data)
 
     @classmethod
     def read(cls, path: str | Path) -> Self:
-        return cls.loads(Path(path).read_text(encoding="utf-8"))
+        path = Path(path)
+        data = path.read_bytes()
+        if path.suffix == ".gz":
+            data = gzip.decompress(data)
+        return cls.loads(data.decode("utf-8"))
