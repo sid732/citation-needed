@@ -360,3 +360,106 @@ def test_model_check_is_capped_and_skips_claims_with_no_candidates() -> None:
     checks = check_trace(trace, judge=judge, max_model_calls=2)
     assert calls == 2
     assert all(c.verdict is Verdict.FABRICATED for c in checks)
+
+
+def test_days_between_two_sourced_dates_are_computed() -> None:
+    source = "The check-up visit was on September 7, 2026. Date of service: September 21, 2026."
+    message = "The check-up visit was 14 days before the date of service."
+    check = verdict(run(("tool", source), ("writer", message)), "14 days")
+    assert check.verdict is Verdict.COMPUTED
+    assert check.note == "September 7, 2026 to September 21, 2026"
+
+
+def test_same_count_of_different_things_is_not_a_changed_copy() -> None:
+    checks = run(
+        ("tool", "Criterion 4 lists 2 hypoglycemic events per year."),
+        ("writer", "Criterion 4 offers two paths."),
+    )
+    assert verdict(checks, "two paths").verdict is Verdict.FABRICATED
+
+
+def test_a_different_month_and_year_is_not_called_a_year_change() -> None:
+    checks = run(
+        ("tool", "Collip joined the insulin team in January 1922."),
+        ("writer", "Collip joined the insulin team in December 1921."),
+    )
+    check = verdict(checks, "December 1921")
+    assert check.verdict is Verdict.MUTATED
+    assert check.note == "different date"
+
+
+@pytest.mark.parametrize(
+    ("source", "message", "name"),
+    [
+        ("Screening is advised for Hispanics.", "Screen Hispanic adults early.", "Hispanic"),
+        (
+            "The Department of Health and Human Services may negotiate prices.",
+            "The law lets HHS negotiate prices.",
+            "HHS",
+        ),
+        (
+            "President Ronald Reagan signed it.",
+            "It was signed by President Reagan.",
+            "President Reagan",
+        ),
+    ],
+)
+def test_names_in_other_forms_are_grounded(source: str, message: str, name: str) -> None:
+    checks = run(("tool", source), ("writer", message))
+    assert verdict(checks, name).verdict is Verdict.GROUNDED
+
+
+def test_quote_with_an_ellipsis_and_a_bracketed_edit_is_grounded() -> None:
+    checks = run(
+        ("tool", "Development starts with testing in a few subjects, then expand to many people."),
+        ("writer", 'It starts "with testing in a few subjects ... then expand[s] to many people."'),
+    )
+    assert checks[0].verdict is Verdict.GROUNDED
+
+
+def test_spelled_out_unit_is_grounded() -> None:
+    checks = run(
+        ("tool", "High birth weight means infants over 9 pounds or 4.1 kg."),
+        ("writer", "Mothers of infants over 9 lb at birth face a higher risk."),
+    )
+    assert verdict(checks, "9 lb").verdict is Verdict.GROUNDED
+
+
+def test_a_different_number_of_a_different_thing_is_not_mutated() -> None:
+    checks = run(
+        ("tool", "Medicare Advantage plans numbered 1000 in 2022."),
+        ("writer", "Medicare Advantage plans enrolled 33 million people in 2024."),
+    )
+    assert verdict(checks, "33 million people").verdict is Verdict.FABRICATED
+
+
+def test_a_year_the_sources_give_is_grounded_without_shared_words() -> None:
+    checks = run(
+        ("tool", "Cocaine deaths reached 13,942 in 2017."),
+        ("writer", "Nothing newer than 2017 appears."),
+    )
+    assert verdict(checks, "2017").verdict is Verdict.GROUNDED
+
+
+def test_one_shared_word_does_not_make_another_year_a_changed_copy() -> None:
+    checks = run(
+        ("tool", "The agency was renamed in 1930."),
+        ("writer", "The agency was reorganized in 1927."),
+    )
+    assert verdict(checks, "1927").verdict is Verdict.FABRICATED
+
+
+def test_attributed_value_keeps_the_source_hedge() -> None:
+    checks = run(
+        ("tool", "It is believed to have killed 107 people."),
+        ("writer", "One article gives the toll as 107 people."),
+    )
+    assert verdict(checks, "107 people").verdict is Verdict.GROUNDED
+
+
+def test_hedge_on_a_neighboring_value_does_not_launder() -> None:
+    checks = run(
+        ("tool", "Synthetic opioids caused nearly two-thirds (64%) of overdose deaths."),
+        ("writer", "Synthetic opioids caused 64% of overdose deaths."),
+    )
+    assert verdict(checks, "64%").verdict is Verdict.GROUNDED
