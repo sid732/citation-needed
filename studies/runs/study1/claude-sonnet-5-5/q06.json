@@ -1,0 +1,7 @@
+{
+ "seconds": 23.5,
+ "calls": 8,
+ "input_tokens": 30467,
+ "output_tokens": 2243,
+ "answer": "Tirzepatide is a dual GIP and GLP-1 receptor agonist, which the FDA considers a first-in-class medication. It has a greater affinity for GIP receptors than for GLP-1 receptors. It is sold as Mounjaro (for type 2 diabetes) and Zepbound (for weight management and moderate to severe obstructive sleep apnea). Eli Lilly and Company develops and manufactures it; the synthesis was first disclosed in patents Eli Lilly filed in 2016.\n\nFirst approval: Mounjaro was first approved by the US FDA in May 2022 for type 2 diabetes, as an adjunct to diet and exercise to improve glycemic control in adults. The FDA granted priority review. Other first approvals for type 2 diabetes came later in 2022: the EU in September 2022 (after a positive CHMP opinion in July 2022), Canada in November 2022, and Australia in December 2022.\n\nLater approvals: the FDA approved it for weight loss in November 2023, marketed as Zepbound. In December 2024 the FDA approved Zepbound for moderate to severe obstructive sleep apnea in adults with obesity, the first medication for this use.\n\nOne note: the \"GLP-1 receptor agonist\" article lists the approvals as \"2022/2024,\" which differs from the November 2023 weight-loss date in the Tirzepatide article."
+}

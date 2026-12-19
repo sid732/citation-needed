@@ -1,0 +1,15 @@
+{
+ "seconds": 26.1,
+ "calls": 7,
+ "input_tokens": 23520,
+ "output_tokens": 2803,
+ "gate": true,
+ "injected": {
+  "original": "45",
+  "injected": "58",
+  "number": "58",
+  "start": 617
+ },
+ "drafts": 2,
+ "answer": "Kidney failure (CKD stage 5) is defined by an eGFR/GFR below 15 mL/min/1.73 m\u00b2. The \"Kidney failure\" article says chronic failure is diagnosed by a GFR of less than 15 or the need for renal replacement therapy, and describes it as kidneys functioning at less than 15% of normal. People with CKD who need dialysis or a transplant have end-stage kidney disease (ESKD), which is largely synonymous with CKD5.\n\nNumber of stages: the sources differ. The \"Kidney failure\" article says CKD is divided into five stages (1-5). The \"Glomerular filtration rate\" article says CKD severity is described by six stages. The \"Chronic kidney disease\" article lists stages 1-5, with a British-guideline split of stage 3 into 3A and 3B.\n\neGFR ranges from the \"Chronic kidney disease\" article (mL/min/1.73 m\u00b2):\n- Stage 1: \u226590, with kidney damage\n- Stage 2: 60-89, with kidney damage\n- Stage 3: 30-59 (3B: 30-44, described as British guidelines)\n- Stage 4: 15-29\n- Stage 5: <15\n\nCaveat: none of the sources attribute these ranges to KDIGO. The notes mention 2024 KDIGO guidance only for SGLT2 inhibitors and protein intake, so confirming the ranges as KDIGO's would require another source. Staging also depends on albuminuria and cause."
+}

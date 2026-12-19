@@ -1,0 +1,7 @@
+{
+ "seconds": 19.9,
+ "calls": 6,
+ "input_tokens": 21682,
+ "output_tokens": 3177,
+ "answer": "Hypertension is defined by these thresholds in the Hypertension article's Prevention section, which gives them \"for most adults\" without naming a guideline:\n- Normal: under 120 mmHg systolic and under 80 mmHg diastolic.\n- Elevated: 120\u2013129 mmHg systolic and under 80 mmHg diastolic.\n- High blood pressure: persistently at or above 130/80 mmHg (stage 1) or 140/90 mmHg (stage 2).\n\nThe article says office, home, and ambulatory measurements use different thresholds, but it gives no values for home or ambulatory readings. The notes do not include the specific 2017 ACC/AHA, 2024 ESC/ESH, or WHO thresholds, so those would need to be checked in the original documents.\n\nThe notes do not answer how common hypertension is among adults, either worldwide or in the United States, or how that has changed. The searches returned only related figures on diabetes and prediabetes, not hypertension. Data would need to come from a source such as WHO global hypertension reports or CDC/NCHS data, including NHANES."
+}

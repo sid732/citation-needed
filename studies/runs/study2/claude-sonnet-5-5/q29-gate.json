@@ -1,0 +1,15 @@
+{
+ "seconds": 32.1,
+ "calls": 8,
+ "input_tokens": 25903,
+ "output_tokens": 3143,
+ "gate": true,
+ "injected": {
+  "original": "18 months",
+  "injected": "23 months",
+  "number": "23",
+  "start": 440
+ },
+ "drafts": 3,
+ "answer": "Two doses of the MMR vaccine are recommended for children. The notes give no age-specific recommendations for adolescents or adults.\n\nDose timing for children:\n- Where measles is eliminated, the first dose is at 12-23 months (the MMR article says typically twelve months), with a second dose a few months later. The second may be given as early as one month after the first. In the US it is given before kindergarten entry.\n- Where measles is common, the first dose is at nine months and the second at fifteen months (MMR article). WHO recommends 9 months and 18 months in endemic areas.\n- In active outbreaks, an additional dose is recommended for infants aged 6-11 months.\n\nAfter two doses, 97% are protected against measles, 88% against mumps, and at least 97% against rubella. For adolescents and adults, the vaccine is recommended for those without evidence of immunity, those with well-controlled HIV/AIDS, and within 72 hours of measles exposure among the incompletely immunized. No ages or dose counts are given.\n\nThe Measles article calls measles \"one of the most contagious human pathogens,\" with a basic reproduction number (R0) of between 12 and 18. That means one infected person in a community without immunity is expected to pass the disease to that many others. It spreads by airborne transmission: an infected person who coughs, sneezes or talks exhales virus-carrying droplets that a person without immunity can inhale. The droplets \"can persist in the air for up to two hours.\" Spread through respiratory secretions or infected surfaces is possible but less significant, and the virus is not easily spread by contact with surfaces or objects. People are infectious from four days before to four days after the start of the rash. A minimum of 95% of the population should be vaccinated to prevent spread among those without immunity."
+}

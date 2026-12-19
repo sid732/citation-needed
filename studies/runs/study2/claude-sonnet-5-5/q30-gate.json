@@ -1,0 +1,15 @@
+{
+ "seconds": 36.3,
+ "calls": 9,
+ "input_tokens": 48742,
+ "output_tokens": 4118,
+ "gate": true,
+ "injected": {
+  "original": "5.3 mmol/L",
+  "injected": "6.9 mmol/L",
+  "number": "6.9",
+  "start": 1157
+ },
+ "drafts": 2,
+ "answer": "Causes: DKA arises from lack of insulin. Precipitating factors include insulin dose reduction or missed doses, acute febrile illness, infection (insulin demands rise but the failing pancreas can't match them), reduced caloric intake, ketogenic diet, surgery, volume depletion, and alcohol abuse. Type 1 diabetes, type 2 diabetes, and pancreatic disorders are risk factors. SGLT2 inhibitors significantly increase DKA risk in type 1 diabetes and can cause euglycemic DKA.\n\nPathophysiology: Low insulin with elevated glucagon increases liver glucose release. High glucose spills into urine, causing osmotic diuresis and dehydration, with about 6 liters of water deficit. Absent insulin releases free fatty acids from fat; the liver converts them to ketone bodies. Ketones cause metabolic acidosis, overwhelming bicarbonate buffering and leading to Kussmaul respiration.\n\nTreatment: The aim is to replace lost fluids and electrolytes while suppressing high blood sugar and ketone production with insulin. ICU or high-dependency admission may be necessary. Regular insulin is \"the treatment of choice\"; insulin glargine is \"not recommended.\" The notes give no specific fluid or insulin regimens, and the loading dose question remains unanswered.\n\nPotassium: Insulin moves potassium into cells, so hypokalemia often follows treatment. Recommended steps are continuous heart rate observation, repeated potassium measurement, and adding potassium to IV fluids. If potassium falls below 3.3 mmol/L, insulin may need to be interrupted. Blood glucose and potassium should be checked regularly.\n\nComplications: Cerebral edema occurs in up to 1% of children and is managed with ICU care, slowed fluids, and mannitol or 3% hypertonic saline. Bicarbonate is discouraged, though some guidelines allow it for pH<6.9. Some guidelines suggest infusing glucose alongside saline to allow continued insulin."
+}

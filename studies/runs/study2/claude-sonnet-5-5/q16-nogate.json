@@ -1,0 +1,15 @@
+{
+ "seconds": 26.6,
+ "calls": 8,
+ "input_tokens": 28517,
+ "output_tokens": 2361,
+ "gate": false,
+ "injected": {
+  "original": "26",
+  "injected": "34",
+  "number": "34",
+  "start": 806
+ },
+ "drafts": 1,
+ "answer": "President Barack Obama signed the Affordable Care Act into law on March 23, 2010. The Health Care and Education Reconciliation Act of 2010 amended it. Major provisions took effect in 2014.\n\nMain provisions:\n\nIndividual mandate: Everyone had to have insurance or pay a penalty, to broaden the risk pool and avoid adverse selection. Exemptions included undocumented immigrants, Medicaid-eligible citizens not enrolled, and those whose coverage would cost more than 8% of household income. The Tax Cuts and Jobs Act of 2017 set the penalty to $0 starting in 2019. The Court upheld the mandate in Sebelius by recharacterizing the penalty as a tax.\n\nInsurance rules: Insurers must accept all applicants without charging based on pre-existing conditions or demographics (except age). Premiums vary only by age and location, and older applicants pay no more than three times the youngest. Insurers must cover essential health benefits, including emergency services, hospitalization, maternity and newborn care, mental health services, prescription drugs, and preventive and pediatric services. Young people can stay on parents' plans until they are 26.\n\nPreventive care: Coverage includes FDA-approved contraceptive methods and services rated Level A or B by the U.S. Preventive Services Task Force. Religious organizations are excepted from the contraceptive requirement.\n\nMedicaid expansion: States had to cover people earning up to 138% of the Federal poverty level beginning in 2014, but Sebelius (2012) let states opt out. As of March 2023, 40 states plus DC had expanded and 10 had not.\n\nSubsidies: Premium tax credits are available through exchanges only above the Medicaid threshold, creating a \"coverage gap\" in non-expansion states.\n\nMarketplaces: My notes give no details on how the exchanges work."
+}

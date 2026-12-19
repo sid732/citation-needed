@@ -1,0 +1,7 @@
+{
+ "seconds": 17.6,
+ "calls": 6,
+ "input_tokens": 21763,
+ "output_tokens": 1581,
+ "answer": "Hypertension is defined by persistently elevated resting blood pressure. According to the \"Hypertension\" article, normal resting pressure for most adults is under 120/80 mmHg, and elevated pressure is 120\u2013129 systolic with diastolic under 80. High blood pressure is present when resting pressure is persistently at or above 130/80 mmHg (stage 1) or 140/90 mmHg (stage 2). Diagnosis requires elevated readings on at least two separate occasions. The article says guidelines use different thresholds for office, home, and ambulatory measurements, but the notes don't give those values. The notes also don't give the ESC/ESH definition or name the 2017 ACC/AHA guideline.\n\nOn treatment, the 2025 American Heart Association guidelines recommend medication for all adults with average blood pressure of 140/90 mmHg or higher, and at 130/80 mmHg or higher with a 10-year cardiovascular risk of 7.5% or more.\n\nOn prevalence, the \"Hypertension\" article says high blood pressure affects 33% of the population globally, and about half of people with it do not know they have it. That figure comes from the article, not directly from WHO. The article also says that in 2019 high blood pressure was believed to be a factor in 19% of all deaths (10.4 million globally).\n\nThe notes give no US adult prevalence figure for hypertension, and no CDC or WHO statistics appear in them."
+}

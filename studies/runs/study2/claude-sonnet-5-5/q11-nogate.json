@@ -1,0 +1,15 @@
+{
+ "seconds": 20.8,
+ "calls": 6,
+ "input_tokens": 18988,
+ "output_tokens": 2080,
+ "gate": false,
+ "injected": {
+  "original": "10,000",
+  "injected": "13,000",
+  "number": "13000",
+  "start": 357
+ },
+ "drafts": 1,
+ "answer": "The Kefauver Harris Amendment (Drug Amendments of 1962), signed by President John F. Kennedy on October 10, 1962, was prompted by the thalidomide tragedy.\n\nWhat it required of drug makers:\n- Proof of both safety and effectiveness before approval. Before this, companies only had to show new products were safe. It introduced a \"proof-of-efficacy\" requirement for the first time, and a New Drug Application had to show both. Applicants also had to disclose all side effects encountered in testing.\n- Informed consent from patients participating in clinical trials.\n- Reporting of adverse drug reactions to the FDA.\n- Accurate information in drug advertising about side effects and efficacy, with rules set for advertisements and labels. Cheap generics could no longer be marketed as expensive \"breakthrough\" drugs under new trade names.\n- Expanded FDA oversight of manufacturers and stronger control of human experimentation.\n- The Drug Efficacy Study Implementation classified pre-1962 drugs as effective, ineffective, or needing further study.\n\nThe disaster: thalidomide was first marketed in 1957 in West Germany and removed from the European market in 1961. The number of infants severely harmed is estimated at over 13,000, possibly 20,000, about 40% of whom died around birth. The FDA had not approved the drug when the tragedy came to light, so most birth defects occurred in other countries. Still, samples were distributed to physicians and 17 birth defects were attributed to its use. FDA reviewer Dr. Frances Kelsey used \"strategic red tape\" in existing legislation to hinder approval, and the drug might otherwise have been approved.\n\nThe notes do not detail specific congressional debates linking Kelsey to the bill."
+}

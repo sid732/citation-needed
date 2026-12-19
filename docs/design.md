@@ -1,6 +1,6 @@
 # citation-needed: design
 
-Status: draft, December 1, 2026, updated December 13. Built so far: capture, the trace format, claim extraction, matching, all six verdicts, the model check, the terminal, JSON and HTML reports, the gate, and the appeal demo.
+Status: December 1, 2026, updated December 18. Version 0.1.0 does what this document describes, except where a section says otherwise. The measured results are in [studies/RESULTS.md](../studies/RESULTS.md).
 
 ## Problem
 
@@ -93,7 +93,7 @@ When no exact match exists, an optional model check asks whether any source pass
 `citation_gate` runs after an agent node.
 
 - It reads the run from the `TraceRecorder` in the graph's callbacks, or from the messages in state when there is none, and checks the agent's latest message.
-- If a claim gets a verdict in `fail_on` (default: fabricated, mutated, laundered), the gate returns a `Command` that sends the agent back with feedback: each claim, its verdict and what the source says, and "use the value your sources give, keep their hedge, or remove the claim". It does this up to `max_retries` times (default 2).
+- If a claim gets a verdict in `fail_on` (default: fabricated, mutated, laundered), the gate returns a `Command` that sends the agent back with feedback: each claim, its verdict and what the source says, "use the value your sources give, keep their hedge, or remove the claim", and a request for the whole revised answer with no notes about the changes. Without that last part, models tend to argue with the feedback inside the answer. It does this up to `max_retries` times (default 2).
 - After that, it calls `interrupt()` with the problem claims. A person resumes with `"approve"`, `"drop"` (removes the sentences that hold them) or `{"edit": text}`. With `ask_human=False` it moves on instead.
 - With the gate off, the tracer only reports.
 
@@ -132,21 +132,23 @@ The HTML report marks each sentence of the letter with its source: the record, t
 ## Model backends
 
 - **`claude` command-line tool:** structured output via `--json-schema`. This runs the demo graph. It has no native tool calling, so the demo's nodes call their tools in graph code, and the model returns structured decisions.
-- **Ollama:** a local model with native tool calling. This runs the deep-agent harness, which needs a tool-calling chat model. The dev machine has 16 GB of RAM, so this means a model of about 8B parameters.
+- **Ollama:** planned for a deep-agent harness on a local model with native tool calling. Not used: the dev machine has 16 GB of RAM, and the studies use the fallback under Risks instead, a research graph run through the command-line tool.
 - **Anthropic API:** supported in config, but not used by default.
 
 ## Measurement
 
 ### Study 1: how often claims break
 
-- **Targets:** the appeal graph, and a deep-agent research setup with subagents.
-- **Corpus:** a closed corpus of about 300 public pages, from CMS, CDC, FDA and Wikipedia (CC BY-SA, with attribution). A local BM25 search tool serves the pages. Every true claim must then trace to the corpus, every run is reproducible, and no search API is needed.
+- **Targets:** the appeal graph, and a research graph with a lead agent and researcher subagents. This is the fallback under Risks. The deep-agent harness would have needed a local model of about 8B parameters, and the risk that it would not finish the tasks was not worth taking in one week.
+- **Corpus:** a closed corpus of 318 public pages: 208 Wikipedia articles (CC BY-SA, with attribution), 60 MedlinePlus health topics and 50 FDA drug labels from openFDA. CMS and CDC pages refused scripted downloads, so MedlinePlus and openFDA, which both have APIs, took their place. A local BM25 search tool serves the pages. Every true claim must then trace to the corpus, every run is reproducible, and no search API is needed. The corpus is checked in, with the script that built it.
 - **Questions:** 50.
+- **Models:** Claude Haiku 5.5 and Claude Sonnet 5.5, through the `claude` command-line tool.
 - **Reported:** the share of anchored claims in the final answers, per verdict and per model.
 
 ### Study 2: injected errors
 
-- One false claim is placed in agent k's message.
+- In each run, one researcher's notes are changed before the next agent reads them: a number the researcher copied from its search results is raised by about 30 percent, or a year by three. The first or second researcher is chosen, alternating by question.
+- Thirty questions, each run with the gate off and on, on Claude Sonnet 5.5.
 - **Measured:**
   - how often it reaches the final answer with the gate off, and with it on
   - how many retries the gate needs
@@ -156,7 +158,7 @@ The HTML report marks each sentence of the letter with its source: the record, t
 ### Detector accuracy
 
 - **Unit fixtures:** hand-built traces with known verdicts.
-- **Reference labels:** 300 sampled claims, labeled blind by a stronger model than any model being checked. These are model labels, and the report says so.
+- **Reference labels:** up to 300 sampled claims, a fixed number per verdict, labeled blind by Claude Opus 5.5 against the run's sources. These are model labels, and the report says so. A first sample was used to find and fix mistakes in the detector. The reported numbers come from a second sample, drawn after the fixes, that leaves out every claim in the first.
 - **Reported:**
   - precision and recall per verdict
   - the share of claims settled without a model call
@@ -184,5 +186,5 @@ The HTML report marks each sentence of the letter with its source: the record, t
 
 ## Open questions
 
-- Which model, and how many calls per run, for the fallback check.
-- Whether the closed corpus is checked into the repo, or fetched by a script.
+- Which model, and how many calls per run, for the fallback check. Still open: the studies measure exact matching alone, so their numbers show what the free path catches.
+- Whether the closed corpus is checked into the repo, or fetched by a script. Settled: it is checked in (1.7 MB, gzipped) with the script that built it, so a claim can be checked against the exact text the runs saw.

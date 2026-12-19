@@ -1,0 +1,7 @@
+{
+ "seconds": 26.1,
+ "calls": 8,
+ "input_tokens": 25833,
+ "output_tokens": 2367,
+ "answer": "Diabetes: The American Diabetes Association (ADA) recommends diagnosis at an A1C (glycated hemoglobin) of 48 mmol/mol (6.5%) or higher. The ADA's 2010 Standards of Medical Care in Diabetes added HbA1c \u2265 48 mmol/mol (\u22656.5 DCCT %) as a diagnostic criterion. The NIDDK (NIH) describes type 2 diabetes as an A1C above 6.5%. The notes give no WHO A1C threshold, only WHO glucose criteria.\n\nPrediabetes: An A1C of 5.7% to 6.4% (38.9 to 46.4 mmol/mol). A normal A1C is below 5.7%. The notes take this range from NIDDK and the general \"Prediabetes\" article, not specifically from the ADA or WHO, whose criteria there are attributed only to fasting glucose and glucose tolerance values.\n\nConfirmation: A positive result, in the absence of unequivocal high blood sugar, should be confirmed by repeating any of the methods on a different day. The notes don't say specifically how this applies to A1C.\n\nLimitations: A1C may not accurately represent blood glucose levels and should not be used in certain conditions, such as iron-deficiency anemia, Vitamin B12 and folate deficiency, pregnancy, hemolytic anemia, an enlarged spleen, and end-stage kidney failure. A1C is also a weighted average over the life of red blood cells (117 days for men, 106 days in women), so it reflects roughly a three-month average rather than current glucose, with recent levels counting more heavily."
+}

@@ -1,0 +1,7 @@
+{
+ "seconds": 26.7,
+ "calls": 6,
+ "input_tokens": 18378,
+ "output_tokens": 4492,
+ "answer": "The notes describe Phase 0 through Phase IV. One source says new drugs are classified into five phases and another says four, and the notes don't explain the difference.\n\nPhase 0: Optional exploratory trials, also called human microdosing studies. Single subtherapeutic doses go to 10-15 subjects to gather pharmacokinetic data. They give no safety or efficacy data.\n\nPhase I: Safety testing starts in \"a few human subjects.\" No count is given.\n\nPhase II: A typical cancer Phase II study \"might include fewer than 30 people to estimate the response rate.\" The notes say it starts with 14 participants, then adds 10 to 20 more.\n\nPhase III: Drug development can expand \"to many study participants (potentially tens of thousands).\" The Moderna COVID-19 vaccine trial planned 30,000 volunteers, and enrollment was completed in October 2020. The notes call this one example, not a typical figure.\n\nPhase IV: No enrollment number is given. These postmarketing studies detect rare or long-term adverse effects \"over a much larger patient population and longer time period\" than Phases I\u2013III."
+}

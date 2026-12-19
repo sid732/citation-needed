@@ -1,0 +1,15 @@
+{
+ "seconds": 33.6,
+ "calls": 9,
+ "input_tokens": 31384,
+ "output_tokens": 3754,
+ "gate": true,
+ "injected": {
+  "original": "24 million",
+  "injected": "31 million",
+  "number": "31",
+  "start": 768
+ },
+ "drafts": 2,
+ "answer": "President Barack Obama signed the Affordable Care Act (formally the Patient Protection and Affordable Care Act) into law on March 23, 2010. It was amended by the Health Care and Education Reconciliation Act of 2010. Major provisions took effect in 2014.\n\nMain provisions:\n\n- Individual mandate: Everyone had to have insurance or pay a penalty, to broaden the risk pool and avoid adverse selection. Exemptions included undocumented immigrants, people whose coverage would cost more than 8% of household income, and Medicaid-eligible citizens not enrolled. The Tax Cuts and Jobs Act of 2017 set the penalty to $0 starting in 2019.\n- Pre-existing conditions: Insurers had to accept all applicants without charging based on pre-existing conditions or demographic status (except age). Guaranteed issue and partial community rating also apply.\n- Essential health benefits: Must be covered, including emergency services, hospitalization, maternity care, mental health, prescription drugs and pediatric services. States may require more.\n- Dependent coverage: Beginning September 23, 2010, young people could stay on parents' plans until 26.\n- Preventive care: No co-payments, co-insurance or deductibles for preventive care, vaccinations and screenings, including FDA-approved contraceptive methods. Religious organizations are exempt from the mandate.\n- Medicaid expansion: States were to cover anyone earning up to 138% of the federal poverty level from 2014. After the 2012 Sebelius ruling, states could opt out. As of March 2023, 40 states plus DC had expanded.\n- Subsidies: Premium tax credits are available through exchanges, creating a \"coverage gap\" in non-expansion states.\n- Medicare: Reimbursements were reduced for costly private Medicare Advantage policies and for hospitals failing efficiency and care standards.\n- Other: Bans on annual and lifetime caps, an out-of-pocket maximum, and bronze, silver, gold and platinum tiers.\n\nThe notes give no detail on how marketplaces work, subsidy amounts, or delivery system reform specifics."
+}

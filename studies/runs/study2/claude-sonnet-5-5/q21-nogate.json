@@ -1,0 +1,15 @@
+{
+ "seconds": 19.4,
+ "calls": 6,
+ "input_tokens": 25540,
+ "output_tokens": 1782,
+ "gate": false,
+ "injected": {
+  "original": "11 months",
+  "injected": "14 months",
+  "number": "14",
+  "start": 776
+ },
+ "drafts": 1,
+ "answer": "Efficacy: By November 2020 the vaccine had met the primary efficacy goals of its phase III trial, which had over 40,000 participants. Interim analysis showed a potential efficacy of 91.3% in preventing symptomatic infection within seven days of a second dose, with no serious safety concerns. The notes give no pivotal-trial figures for severe disease or for efficacy by age group for this vaccine. (An October 2021 phase III booster trial showed a booster about 14 months after the second dose restored 96% (95% CI, 89\u201399%) efficacy against symptomatic Delta disease.)\n\nUS authorization: The notes do not give the exact date of the first US authorization. They say that in December 2020 the FDA's VRBPAC \"voted to recommend EUA for the Pfizer\u2013BioNTech COVID-19 vaccine,\" but that is a committee recommendation, not the authorization itself. The notes also say that the UK was the first country to authorize the vaccine on an emergency basis in December 2020. The vaccine later became the first COVID-19 vaccine approved in the US by the FDA on 23 August 2021, which was a full approval rather than the first authorization. Because the notes say the emergency use authorization was revoked in August 2025, the first US authorization appears to have been an EUA, but the exact date is not stated."
+}

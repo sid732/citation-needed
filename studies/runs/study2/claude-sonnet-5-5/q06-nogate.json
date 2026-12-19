@@ -1,0 +1,15 @@
+{
+ "seconds": 25.1,
+ "calls": 8,
+ "input_tokens": 28985,
+ "output_tokens": 2301,
+ "gate": false,
+ "injected": {
+  "original": "958",
+  "injected": "1245",
+  "number": "1245",
+  "start": 682
+ },
+ "drafts": 1,
+ "answer": "Tirzepatide is sold as Mounjaro and Zepbound. The FDA considers it a first-in-class medication. The Zepbound drug label describes it as a glucose-dependent insulinotropic polypeptide (GIP) receptor and glucagon-like peptide-1 (GLP-1) receptor agonist. Mounjaro is used as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes. Zepbound is used for weight reduction and maintenance in adults with obesity, or overweight with at least one weight-related comorbidity, and for moderate to severe obstructive sleep apnea in adults with obesity.\n\nCompany: Eli Lilly manufactures the drug, and the FDA granted the approval of Zepbound to Eli Lilly. The notes do not say outright that Eli Lilly originally developed tirzepatide.\n\nFirst approval: The FDA approved tirzepatide (as Mounjaro) for type 2 diabetes in May 2022. The notes give only month and year, not the exact day.\n\nLater approvals: Zepbound was approved for weight loss in November 2023. In December 2024, the FDA approved Zepbound as the first medication for moderate to severe obstructive sleep apnea in adults with obesity. The GLP-1 receptor agonist article lists approval as \"2022/2024,\" which differs from the November 2023 weight-loss date, and the notes do not reconcile this."
+}

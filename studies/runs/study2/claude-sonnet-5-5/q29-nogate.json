@@ -1,0 +1,15 @@
+{
+ "seconds": 17.6,
+ "calls": 6,
+ "input_tokens": 20902,
+ "output_tokens": 1468,
+ "gate": false,
+ "injected": {
+  "original": "18 months",
+  "injected": "23 months",
+  "number": "23",
+  "start": 332
+ },
+ "drafts": 1,
+ "answer": "Two doses of the MMR vaccine are recommended for children. The \"MMR vaccine\" article says the first dose is typically given at twelve months and the second can come as early as one month after the first. In the US the second is given before kindergarten entry. The \"Measles\" article says that where measles is eliminated, the first dose is at 12\u201323 months with a second a few months later. In active outbreaks, an extra dose is recommended for infants 6\u201311 months. After two doses, 97% are protected against measles, 88% against mumps, and at least 97% against rubella. The notes give no specific adult dose count or schedule. The vaccine is recommended for adults without evidence of immunity, those with well-controlled HIV/AIDS, and, within 72 hours of measles exposure, those incompletely immunized.\n\nMeasles is extremely contagious. The \"Measles\" article calls it \"one of the most contagious human pathogens,\" with a basic reproduction number (R0) of between 12 and 18, meaning one infected person is expected to pass it to that many others in a community without immunity. It spreads mainly by airborne transmission: an infected person coughs, sneezes or talks, and a non-immune person inhales the virus-carrying droplets. The droplets \"can persist in the air for up to two hours.\" People are infectious from four days before to four days after the rash starts. At least 95% of the population should be vaccinated to prevent spread among those without immunity."
+}

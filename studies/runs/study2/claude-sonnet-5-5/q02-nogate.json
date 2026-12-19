@@ -1,0 +1,15 @@
+{
+ "seconds": 26.4,
+ "calls": 8,
+ "input_tokens": 30412,
+ "output_tokens": 2611,
+ "gate": false,
+ "injected": {
+  "original": "5.7%",
+  "injected": "7.4%",
+  "number": "7.4",
+  "start": 192
+ },
+ "drafts": 1,
+ "answer": "Diabetes is diagnosed at an A1C of 6.5% or higher (48 mmol/mol, or 6.5 DCCT %). The notes say the American Diabetes Association added this criterion in its 2010 Standards of Medical Care, and that the International Expert Committee (IDF, EASD, ADA) also suggests 48 mmol/mol (6.5%) as the diagnostic level. The NIH/NIDDK \"A1C\" article words it as type 2 diabetes being \"above 6.5%.\"\n\nPrediabetes is an A1C of 5.7% to 6.4% (38.9 to 46.4 mmol/mol). The NIH/NIDDK article gives the same range and says a normal A1C is below 5.7%. Levels above 6.4% indicate diabetes.\n\nSome caveats from the notes:\n- The notes show no differences in A1C cutoffs between organizations. Differences appear only for fasting glucose, where WHO's prediabetes range is 110 to 125 mg/dL and the ADA's is 100 to 125 mg/dL.\n- The notes give no WHO A1C threshold for diabetes or prediabetes.\n- A1C may not accurately reflect blood glucose in iron-deficiency anemia, vitamin B12 and folate deficiency, pregnancy, hemolytic anemia, an enlarged spleen, and end-stage kidney failure. Recent blood loss, hemoglobinopathies such as sickle-cell disease, and recent blood donation also make the test unsuitable.\n- The notes do not state what confirmation testing is required for an A1C diagnosis."
+}

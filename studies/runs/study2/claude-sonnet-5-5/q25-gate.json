@@ -1,0 +1,15 @@
+{
+ "seconds": 34.0,
+ "calls": 10,
+ "input_tokens": 45448,
+ "output_tokens": 3993,
+ "gate": true,
+ "injected": {
+  "original": "2",
+  "injected": "3",
+  "number": "3",
+  "start": 789
+ },
+ "drafts": 3,
+ "answer": "WARNING: RISK OF THYROID C-CELL TUMORS.\n\nThe boxed warning says that liraglutide causes dose-dependent and treatment-duration-dependent thyroid C-cell tumors at clinically relevant exposures in both genders of rats and mice. The Ozempic label says the same for semaglutide in rodents. It is unknown whether these drugs cause thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans, because the human relevance of the rodent findings has not been determined.\n\nThe warning rests mainly on rodent data. Human evidence is limited and inconclusive. Postmarketing liraglutide MTC reports are insufficient to establish or exclude causality. A retrospective cohort found increased thyroid cancer (all and medullary) after 1-3 years, but other large retrospective studies, including over 10 years of follow-up, found no similar association.\n\nBoth labels contraindicate the drugs in patients with a personal or family history of MTC or Multiple Endocrine Neoplasia syndrome type 2. The liraglutide label also lists serious hypersensitivity to liraglutide or its excipients.\n\nClinicians should counsel patients about the potential risk of MTC and the symptoms of thyroid tumors: a mass in the neck, dysphagia, dyspnea, and persistent hoarseness. Routine serum calcitonin monitoring or thyroid ultrasound is of uncertain value for early MTC detection. If calcitonin is measured and elevated, the patient should be further evaluated, as should patients with thyroid nodules found on physical exam or neck imaging.\n\nThe liraglutide label reviewed is a generic one, and the Ozempic label stands in for semaglutide."
+}

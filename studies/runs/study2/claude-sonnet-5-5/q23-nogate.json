@@ -1,0 +1,15 @@
+{
+ "seconds": 17.7,
+ "calls": 6,
+ "input_tokens": 22875,
+ "output_tokens": 1607,
+ "gate": false,
+ "injected": {
+  "original": "43%",
+  "injected": "56%",
+  "number": "56",
+  "start": 805
+ },
+ "drafts": 1,
+ "answer": "The notes do not give a typical percentage by which statins lower LDL cholesterol, either for the class as a whole or broken down by low, moderate or high intensity. They say statins are \"effective in lowering apolipoprotein B and LDL cholesterol,\" and that the effect varies by statin and dose.\n\nPotency, in decreasing order of LDL-lowering: cerivastatin (withdrawn August 2001), rosuvastatin, atorvastatin, simvastatin, lovastatin, pravastatin, fluvastatin. Pitavastatin's potency is \"similar to rosuvastatin\" in preliminary studies. Rosuvastatin's LDL effects are \"dose-related,\" and higher doses beat milligram-equivalent atorvastatin and milligram-equivalent or higher doses of simvastatin and pravastatin. Atorvastatin's effect is dose-dependent and amplified at higher doses. The one percentage given is from the AURORA trial, where LDL cholesterol fell 56% in people on regular hemodialysis. That is one trial population, not a general figure.\n\nFor the first statin, lovastatin (Mevacor, Merck) appears to be the first to reach the market, in 1987. The atorvastatin article says \"Mevacor, which was first marketed in 1987, was the industry's first statin.\" The notes do not explicitly give an FDA approval date or year. The 1987 date refers to marketing, so it is likely, but not confirmed, to match the approval year.\n\nFor typical percentage ranges by intensity, other sources would be needed."
+}

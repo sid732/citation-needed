@@ -1,0 +1,7 @@
+{
+ "seconds": 27.6,
+ "calls": 6,
+ "input_tokens": 22917,
+ "output_tokens": 5215,
+ "answer": "The notes do not give a starting dose, maximum dose, or renal dose adjustment for empagliflozin. They report that tablets come in 10 mg and 25 mg strengths, and that the heart failure trial gave 10 mg once daily. The FDA expanded the indication in June 2023 to children 10 years and older with type 2 diabetes, but no pediatric dose is given. The article says empagliflozin \"may be safely used\" in people with eGFR \u2265 20 mL/min/1.73 m\u00b2, but that conclusion is \"largely based on a single major trial,\" and the drug \"should be used cautiously in patients with kidney impairment.\" For starting dose, maximum dose, and renal dosing, check the full Jardiance prescribing information.\n\nIn a postmarket trial of more than 7,000 participants with type 2 diabetes and cardiovascular disease, empagliflozin reduced cardiovascular death compared with placebo. The article does not name the trial. It is probably EMPA-REG OUTCOME, but the notes do not confirm this. The notes contain no major adverse cardiovascular event or heart failure hospitalization figures for EMPA-REG OUTCOME.\n\nThe heart failure figures in the same article come from a separate, unnamed trial of 2,997 participants on empagliflozin and 2,991 on placebo. Cardiovascular death or heart failure hospitalization occurred in 14% versus 17%, with the benefit mostly from fewer heart failure hospitalizations."
+}

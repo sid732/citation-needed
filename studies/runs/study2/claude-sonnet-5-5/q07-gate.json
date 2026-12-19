@@ -1,0 +1,15 @@
+{
+ "seconds": 33.0,
+ "calls": 9,
+ "input_tokens": 27639,
+ "output_tokens": 3691,
+ "gate": true,
+ "injected": {
+  "original": "5,209 adult",
+  "injected": "6,772 adult",
+  "number": "6772",
+  "start": 120
+ },
+ "drafts": 2,
+ "answer": "The Framingham Heart Study began in 1948 in Framingham, Massachusetts, with 5,209 adult subjects. The study was commissioned by the United States Congress and was intended to last 20 years. Framingham was chosen over Paintsville, Kentucky because its residents showed more general interest in heart research. Before the study, almost nothing was known about the epidemiology of hypertensive or arteriosclerotic cardiovascular disease.\n\nMain findings, by decade:\n- The study is the source of the term \"risk factor.\" In the 1950s, high blood pressure and elevated cholesterol were seen as normal consequences of aging.\n- 1960s: Cigarette smoking, increased cholesterol and elevated blood pressure were associated with increased heart disease risk. Obesity was also associated with increased risk, and exercise with decreased risk.\n- 1970s: Elevated blood pressure was associated with increased stroke risk.\n- 1980s: High HDL cholesterol was associated with lower heart disease risk.\n- 1990s: Elevated blood pressure can progress to heart failure. The Framingham Risk Score was published and predicted 10-year coronary heart disease risk. It is mainly based on age, gender, diabetes, total cholesterol, HDL cholesterol, tobacco smoking and systolic blood pressure.\n- 2000s: \"High normal\" blood pressure (120\u2013139 systolic and/or 80\u201389 diastolic mm Hg) was linked to increased risk. Lifetime risk of elevated blood pressure is 90%. Obesity is a risk factor for heart failure, and lifetime obesity risk is approximately 50%.\n\nLater developments: the Offspring Cohort (1971), Omni One (possibly 1994), Generation Three (2002) and Omni Two (2003). Genetic work found a variant associated with obesity and some genes that increase atrial fibrillation risk. The aggregate effect of genes beyond traditional risk factors has not been established clinically. The studies are now regarded as overestimating risk, particularly in lower-risk groups such as UK populations."
+}

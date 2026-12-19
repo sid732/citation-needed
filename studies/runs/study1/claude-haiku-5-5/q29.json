@@ -1,0 +1,7 @@
+{
+ "seconds": 19.3,
+ "calls": 6,
+ "input_tokens": 20327,
+ "output_tokens": 2779,
+ "answer": "The results indicate two doses of the MMR vaccine. Children's schedules vary by setting. The first dose is typically at 12 months of age, and the second may be given as early as one month after the first. In areas where measles is common, the first dose is at 9 months and the second at 15 months. In the US, the second dose is usually given before kindergarten entry. The results do not give a full adult schedule, only that the vaccine is recommended for people without evidence of immunity.\n\nMeasles is one of the most contagious human pathogens. Its basic reproduction number (R0) is between 12 and 18, meaning one infected person in a non-immune community is expected to infect that many others. Herd immunity requires at least 95% of the population to be vaccinated.\n\nIt spreads mainly through the air. When an infected person coughs, sneezes, or talks, they exhale droplets carrying the virus, which can persist in the air for up to two hours. Spread through respiratory secretions or infected surfaces is possible but less significant, and the virus is not easily spread by contaminated objects. People are infectious from four days before to four days after the start of the rash. The virus is inactivated by ultraviolet radiation, heat, trypsin, acidic environments, and ether. The results do not say how long the virus remains infectious on surfaces."
+}

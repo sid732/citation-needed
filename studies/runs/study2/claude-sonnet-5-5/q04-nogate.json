@@ -1,0 +1,15 @@
+{
+ "seconds": 25.9,
+ "calls": 8,
+ "input_tokens": 28499,
+ "output_tokens": 2579,
+ "gate": false,
+ "injected": {
+  "original": "60",
+  "injected": "78",
+  "number": "78",
+  "start": 313
+ },
+ "drafts": 1,
+ "answer": "Type 2 diabetes accounts for most diabetes cases worldwide, though the two articles that give a figure differ slightly. The \"Diabetes\" article says it \"accounts for 85\u201390% of all cases worldwide.\" The \"Type 2 diabetes\" article says the International Diabetes Federation estimated nearly 537 million people had diabetes in 2021, \"90\u201395% of whom have type 2 diabetes.\" The notes give no separate percentage for type 1 or other types.\n\nMain risk factors:\n- Obesity or overweight: BMI over 30 (Diabetes) or over 25 (Type 2 diabetes). Excess body fat is associated with 30% of cases in people of Chinese and Japanese descent, 78\u201380% in those of European and African descent, and 100% in Pima Indians and Pacific Islanders. (One note gives 60\u201380% for European and African descent.)\n- Physical inactivity: lack of exercise is believed to cause 7% of cases. More than 90 minutes of daily activity reduces risk by 28%.\n- Diet: sugar-sweetened drinks, saturated and trans fats, and excessive white rice raise risk. Polyunsaturated and monounsaturated fats lower it.\n- Age: risk is higher over 35 and the disease is more common in middle-aged and older adults.\n- Family history.\n- Other factors: smoking, lack of sleep, psychological stress, urbanization, gestational diabetes, high-risk ethnicity, high blood pressure, and PCOS. Adverse childhood experiences raise risk by 32%.\n\nRisk is about 10 times higher in women with a history of gestational diabetes. The notes give no head-to-head ranking of non-modifiable versus modifiable factors. The \"Diabetes\" article says the disease is \"primarily due to lifestyle factors and genetics,\" and the \"Type 2 diabetes\" article describes a combination of the two. Progression from prediabetes can be slowed or reversed by lifestyle changes."
+}

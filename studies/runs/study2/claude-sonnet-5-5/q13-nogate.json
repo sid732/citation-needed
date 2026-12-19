@@ -1,0 +1,15 @@
+{
+ "seconds": 25.1,
+ "calls": 8,
+ "input_tokens": 30873,
+ "output_tokens": 2369,
+ "gate": false,
+ "injected": {
+  "original": "65",
+  "injected": "84",
+  "number": "84",
+  "start": 267
+ },
+ "drafts": 1,
+ "answer": "Medicare was created in July 1965, when Congress enacted it under Title XVIII of the Social Security Act through the Social Security Amendments of 1965. President Lyndon B. Johnson signed the law on July 30, 1965.\n\nPart A (hospital insurance): Covers hospital, skilled nursing, and hospice services.\n\nPart B (medical insurance): Covers outpatient services and helps pay for medical services that Part A doesn't cover. This includes:\n- Preventive services, such as yearly mammogram screenings and osteoporosis screening, covered at 100%.\n- Durable medical equipment, including canes, walkers, lift chairs, wheelchairs and mobility scooters.\n- Prosthetic devices, such as artificial limbs and breast prosthesis following mastectomy, one pair of eyeglasses following cataract surgery, and oxygen for home use.\n- Medically necessary emergency ambulance transport, and non-emergency ambulance transport if a physician orders it as medically necessary. Air ambulance may also be covered if specialized services are required.\n- Outpatient mental health services, at the 20% coinsurance rate.\n\nPart C (Medicare Advantage): Private-company health plans that wrap around traditional Medicare. Medicare pays the plan operator a fixed payment per enrollee, and the operator pays medical expenses. Plans must be actuarially equivalent to Original Medicare and can add items like dental, vision, annual physicals, coverage outside the U.S., and gym memberships, plus an out-of-pocket limit. The Medicare Advantage article says it was part of the original Social Security Act of 1965. It was renamed Medicare Advantage in 2003 under the MMA.\n\nPart D (prescription drugs): An optional program, delivered through private plans, that helps beneficiaries pay for mostly self-administered prescription drugs. It was enacted under the Medicare Modernization Act of 2003 and went into effect on January 1, 2006.\n\nMedicare does not cover all medical expenses or the cost of most long-term care."
+}

@@ -1,0 +1,7 @@
+{
+ "seconds": 33.2,
+ "calls": 8,
+ "input_tokens": 38502,
+ "output_tokens": 5734,
+ "answer": "Jonas Salk developed the inactivated poliovirus vaccine (IPV). Per [Polio], it was \"developed in 1952 by Jonas Salk at the University of Pittsburgh.\" Per [Polio], the vaccine's success was \"announced to the world on 12 April 1955.\" Per [Polio vaccine], \"the results of the field trial were announced on 12 April 1955.\" [Polio vaccine] says it was \"licensed in 1955\" without a specific day, and the notes do not give an exact U.S. license date. The 12 April 1955 date is the public announcement of the field trial results, not confirmed as the license date.\n\nAlbert Sabin's oral polio vaccine (OPV) differed in three ways:\n\n- **Vaccine type:** Salk's IPV is a killed virus, chemically inactivated with formalin. Sabin's OPV is a live, attenuated virus, made by repeated passage through nonhuman cells at subphysiological temperatures (Polio; Albert Sabin).\n- **Route:** IPV is given by injection. OPV is given by mouth, and the single-strain vaccines were first given as drops on sugar cubes (Polio; Albert Sabin).\n- **Licensing:** Sources differ. Albert Sabin and Polio vaccine say the type 1 and 2 strains were licensed in the US in 1961 and type 3 in 1962. Polio says OPV was \"Licensed in 1962.\" Polio vaccine says trivalent OPV was licensed in 1963. Albert Sabin says a single trivalent OPV was approved in 1964."
+}

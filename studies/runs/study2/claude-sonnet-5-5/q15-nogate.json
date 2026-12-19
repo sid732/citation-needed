@@ -1,0 +1,15 @@
+{
+ "seconds": 33.3,
+ "calls": 8,
+ "input_tokens": 40648,
+ "output_tokens": 3423,
+ "gate": false,
+ "injected": {
+  "original": "10 new",
+  "injected": "13 new",
+  "number": "13",
+  "start": 476
+ },
+ "drafts": 1,
+ "answer": "The notes only partly answer this.\n\n**Negotiation:** The Inflation Reduction Act of 2022 lets HHS negotiate prices of select prescription drugs in Medicare Part D beginning in 2026 and in Part B beginning in 2028. This reverses the 2003 Medicare Part D law that prevented negotiation. Negotiation covers certain drugs, starting at 10 new ones per year by 2026 and rising to more than 20 additional ones per year by 2029. One note says 13 rather than 10 for the start, so the notes conflict on that number. The first ten Part D negotiated prices were announced in August 2024, and the first group's negotiated prices take effect in 2026. The only specific price given is $231 for a 30-day supply of Eliquis (apixaban).\n\n**Out-of-pocket costs:** The law has provisions that \"cap insulin costs at $35/month and will cap out-of-pocket drug costs at $2,000 for people on Medicare.\" Changes to Part D, low-income subsidies, vaccine coverage, and insulin are listed at $44 billion. The notes credit the Affordable Care Act and later legislation, not the Inflation Reduction Act, with closing the coverage gap, or \"doughnut hole,\" from the beneficiary's perspective. They give no detail on free recommended vaccines.\n\n**Rebates and revenue:** Drug price reform, including negotiation and rebates from drug makers who price gouge, was estimated at $281 billion over 10 years. The notes do not explain how the inflation rebate is triggered, calculated, or applied to Part B versus Part D. They give no measured effect on prices or spending beyond that estimate.\n\n**Premium stabilization:** The Biden administration announced a \"Premium Stabilization Demonstration\" in 2024 to support implementation. The second Trump administration announced its conclusion in July 2026. The notes give no figures on its effect on premiums or spending."
+}

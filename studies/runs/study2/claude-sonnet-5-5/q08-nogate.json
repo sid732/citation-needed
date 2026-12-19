@@ -1,0 +1,15 @@
+{
+ "seconds": 19.9,
+ "calls": 6,
+ "input_tokens": 21562,
+ "output_tokens": 1778,
+ "gate": false,
+ "injected": {
+  "original": "30",
+  "injected": "39",
+  "number": "39",
+  "start": 650
+ },
+ "drafts": 1,
+ "answer": "Kidney failure is defined by an eGFR/GFR below 15 mL/min/1.73 m\u00b2. This corresponds to stage 5 CKD, described as \"Established kidney failure (GFR <15 mL/min/1.73 m\u00b2), permanent kidney replacement therapy, or end-stage kidney disease.\" At stage 5, kidney replacement therapy (dialysis or a kidney transplant) is usually required. Stage 5 is not automatically dialysis-dependent, though, since people who have not yet started replacement therapy are still classed as non-dialysis-dependent CKD.\n\nThe number of CKD stages is not settled in the notes. The Kidney failure article says CKD is divided into 5 stages (1-5) according to eGFR, with normal eGFR in CKD1 and less than 15 ml/min in CKD5. The Glomerular filtration rate article says CKD severity is described by six stages. It says the most severe three are defined by the MDRD-eGFR value, while the first three also depend on other evidence of kidney disease (e.g., proteinuria). The six likely reflects the G3a/G3b split, but the notes do not say so.\n\nThe notes give no eGFR ranges for G1, G2, G3a, G3b or G4, apart from \"normal\" for G1. The Chronic kidney disease article describes stage 4 (GFR 15-29) as \"Preparation for kidney replacement therapy,\" though it also contains a statement that GFR less than 39 is stage 4 kidney disease."
+}

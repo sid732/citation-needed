@@ -1,0 +1,7 @@
+{
+ "seconds": 29.9,
+ "calls": 8,
+ "input_tokens": 52844,
+ "output_tokens": 5226,
+ "answer": "Pembrolizumab, sold as Keytruda, is a humanized monoclonal IgG4 kappa antibody used in cancer immunotherapy to treat many cancers. It is a PD-1 (programmed cell death protein 1) inhibitor, a type of immune checkpoint inhibitor.\n\nIt targets PD-1 on lymphocytes. Normally, PD-1 on activated T cells binds PD-L1 or PD-L2 on normal cells, which deactivates the T cell's attack. Many cancers make PD-L1, which shuts down the body's ability to kill the tumor. By blocking PD-1, pembrolizumab keeps T cells active, which \"allows the immune system to target and destroy cancer cells.\"\n\nIt was first FDA-approved in September 2014, for advanced melanoma. The approval covers use after ipilimumab, or after ipilimumab and a BRAF inhibitor, in advanced melanoma patients who carry a BRAF mutation. The \"Pembrolizumab\" article says it was \"approved for medical use in the United States in 2014.\" The same article says the 2014 approval was granted \"under the Fast Track Development Program,\" but it also says Merck received a breakthrough therapy designation in 2013. The notes do not resolve which designation applied."
+}

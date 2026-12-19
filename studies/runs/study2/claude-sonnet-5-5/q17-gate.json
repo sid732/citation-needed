@@ -1,0 +1,15 @@
+{
+ "seconds": 25.3,
+ "calls": 7,
+ "input_tokens": 23133,
+ "output_tokens": 2258,
+ "gate": true,
+ "injected": {
+  "original": "1,000 patients",
+  "injected": "1,300 patients",
+  "number": "1300",
+  "start": 948
+ },
+ "drafts": 2,
+ "answer": "The Orphan Drug Act of 1983, signed by President Reagan on 4 January 1983, covers drugs, vaccines, and diagnostic agents for diseases affecting less than 200,000 American citizens. Its incentives for drug makers are:\n\n- Seven-year market exclusivity. It begins only at FDA approval and is independent of patent status. A competitor with a drug for the same indication must prove its drug is therapeutically superior.\n- Tax credits equal to half of development costs, later changed to a fifteen-year carry-forward and a three-year carry-back applicable in a profitable year.\n- Grants for drug development.\n- Fast-track approvals of drugs for rare diseases.\n- Expanded access to the Investigational New Drug Program.\n- User fee waivers: the law was later amended to waive user fees charged under PDUFA.\n\nOrphan regulations also lessen some statistical burdens in trials of rare-disease drugs. Designation only means the sponsor qualifies for benefits such as market exclusivity and reduced taxes. It does not show that the drug is safe, effective, or legal to market.\n\nOn how many people a rare disease can affect: US law defines it as fewer than 200,000 patients. The notes do not say how many Americans are affected by rare diseases in total. The closest figure is that, as of 2010, 200 of the roughly 7,000 officially designated orphan diseases had become treatable, but that counts diseases, not people."
+}

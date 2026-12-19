@@ -1,0 +1,15 @@
+{
+ "seconds": 18.8,
+ "calls": 6,
+ "input_tokens": 20544,
+ "output_tokens": 1621,
+ "gate": false,
+ "injected": {
+  "original": "1,000 patients",
+  "injected": "1,300 patients",
+  "number": "1300",
+  "start": 1150
+ },
+ "drafts": 1,
+ "answer": "The Orphan Drug Act of 1983, signed by President Reagan on 4 January 1983, covers drugs, vaccines and diagnostic agents for diseases affecting fewer than 200,000 American citizens. Its incentives for drug makers included:\n\n- Seven-year market exclusivity for the developer of the orphan drug. It begins at FDA approval and is independent of patent status. A competitor with a drug for the same indication must prove it is therapeutically superior.\n- Tax credits equal to half of development costs, later changed to a fifteen-year carry-forward and a three-year carry-back applicable in profitable years.\n- Grants for drug development.\n- Fast-track approvals for drugs indicated for rare diseases.\n- Expanded access to the Investigational New Drug Program.\n- A later amendment waiving user fees charged under PDUFA.\n\nDesignation itself means only that the sponsor qualifies for benefits such as market exclusivity and reduced taxes, not that the drug is safe, effective or legal to market. Orphan drug regulations also lessen some statistical burdens, since a phase III trial of 1,300 patients may not be possible.\n\nOn the size of a rare disease: the Wikipedia article \"Prescription drug prices in the United States\" says orphan drugs treat rare diseases, \"defined in the United States as those affecting fewer than 200,000 patients.\" That is the only numeric threshold in the notes. The \"Orphan Drug Act of 1983\" article itself describes rare diseases only as those that \"affect small numbers of individuals residing in the United States.\" The 200,000 figure comes from a secondary article, not the statute's own text, and the notes don't say whether it refers to current patients or some other measure of prevalence."
+}

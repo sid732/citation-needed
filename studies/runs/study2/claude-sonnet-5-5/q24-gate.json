@@ -1,0 +1,15 @@
+{
+ "seconds": 33.4,
+ "calls": 9,
+ "input_tokens": 33318,
+ "output_tokens": 3292,
+ "gate": true,
+ "injected": {
+  "original": "10.4 million globally",
+  "injected": "13.5 million globally",
+  "number": "13.5",
+  "start": 282
+ },
+ "drafts": 2,
+ "answer": "Hypertension definition: The notes' hypertension article says normal resting blood pressure is under 120/80 mmHg, and elevated is 120-129 systolic with under 80 diastolic. High blood pressure is present if resting pressure is persistently at or above 130/80 mmHg (stage 1) or 140/90 mmHg (stage 2). The article does not attribute these categories to ACC/AHA by name. Diagnosis requires elevated measurements on at least two separate occasions, and ambulatory monitoring over 12 to 24 hours is described as the most accurate way to confirm it. The notes give no diagnostic thresholds from European guidelines. The 2025 American Heart Association guidelines recommend medication at an average of 140/90 mmHg or higher, or at 130/80 or higher with a 10-year cardiovascular risk of 7.5% or more. That concerns treatment, not diagnosis.\n\nPrevalence: Globally, high blood pressure affects 33% of the population, and about half of those affected do not know they have it. The date of that figure is not specified, and it is not attributed to WHO. In 2019 it was believed to have been a factor in 19% of all deaths. The notes give no US hypertension prevalence, and none of the data come from CDC or WHO, so figures from those sources cannot be confirmed. The notes also give no adult prevalence by age, sex, or guideline threshold. They say it affects 1% to 5% of children and adolescents and around 0.2 to 3% of newborns, and that primary hypertension usually develops over time as you get older."
+}

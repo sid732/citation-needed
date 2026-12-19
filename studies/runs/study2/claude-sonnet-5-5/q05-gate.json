@@ -1,0 +1,15 @@
+{
+ "seconds": 30.1,
+ "calls": 7,
+ "input_tokens": 26151,
+ "output_tokens": 3004,
+ "gate": true,
+ "injected": {
+  "original": "6-phosphatase",
+  "injected": "8-phosphatase",
+  "number": "8",
+  "start": 750
+ },
+ "drafts": 2,
+ "answer": "Metformin's molecular mechanism is \"not completely understood.\" Proposed mechanisms include inhibition of mitochondrial respiratory chain complex I, AMPK activation, inhibition of glucagon-induced cAMP elevation with reduced PKA activation, complex IV-mediated inhibition of GPD2 (reducing glycerol's contribution to gluconeogenesis), and gut microbiota effects.\n\nLiver: Metformin decreases liver gluconeogenesis. People with type 2 diabetes have on average three times the normal rate, and metformin reduces this by over one-third.\n\nAMPK: AMPK activation was required for the inhibitory effect on liver glucose production, via small heterodimer partner. However, some actions are AMPK-independent, AMPK likely has a modest overall effect, and its activity is not likely to directly decrease hepatic gluconeogenesis. How metformin activates AMPK remains uncertain (raised cytosolic AMP; a newer theory involves PEN-2).\n\nInsulin sensitivity: Metformin increases insulin sensitivity and peripheral glucose uptake (via phosphorylation of GLUT4 enhancer factor). It raises AMPK activity in skeletal muscle, which drives GLUT4 to the plasma membrane.\n\nIntestine: It decreases glucose absorption from the gastrointestinal tract and alters gut microbiota, possibly affecting GLP-1 secretion; increased agmatine production is of uncertain importance. It also increases GDF15 secretion, which reduces appetite.\n\nUS availability: The FDA did not approve metformin for type 2 diabetes until 1994 (no month or day given). Glucophage, produced under license by Bristol-Myers Squibb, was the first branded metformin formulation marketed in the U.S., beginning on 3 March 1995. Earlier, metformin was introduced in France in 1957, appeared in the British National Formulary in 1958, and was approved in Canada in 1972."
+}

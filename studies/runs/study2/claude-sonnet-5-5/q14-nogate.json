@@ -1,0 +1,15 @@
+{
+ "seconds": 25.6,
+ "calls": 8,
+ "input_tokens": 29681,
+ "output_tokens": 2172,
+ "gate": false,
+ "injected": {
+  "original": "33 million subscribers",
+  "injected": "43 million subscribers",
+  "number": "43",
+  "start": 127
+ },
+ "drafts": 1,
+ "answer": "Medicare Advantage (Part C) is a health plan offered by private companies that \"wraps around traditional Medicare.\" Medicare pays the plan operator a fixed payment for each enrollee, and the operator pays their medical expenses. Traditional Medicare instead pays providers directly on a fee-for-service basis.\n\nPlans must offer coverage that meets or exceeds Parts A and B and be actuarially equivalent. They have an annual out-of-pocket limit, typically $1500 to $8000 (2023), which Parts A and B lack. Extras can include dental, vision, annual physicals, and gym memberships. Most plans are managed care plans, either HMOs or PPOs, and MA-PD plans include drug coverage.\n\nShare enrolled: the notes give 49% of Medicare beneficiaries in 2024, up from 24% in 2010. However, the notes disagree on the count. One says 33 million people, another says 43 million, and the 33 million figure appears twice. Over 98% of enrollees were in a zero-premium MA-PD plan.\n\nCaveats: this figure comes from the Wikipedia article on Medicare Advantage, not from a KFF analysis or CMS enrollment tables. The 2024 figure is also not necessarily the most recent, and the notes give no enrollment share or count after 2024."
+}

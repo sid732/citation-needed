@@ -1,0 +1,15 @@
+{
+ "seconds": 31.6,
+ "calls": 9,
+ "input_tokens": 37104,
+ "output_tokens": 3268,
+ "gate": true,
+ "injected": {
+  "original": "2",
+  "injected": "3",
+  "number": "3",
+  "start": 507
+ },
+ "drafts": 2,
+ "answer": "Lecanemab (brand name Leqembi) is a monoclonal antibody, described as an \"amyloid beta-directed antibody.\" The drug label calls lecanemab-irmb a \"recombinant humanized immunoglobulin gamma 1 (IgG1) monoclonal antibody.\" It is directed against \"aggregated soluble and insoluble forms of amyloid beta.\" It is indicated for Alzheimer's disease, with treatment started in patients with mild cognitive impairment or mild dementia. It is not for people who already have moderate or severe dementia. One caveat: clinical trials showed small or no clinically significant efficacy, and a 2026 Cochrane review found no effect or at best small effect.\n\nIn January 2023 the FDA approved it \"via the accelerated approval pathway for the treatment of Alzheimer's disease,\" with Eisai R&D Management Co., Ltd. receiving the approval. In July 2023 \"the FDA converted lecanemab to traditional approval.\" The notes give only months, not specific days.\n\nThe main side effect concern is amyloid-related imaging abnormalities (ARIA), which carry a boxed warning for ARIA with edema (ARIA-E) and with hemosiderin deposition (ARIA-H). ARIA usually occurs early and is usually asymptomatic, but it can be serious, life-threatening or fatal. In Study 3, ARIA occurred in 21% (191/898) versus 9% (84/897) on placebo. Intracerebral hemorrhage >1 cm occurred in 0.7% (6/898) versus 0.1% (1/897) on placebo, and fatal events were observed. Higher risk applies to ApoE \u03b54 homozygotes and to patients with pretreatment microhemorrhages and/or superficial siderosis. Other common side effects are headache and infusion-related reactions."
+}

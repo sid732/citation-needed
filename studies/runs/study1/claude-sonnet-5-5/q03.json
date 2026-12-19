@@ -1,0 +1,7 @@
+{
+ "seconds": 18.7,
+ "calls": 6,
+ "input_tokens": 27594,
+ "output_tokens": 1506,
+ "answer": "The notes do not say when the FDA first approved semaglutide (Ozempic). No result gives an approval date, so I can't confirm the date or the initial indication. The current label lists these indications:\n- An adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.\n- Reducing major adverse cardiovascular events in adults with type 2 diabetes and established cardiovascular disease.\n- Reducing the risk of sustained eGFR decline, end-stage kidney disease and cardiovascular death in adults with type 2 diabetes and chronic kidney disease.\n\nThe notes suggest type 2 diabetes was the original focus, since the label's clinical studies are all in that population, but they do not confirm this.\n\nThe highest weekly dose on the Ozempic label is 2 mg injected subcutaneously once weekly. Section 2.2 of the label states: \"The maximum recommended dosage is 2 mg once weekly.\" For glycemic control, the dose starts at 0.25 mg once weekly for 4 weeks, then rises to 0.5 mg. It can go to 1 mg after at least 4 weeks on 0.5 mg, and to 2 mg after at least 4 weeks on 1 mg. For patients with type 2 diabetes and chronic kidney disease, the maintenance dosage is 1 mg once weekly.\n\nThe notes give no revision date for the label, so I can't confirm this is the most current version."
+}

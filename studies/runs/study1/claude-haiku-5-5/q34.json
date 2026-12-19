@@ -1,0 +1,7 @@
+{
+ "seconds": 27.2,
+ "calls": 6,
+ "input_tokens": 28095,
+ "output_tokens": 5193,
+ "answer": "Imatinib (Gleevec) is indicated for:\n\n1. Newly diagnosed adult and pediatric Philadelphia chromosome-positive (Ph+) chronic myeloid leukemia (CML) in chronic phase\n2. Ph+ CML in blast crisis, accelerated phase, or chronic phase after interferon-alpha failure\n3. Relapsed or refractory Ph+ acute lymphoblastic leukemia (ALL) in adults\n4. Newly diagnosed Ph+ ALL in pediatric patients, with chemotherapy\n5. Myelodysplastic/myeloproliferative diseases with PDGFR gene re-arrangements, in adults\n6. Aggressive systemic mastocytosis without the D816V c-Kit mutation or with unknown c-Kit status, in adults\n7. Hypereosinophilic syndrome and/or chronic eosinophilic leukemia, in adults\n8. Unresectable, recurrent and/or metastatic dermatofibrosarcoma protuberans, in adults\n9. Unresectable and/or metastatic Kit (CD117)-positive gastrointestinal stromal tumors (GIST)\n10. Adjuvant treatment of adults following resection of Kit (CD117)-positive GIST\n\nThe FDA approved imatinib in May 2001, only two and a half years after the new drug application was submitted. Another \"Imatinib\" article says it was approved for medical use in the United States in 2001.\n\nThe notes do not state the indication granted at the May 2001 approval. The notes also report that the FDA first approved imatinib for advanced GIST in 2002, and approved adjuvant use after resection of KIT-positive GIST on 1 February 2012. Gleevec was approved for children with Ph+ ALL on 25 January 2013."
+}

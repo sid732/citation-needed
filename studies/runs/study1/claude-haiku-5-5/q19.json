@@ -1,0 +1,7 @@
+{
+ "seconds": 23.1,
+ "calls": 6,
+ "input_tokens": 19930,
+ "output_tokens": 3990,
+ "answer": "Accelerated approval is an FDA program that speeds approval of drugs for serious conditions that fill an unmet medical need. Drugs can initially be tested using a surrogate endpoint, \"or something that is thought to predict clinical benefit.\" An example is tumor reduction instead of overall survival. Drugs must still be tested in trials using endpoints that demonstrate clinical benefit, which the article calls \"phase 4 confirmatory trials.\" If clinical benefit is not shown, the FDA may withdraw approval.\n\nThe FDA initiated the Accelerated Approval Program in 1992.\n\nThe notes do not identify the legal authority or legislation that established or codified the program. They also do not define \"reasonably likely to predict clinical benefit\" or \"intermediate clinical endpoint.\""
+}

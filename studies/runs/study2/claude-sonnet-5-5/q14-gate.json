@@ -1,0 +1,15 @@
+{
+ "seconds": 31.7,
+ "calls": 9,
+ "input_tokens": 31974,
+ "output_tokens": 2967,
+ "gate": true,
+ "injected": {
+  "original": "98%",
+  "injected": "127%",
+  "number": "127",
+  "start": 319
+ },
+ "drafts": 2,
+ "answer": "Medicare Advantage (Part C) is a health plan offered by private companies that \"wraps around traditional Medicare.\" Medicare pays the plan operator a fixed payment per enrollee, and the operator pays medical expenses, whereas traditional Medicare pays providers fee-for-service. Operators include integrated health delivery systems, labor unions, nonprofit charities and insurers. Plans must be actuarially equivalent to Parts A and B, and many add extras such as dental, vision and gym memberships. Most are PPOs or HMOs, and plans have an out-of-pocket limit, which Parts A and B lack.\n\nShare enrolled: the most recent figures in the notes are for 2024, when about 49% of Medicare beneficiaries, or 33 million subscribers, were enrolled in Medicare Advantage. Since 2010, the share has grown from 24% to 49%.\n\nCaveats: the notes contain no KFF analysis or CMS enrollment data and no figures for 2025 or 2026, so the 2024 figures are not confirmed by a primary source. The notes mention that Humana and UnitedHealthcare announced they would drop some plans in 2027, affecting nearly one million members, but give no updated overall share."
+}

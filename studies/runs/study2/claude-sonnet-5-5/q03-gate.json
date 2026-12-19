@@ -1,0 +1,15 @@
+{
+ "seconds": 18.8,
+ "calls": 6,
+ "input_tokens": 28302,
+ "output_tokens": 1722,
+ "gate": true,
+ "injected": {
+  "original": "2 mg",
+  "injected": "3 mg",
+  "number": "3",
+  "start": 34
+ },
+ "drafts": 1,
+ "answer": "The notes don't say when the FDA first approved semaglutide (Ozempic). None of the sources gives a US approval date. The label lists the current indications but doesn't say which was approved first or when. Glycemic control in adults with type 2 diabetes is the most plausible original indication, but the notes say this is not confirmed.\n\nOn the highest weekly dose, the notes conflict. One sentence says the maximum recommended dosage is 3 mg injected subcutaneously once weekly, citing section 2.2 of the Ozempic label. The dosing details in the same notes top out at 2 mg:\n\n- Treatment starts at 0.25 mg once weekly for 4 weeks, then goes to 0.5 mg.\n- The dose may go to 1 mg after at least 4 weeks on 0.5 mg.\n- It may go to 2 mg after at least 4 weeks on 1 mg.\n- The recommended maintenance dosages are 0.5 mg, 1 mg, or 2 mg once weekly.\n- The 8 mg/3 mL pen delivers 2 mg per injection, and the prefilled syringes only go up to 1 mg.\n\nNothing in the notes describes a step to 3 mg. The step-by-step dosing and the pen strength point to 2 mg as the highest dose, so the 3 mg figure looks inconsistent and should be checked against the label itself."
+}

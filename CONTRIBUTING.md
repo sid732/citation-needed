@@ -24,3 +24,11 @@ npx loose-ends check --base origin/dev
 ```
 
 [loose-ends](https://github.com/sid732/loose-ends) fails a pull request that adds code nothing reaches, or that leaves replaced code behind. If code is meant to be unused for now, mark it with a `# loose-ends: dormant <reason>` comment.
+
+## Releases
+
+1. In a pull request into `dev`, set the new version in `pyproject.toml` and run `uv lock`.
+2. Merge `dev` into `main` as above.
+3. Tag the merge commit on `main` with the version (`git tag v0.1.0`) and push the tag.
+
+The tag starts `.github/workflows/release.yml`. It checks that the tag matches the version, runs the tests, builds the package and publishes it to PyPI through trusted publishing, so no token is stored in the repository. The PyPI project needs a trusted publisher for this repository, the workflow `release.yml` and the environment `pypi`.

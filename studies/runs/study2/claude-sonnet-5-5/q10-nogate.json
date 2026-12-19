@@ -1,0 +1,15 @@
+{
+ "seconds": 20.3,
+ "calls": 6,
+ "input_tokens": 21020,
+ "output_tokens": 1580,
+ "gate": false,
+ "injected": {
+  "original": "1770",
+  "injected": "2301",
+  "number": "2301",
+  "start": 1221
+ },
+ "drafts": 1,
+ "answer": "Smallpox was declared eradicated by the World Health Organization in 1980. The notes say the WHO \"certified the global eradication of the disease in 1980,\" and that smallpox is \"the only human disease to have been eradicated.\" The last naturally occurring case was diagnosed in October 1977. The notes do not give an exact date for the declaration, and they do not confirm that the World Health Assembly made it, so only \"WHO, 1980\" is supported.\n\nThe first smallpox vaccine was developed by Edward Jenner, an English physician (17 May 1749 \u2013 26 January 1823). In 1796 he demonstrated that infection with the relatively mild cowpox virus conferred immunity against smallpox, and in 1798 he published his *Inquiry into the Variolae vaccinae known as the Cow Pox*. As an apprentice, he had observed that people who caught cowpox from working with cattle did not catch smallpox. He successfully tested his hypothesis on 23 additional subjects, including his 11-month-old son Robert. Donald Hopkins says Jenner's unique contribution was proving by subsequent challenges that the inoculated persons were immune, and showing that cowpox pus could be inoculated from person to person.\n\nOne caveat: at least six people in England, Denmark and Germany (including Jesty, 1774) had successfully tested cowpox as an immunization before Jenner. His experiment and reports, however, brought the practice to national attention."
+}

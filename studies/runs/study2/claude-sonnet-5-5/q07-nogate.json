@@ -1,0 +1,15 @@
+{
+ "seconds": 26.1,
+ "calls": 8,
+ "input_tokens": 26421,
+ "output_tokens": 2670,
+ "gate": false,
+ "injected": {
+  "original": "5,209 adult",
+  "injected": "6,772 adult",
+  "number": "6772",
+  "start": 132
+ },
+ "drafts": 1,
+ "answer": "The Framingham Heart Study began in 1948 in Framingham, Massachusetts. The notes give two subject counts: 6,772 adult subjects in one place and 5,209 in another. The Original Cohort was 5,209 men and women aged 30 to 62 with no history of heart attack or stroke. Before the study, almost nothing was known about the epidemiology of hypertensive or arteriosclerotic cardiovascular disease.\n\nMain findings by decade:\n- 1960s: Cigarette smoking, increased cholesterol and elevated blood pressure are associated with increased heart disease risk. Exercise is associated with decreased risk, and obesity with increased risk.\n- 1970s: Elevated blood pressure is associated with increased stroke risk.\n- 1980s: High HDL cholesterol is associated with lower heart disease risk.\n- 1990s: The Framingham Risk Score is published and predicts 10-year risk of future coronary heart disease events. Lifetime CHD risk at age 40 is 50% for men and 33% for women.\n- 2000s: \"High normal blood pressure\" (120-139/80-89 mm Hg) is linked to increased risk. Obesity is a risk factor for heart failure. Lifetime risk of elevated blood pressure is 90%.\n\nThe score is mainly based on age, gender, diabetes, total cholesterol, HDL cholesterol, smoking and systolic blood pressure. Genetic work found an obesity-associated variant in the 100 K Study, but the genes' aggregate effect beyond traditional risk factors has not been established clinically.\n\nThe notes do not explicitly describe how the term \"risk factors\" was coined. They only show these associations were turned into a risk score."
+}

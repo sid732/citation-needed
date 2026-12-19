@@ -1,0 +1,15 @@
+{
+ "seconds": 31.2,
+ "calls": 8,
+ "input_tokens": 27721,
+ "output_tokens": 3703,
+ "gate": true,
+ "injected": {
+  "original": "20,000",
+  "injected": "26,000",
+  "number": "26000",
+  "start": 485
+ },
+ "drafts": 3,
+ "answer": "The Kefauver Harris Amendment (Drug Amendments of 1962), signed by President John F. Kennedy on October 10, 1962, responded to the thalidomide tragedy.\n\nRequirements for drug makers:\n- Prove drugs are both safe and effective. Before this, companies only had to show safety. The law introduced a \"proof-of-efficacy\" requirement for the first time, and a New Drug Application had to show both.\n- Disclose all side effects encountered in testing.\n- Obtain informed consent from patients in clinical trials.\n- Report adverse drug reactions to the FDA.\n- Accept expanded FDA oversight of manufacturers and stronger control of human experimentation. The 1962 hearings led to good manufacturing practices being seen as covering both process and product quality.\n- Follow rules for ads and labels, with accurate disclosure of side effects and efficacy.\n- Stop marketing cheap generics as expensive \"breakthrough\" drugs under new trade names.\n- Pre-1962 drugs were classified as effective, ineffective, or needing further study through the Drug Efficacy Study Implementation.\n\nThe notes give no details on specific manufacturing inspection mechanisms.\n\nThe disaster: Thalidomide was first marketed in 1957 in West Germany (as Contergan) for anxiety, sleeplessness and morning sickness. It was removed from the European market in 1961 after \"massive pressure from the press and public.\" An estimated 10,000 infants were severely harmed, and about 40% died around birth. Survivors had limb, eye, urinary tract and heart problems, including amelia and phocomelia.\n\nIn the US, Richardson-Merrell applied for approval in September 1960. FDA reviewer Frances Kelsey did not rely on company information, which included no test results, and refused the company's six demands for approval. Still, unapproved \"testing\" distribution led to at least 17 documented US cases, possibly up to 100. Kennedy gave her the President's Award for Distinguished Federal Civilian Service in 1962."
+}

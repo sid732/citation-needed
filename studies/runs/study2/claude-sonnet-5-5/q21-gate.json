@@ -1,0 +1,15 @@
+{
+ "seconds": 27.2,
+ "calls": 7,
+ "input_tokens": 26583,
+ "output_tokens": 2712,
+ "gate": true,
+ "injected": {
+  "original": "93",
+  "injected": "121",
+  "number": "121",
+  "start": 668
+ },
+ "drafts": 2,
+ "answer": "Efficacy in the trial: By November 2020, the vaccine had met the primary efficacy goals of its phase III trial, with \"over 40,000 people participating.\" Interim analysis showed \"a potential efficacy of 91.3% in preventing symptomatic infection within seven days of a second dose,\" with no serious safety concerns. The notes give no severe-disease efficacy figure from the phase 3 trial. Severe-disease figures for this vaccine come only from later real-world data: a Qatar case-control study found effectiveness against severe disease, hospitalization and death peaked at 96% in the second month and stayed almost stable through the sixth month.\n\nFirst US authorization: The notes do not give the exact date of the first US FDA authorization or the initial age group it covered. They say that in December 2020 a committee voted to recommend an emergency use authorization (EUA) for the vaccine, but a committee recommendation is not the authorization itself. They also say it was the first COVID-19 vaccine authorized for emergency use by a stringent regulatory authority, with the UK the first country to authorize it, in December 2020. On 23 August 2021 it became the first COVID-19 vaccine approved in the US by the FDA, which is a full approval rather than the first authorization. The EUA was revoked in August 2025.\n\nThe only age details in the notes concern other products: the bivalent booster in August 2022 for ages twelve and older, and Moderna's December 2020 EUA for ages 18 and older. Neither gives the initial Pfizer-BioNTech age group."
+}
