@@ -17,6 +17,7 @@ citation-needed = "citation_needed.cli:main"
 
 [project.urls]
 Repository = "https://github.com/sid732/citation-needed"
+Issues = "https://github.com/sid732/citation-needed/issues"
 
 [build-system]
 requires = ["uv_build>=0.13.3,<0.14.0"]
