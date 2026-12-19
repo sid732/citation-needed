@@ -1,10 +1,13 @@
 # citation-needed
 
+[![PyPI](https://img.shields.io/pypi/v/citation-needed)](https://pypi.org/project/citation-needed/)
+[![CI](https://github.com/sid732/citation-needed/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sid732/citation-needed/actions/workflows/ci.yml)
+
 Trace every claim in a LangGraph multi-agent run back to the tool result it came from, and flag the claims that have none.
 
 In a multi-agent run, one agent's guess can become the next agent's fact. citation-needed follows each number, date, code and name through the handoffs and reports where it first appeared. A claim that no tool result supports gets `[citation needed]`.
 
-**Status:** version 0.1.0. The numbers under [Results](#results) come from real runs. [docs/design.md](https://github.com/sid732/citation-needed/blob/main/docs/design.md) describes the design and how it was measured.
+**Status:** version 0.1.0, on [PyPI](https://pypi.org/project/citation-needed/). The numbers under [Results](#results) come from real runs. [docs/design.md](https://github.com/sid732/citation-needed/blob/main/docs/design.md) describes the design and how it was measured.
 
 ## Install
 
@@ -12,7 +15,7 @@ In a multi-agent run, one agent's guess can become the next agent's fact. citati
 pip install citation-needed
 ```
 
-It needs Python 3.11 or later.
+It needs Python 3.11 or later. If you only want the `citation-needed` command, `uv tool install citation-needed` or `pipx install citation-needed` puts it in an environment of its own.
 
 ## Usage
 
