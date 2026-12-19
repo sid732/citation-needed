@@ -1,0 +1,7 @@
+{
+ "seconds": 26.7,
+ "calls": 8,
+ "input_tokens": 22802,
+ "output_tokens": 4008,
+ "answer": "FHIR (Fast Healthcare Interoperability Resources, pronounced \"fire\") is a technical standard for health information exchange. It describes data formats and elements called \"resources,\" plus an API for exchanging electronic health records (EHRs). It builds on HL7 version 2.x and 3.x, uses a REST protocol and JSON, XML, or RDF, and exposes discrete elements such as patients, admissions, diagnostic reports, and medications, each retrievable through its own resource URL.\n\nHL7 International publishes FHIR.\n\nThe notes do not say when FHIR was first released, first drafted, or first published as an initial version. None of the sources gives a date or version number for that. The notes mention related dates, but these are not the first release: in December 2014, the Argonaut Project committed to publishing FHIR profiles by May 2015, and in 2014 the U.S. Health IT Policy and Health IT Standards committees endorsed more public (open) APIs. A source such as HL7's own FHIR history or release notes would be needed to answer the release question."
+}

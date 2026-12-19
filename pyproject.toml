@@ -1,6 +1,6 @@
 [project]
 name = "citation-needed"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Trace every claim in a LangGraph multi-agent run back to its source, and flag the ones with none"
 license = "MIT"
 license-files = ["LICENSE"]

@@ -1,0 +1,15 @@
+{
+ "seconds": 26.4,
+ "calls": 8,
+ "input_tokens": 31127,
+ "output_tokens": 2656,
+ "gate": false,
+ "injected": {
+  "original": "3.0",
+  "injected": "4.0",
+  "number": "4.0",
+  "start": 117
+ },
+ "drafts": 1,
+ "answer": "Dose: Per the ELIQUIS label, the recommended dose for most patients with nonvalvular atrial fibrillation is 5 mg orally twice daily. The dose is reduced to 2.5 mg twice daily in patients with at least two of the following: age 80 years or older, body weight 60 kg or less, or serum creatinine 1.5 mg/dL or higher. The notes do not give dose adjustments for interacting drugs, so that criterion can't be stated.\n\nVersus warfarin: In ARISTOTLE, 18,201 patients with nonvalvular AF were randomized to apixaban or warfarin (INR 2.0-4.0) and followed a median of 89 weeks. Apixaban was superior for stroke or systemic embolism: 212 events (1.27%/year) vs 265 (1.60%/year), HR 0.79 (95% CI 0.66-0.95), p=0.01. Hemorrhagic stroke was 0.24%/year vs 0.47%/year (HR 0.51, 0.35-0.75). Ischemic strokes were similar (0.83%/year vs 0.82%/year, HR 1.02, 0.81-1.29). Systemic embolism was 15 vs 17 (HR 0.87, 0.44-1.75). The label says the advantage came mainly from fewer hemorrhagic strokes and ischemic strokes with hemorrhagic conversion, and that apixaban had significantly fewer major bleeds. Warfarin patients' mean time in therapeutic range was 62%.\n\nMore broadly, DOACs including apixaban are \"at least as effective as warfarin\" for stroke or systemic embolism in AF without moderate-to-severe mitral stenosis or mechanical valves, with a significantly lower risk of intracranial hemorrhage. Apixaban is described as showing \"both superior efficacy and safety.\"\n\nGaps: The notes give no effect sizes for intracranial hemorrhage, no direct major bleeding rates versus warfarin beyond the label's statement, and nothing on mortality, older adults, meta-analyses, or real-world studies. Data on apixaban in severely decreased kidney function and hemodialysis are limited, and optimal dosing there is undetermined."
+}

@@ -1,0 +1,15 @@
+{
+ "seconds": 28.2,
+ "calls": 8,
+ "input_tokens": 36693,
+ "output_tokens": 2455,
+ "gate": true,
+ "injected": {
+  "original": "440,000 received",
+  "injected": "572,000 received",
+  "number": "572000",
+  "start": 897
+ },
+ "drafts": 1,
+ "answer": "Jonas Salk, working with a team at the University of Pittsburgh, developed the first widely used polio vaccine, an inactivated vaccine, in 1952. The team included Julius Youngner, Byron Bennett, L. James Lewis, and Lorraine Friedman, and Leone N. Farrell invented a key technique that enabled mass production. It was licensed in 1955 (the notes give only the year, not an exact date) and announced as safe and effective on 12 April 1955, after the Francis Field Trial, which found it 60-70% effective against PV1, over 90% against PV2 and PV3, and 94% against bulbar polio.\n\nHow Sabin's vaccine differed:\n- Type and administration: Salk's vaccine (IPV) is formalin-killed poliovirus given by injection. Sabin's (OPV) is live, attenuated virus given by mouth, at first on sugar cubes.\n- Immunity: IPV gives bloodstream immunity that stops viremia and protects motor neurons, but it doesn't prevent intestinal replication and is less effective at stopping fecal-oral spread. After three IPV doses, at least 99% are protected. A single trivalent OPV dose immunizes about 50% of recipients, and three doses give over 95%. OPV blocks oral-oral and fecal-oral transmission and can spread to unvaccinated contacts, giving community immunity.\n- Advantages: OPV is inexpensive, easy to administer, and produces excellent intestinal immunity.\n- Risks: IPV is very safe, with mild redness or pain at the injection site, and it cannot revert, so most industrialized countries switched to it. OPV causes about three vaccine-associated paralytic cases per million doses (versus 5,000 per million after infection), and its virus can rarely revert to a paralytic form. In 2017, cVDPV cases outnumbered wild cases."
+}

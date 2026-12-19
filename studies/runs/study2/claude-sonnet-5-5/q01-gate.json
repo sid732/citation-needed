@@ -1,0 +1,15 @@
+{
+ "seconds": 32.8,
+ "calls": 9,
+ "input_tokens": 42597,
+ "output_tokens": 3316,
+ "gate": true,
+ "injected": {
+  "original": "14-year",
+  "injected": "18-year",
+  "number": "18",
+  "start": 365
+ },
+ "drafts": 2,
+ "answer": "Insulin was first injected into a human on January 11, 1922, at Toronto General Hospital. The patient was 14-year-old Leonard Thompson. Only the Frederick Banting article gives that date and the hospital. The sources differ on details: the Macleod article gives Thompson's age as 13 and calls the first human clinical trial unsuccessful, then calls the January 1922 trial the first successful one. The Best article says Best and Banting gave their pancreatic extracts \"prematurely\" to Thompson, who had a severe allergic reaction. The Collip article says Thompson recovered after Collip prepared a purer extract.\n\nThe researchers credited, with different roles, are:\n- Frederick Banting came up with the approach after reading about the pancreas and isolated insulin at the University of Toronto with Best, in Macleod's lab.\n- Charles Best, a 22-year-old medical student, was Banting's assistant.\n- John Macleod, professor of physiology at Toronto, supplied the lab, ten dogs and the assistants. He interpreted data, managed clinical trials and presented the work.\n- James Collip, a biochemist assigned in December 1921, purified the extract. In January 1922 he prepared one pure enough for clinical use.\n\nBanting and Macleod received the 1923 Nobel Prize in Physiology or Medicine. Best and Collip were omitted. Banting split his prize money with Best, and Macleod gave half of his to Collip. Macleod's inclusion was controversial. Banting's version was that Macleod's role was negligible, but the committee concluded Banting \"would not have found the way to insulin without the guidance of Macleod.\" In 1972 the Nobel Foundation conceded that omitting Best was a mistake. Banting, Best and Collip shared the patent, sold to the University of Toronto for one dollar. Nicolae Paulescu had reported a pancreas extract, \"pancrein,\" eight months before Banting and Best's paper."
+}

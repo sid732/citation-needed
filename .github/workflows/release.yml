@@ -1,0 +1,31 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  pypi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.3.2
+        with:
+          version: "0.13.3"
+          python-version: "3.13"
+      - name: Tag matches the version in pyproject.toml
+        run: test "${GITHUB_REF_NAME#v}" = "$(uv version --short)"
+      - run: uv sync --locked
+      - run: uv run pytest
+      - run: uv build
+      - name: Installed wheel runs
+        run: uv run --isolated --no-project --with dist/*.whl citation-needed --help
+      - run: uv publish --trusted-publishing always

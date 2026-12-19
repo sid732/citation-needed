@@ -1,0 +1,7 @@
+{
+ "seconds": 24.9,
+ "calls": 8,
+ "input_tokens": 27743,
+ "output_tokens": 2146,
+ "answer": "Finerenone (Kerendia) is a non-steroidal mineralocorticoid receptor antagonist. According to the drug label, it is used to:\n\n1. Reduce the risk of sustained eGFR decline, end-stage kidney disease, cardiovascular death, non-fatal myocardial infarction, and hospitalization for heart failure in adults with chronic kidney disease (CKD) associated with type 2 diabetes.\n2. Reduce urinary albumin-to-creatinine ratio (UACR), which is expected to reduce the risk of sustained eGFR decline and end-stage kidney disease, in adults with CKD associated with type 1 diabetes.\n3. Reduce the risk of cardiovascular death, hospitalization for heart failure, and urgent heart failure visits in adults with heart failure with LVEF \u2265 40%.\n\nApproval: It was approved for medical use in the United States in July 2021, with the initial indication being CKD associated with type 2 diabetes. The FDA granted priority review and fast track designations. In the European Union it was approved in February 2022, following a positive CHMP opinion in December 2021, and the EU indication is only CKD associated with type 2 diabetes in adults.\n\nThe notes give no dates for the later US expansions (type 1 diabetes CKD and heart failure with LVEF \u2265 40%), and nothing on a Japan PMDA approval.\n\nSupporting evidence: in a study of 5,674 adults with CKD and type 2 diabetes, 504 of 2,833 finerenone participants had a composite kidney event versus 600 of 2,841 on placebo."
+}

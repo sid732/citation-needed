@@ -1,0 +1,15 @@
+{
+ "seconds": 23.0,
+ "calls": 8,
+ "input_tokens": 29336,
+ "output_tokens": 2119,
+ "gate": true,
+ "injected": {
+  "original": "34.7%",
+  "injected": "45.1%",
+  "number": "45.1",
+  "start": 859
+ },
+ "drafts": 1,
+ "answer": "MRSA (methicillin-resistant Staphylococcus aureus) is a group of Staphylococcus aureus strains resistant to \u03b2-lactam antibiotics, including methicillin, oxacillin, and cephalosporins. It is a Gram-positive, spherical bacterium, and the mecA gene is always present in it. Strains that cannot resist these drugs are called MSSA.\n\nDeaths: The notes say MRSA \"caused more than 100,000 deaths worldwide attributable to antimicrobial resistance in 2019.\" That is a single-year figure for 2019, not a recent annual trend. The notes give no annual US death figure.\n\nInfections: The notes do not give a count of MRSA infections per year, either for the United States or worldwide, and they do not break cases down into healthcare-associated versus community-associated totals. They describe hospital-acquired, community-associated, and livestock-associated forms only qualitatively.\n\nAnswering the US death question and the infection question would need a source such as CDC surveillance reports or a global burden study, which the notes do not include."
+}

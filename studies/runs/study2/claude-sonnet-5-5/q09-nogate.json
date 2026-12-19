@@ -1,0 +1,15 @@
+{
+ "seconds": 25.7,
+ "calls": 8,
+ "input_tokens": 37586,
+ "output_tokens": 2359,
+ "gate": false,
+ "injected": {
+  "original": "440,000 received",
+  "injected": "572,000 received",
+  "number": "572000",
+  "start": 720
+ },
+ "drafts": 1,
+ "answer": "Jonas Salk, with a University of Pittsburgh team (Julius Youngner, Byron Bennett, L. James Lewis, Lorraine Friedman), developed the first widely used polio vaccine, an inactivated (\"killed\") virus vaccine, in 1952. It was licensed in 1955; the notes give only the year, not a specific licensing date. Results of the Francis Field Trial were announced on 12 April 1955: 60\u201370% effective against PV1, over 90% against PV2 and PV3, and 94% against bulbar polio.\n\nThe Sabin vaccine differed in several ways:\n\nType and administration: Salk's is an inactivated poliovirus vaccine (IPV), chemically inactivated with formalin and injected. Sabin's is a live, attenuated oral vaccine (OPV), first given as drops on sugar cubes, and easier and cheaper to make.\n\nImmunity: Two IPV doses give protective antibody in 90 percent or more, and three doses in at least 99 percent. One dose of trivalent OPV immunizes about 50 percent, and three doses more than 95 percent. IPV confers bloodstream (IgG-mediated) immunity but is less effective at stopping fecal\u2013oral spread. OPV replicates in the gut, blocks fecal\u2013oral transmission, and can spread to unvaccinated contacts.\n\nSafety: IPV is very safe, with mild redness or pain at the injection site. OPV causes about three vaccine-associated paralytic polio cases per million doses, versus 5,000 per million after infection, and the vaccine virus can revert (cVDPV).\n\nSabin licensing: Types 1 and 2 were licensed in the US in 1961 and type 3 in 1962. Sources conflict on the trivalent date: 1962, 1963, or 1964."
+}

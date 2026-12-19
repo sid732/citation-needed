@@ -1,0 +1,7 @@
+{
+ "seconds": 28.0,
+ "calls": 6,
+ "input_tokens": 22920,
+ "output_tokens": 4681,
+ "answer": "The HPV vaccine is estimated to prevent cervical cancer about 70%, anal cancer about 80%, vaginal cancer about 60%, and vulvar cancer about 40%. It also prevents over 90% of HPV-positive oropharyngeal cancers. It also protects against penile cancer, but no percentage is given.\n\nRoutine: All 11- to 12-year-olds should receive two doses, 6 to 12 months apart.\n\nCatch-up: The CDC recommends vaccination for males aged 13 to 21 who were not previously vaccinated or did not complete the three-dose series, and for those under 27 who are not fully vaccinated. Three doses are required for ages 15 and older.\n\nAge range: The US recommendation covers women and men aged 9 to 26, and the vaccine is approved for ages 27 to 45. The FDA expanded Gardasil 9 approval to men and women aged 27 to 45 in 2018.\n\nShared clinical decision-making: The notes do not address this or give an age range for it."
+}

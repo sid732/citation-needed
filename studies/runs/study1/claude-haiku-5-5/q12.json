@@ -1,0 +1,7 @@
+{
+ "seconds": 31.7,
+ "calls": 8,
+ "input_tokens": 30510,
+ "output_tokens": 5249,
+ "answer": "In 1937, the S. E. Massengill Company marketed \"Elixir Sulfanilamide,\" a liquid sulfanilamide preparation dissolved in diethylene glycol (DEG), a poisonous solvent. Harold Watkins, the company's chief pharmacist and chemist, did not know DEG was toxic. Sales began in September 1937. By October 11, the American Medical Association had received a report of several deaths. The product was sold without safety testing because no law then required it, and Massengill performed none. Its testing examined only appearance, flavor, and fragrance, not toxicity. Watkins died by suicide while awaiting trial.\n\nThe poisoning \"is believed to have killed 107 people,\" according to one source. Another says \"at least 100 deaths were blamed on the medication.\" A third describes \"the death of more than 100 patients.\" The sources differ slightly, and none report how many people were poisoned or injured without dying.\n\nThe incident led Congress to pass the Federal Food, Drug, and Cosmetic Act of 1938. The Act required drug companies to perform animal safety tests on proposed new drugs and to submit the data to the FDA before marketing them. It also gave the FDA authority over the safety of food, drugs, medical devices, and cosmetics, and it replaced the Pure Food and Drug Act of 1906. Massengill had earlier paid a minimum fine under the 1906 Act for labeling the product an \"elixir\" without ethanol."
+}

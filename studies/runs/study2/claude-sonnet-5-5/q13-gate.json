@@ -1,0 +1,15 @@
+{
+ "seconds": 27.2,
+ "calls": 9,
+ "input_tokens": 33136,
+ "output_tokens": 2793,
+ "gate": true,
+ "injected": {
+  "original": "65",
+  "injected": "84",
+  "number": "84",
+  "start": 147
+ },
+ "drafts": 2,
+ "answer": "Medicare was created in July 1965, when Congress enacted it under Title XVIII of the Social Security Act. President Lyndon B. Johnson signed the Social Security Amendments of 1965 into law on July 30, 1965. The notes say it was meant to provide health insurance to people regardless of income or medical history.\n\nPart A (hospital insurance) covers hospital, skilled nursing, and hospice services. The notes give no more detailed list of Part A services.\n\nPart B (medical insurance) covers outpatient services and helps pay for medical services that Part A doesn't cover. This includes preventive services such as yearly mammogram screenings and osteoporosis screening at 100%, durable medical equipment, prosthetic devices, one pair of eyeglasses after cataract surgery, oxygen for home use, medically necessary ambulance transport, and most lab services at 100%.\n\nPart C (Medicare Advantage) is a health plan type offered by private companies that wraps around traditional Medicare. Medicare pays the plan operator a fixed payment per enrollee, and the operator pays medical expenses. Plans must meet or exceed Original Medicare standards and may add items such as self-administered prescription drugs, dental, vision, annual physicals, coverage outside the United States, and gym memberships. The notes give no single founding date for Part C. It was renamed Medicare Advantage in 2003 under the MMA.\n\nPart D is an optional federal program that helps beneficiaries pay for self-administered prescription drugs, delivered through private insurance plans. It was enacted in the Medicare Modernization Act of 2003 and went into effect on January 1, 2006. Enrollment requires Part A or B."
+}

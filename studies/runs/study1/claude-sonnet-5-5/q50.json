@@ -1,0 +1,7 @@
+{
+ "seconds": 16.7,
+ "calls": 6,
+ "input_tokens": 24419,
+ "output_tokens": 1335,
+ "answer": "Medicaid was created in 1965 by the Social Security Amendments of 1965, which added Title XIX to the Social Security Act. President Lyndon B. Johnson signed the amendments on July 30, 1965, establishing both Medicare and Medicaid. Under the program, part of Johnson's Great Society agenda, the federal government provided matching funds to states to provide Medical Assistance to residents who met eligibility requirements. By 1982, all states were participating, with Arizona the last.\n\nAs for how many people it covers, the notes give no current figure from CMS or KFF. The most recent numbers are for 2022, and the Medicaid article gives two different ones:\n\n- According to CMS, Medicaid provided health care services to more than 92 million people in 2022.\n- The same article also says Medicaid provided taxpayer-funded health insurance to 85 million low-income and disabled people as of 2022.\n\nThe article does not say whether either number includes CHIP. Older figures: Medicaid covered 68.4 million people as of July 2017, or 74.3 million including the Children's Health Insurance Program (CHIP). CHIP covered 7.7 million children during federal fiscal year 2010.\n\nThe notes contain nothing on enrollment for 2023 through 2026, so I can't state a current total."
+}

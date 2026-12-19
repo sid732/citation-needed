@@ -1,0 +1,15 @@
+{
+ "seconds": 36.9,
+ "calls": 9,
+ "input_tokens": 41606,
+ "output_tokens": 3753,
+ "gate": true,
+ "injected": {
+  "original": "10 new",
+  "injected": "13 new",
+  "number": "13",
+  "start": 497
+ },
+ "drafts": 2,
+ "answer": "The notes only partly answer this.\n\nNegotiation: The Inflation Reduction Act of 2022 lets HHS negotiate prices of select drugs in Medicare Part D beginning in 2026 and Part B beginning in 2028. This reverses the ban created when Congress set up Part D in 2003. The first ten Part D negotiated prices were announced in August 2024, and in 2026 the negotiated prices for the first group of 10 high-cost drugs take effect. Negotiation starts at 10 new drugs per year by 2026 and rises to more than 20 additional drugs per year by 2029.\n\nOut-of-pocket costs: The law contains provisions that \"cap insulin costs at $35/month and will cap out-of-pocket drug costs at $2,000 for people on Medicare, among other provisions.\" For comparison, the 2020 standard benefit had a $6,350 Out-of-Pocket Threshold, which \"is not a cap on out-of-pocket spending,\" since beneficiaries kept paying 5% coinsurance or a nominal copayment in the Catastrophic phase. Changes to Part D, low-income subsidies, vaccine coverage and insulin are listed at $44 billion.\n\nPrice increases and savings: The law includes \"rebates from drug makers who price gouge.\" Together with negotiation, prescription drug price reform was estimated to raise $281 billion over 10 years.\n\nNot covered in the notes: the names of the selected drugs, the selection criteria, the negotiated price figures, whether catastrophic cost-sharing is eliminated, free recommended vaccines, when the cap and insulin limit take effect, how the inflation rebates work, and any effect on Part D premiums or plan and manufacturer liability."
+}

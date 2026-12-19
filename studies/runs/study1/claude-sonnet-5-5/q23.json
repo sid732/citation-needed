@@ -1,0 +1,7 @@
+{
+ "seconds": 16.9,
+ "calls": 6,
+ "input_tokens": 23619,
+ "output_tokens": 1510,
+ "answer": "The notes do not say how much statins lower LDL cholesterol. None of the sources gives percentage reductions by statin type or by low, moderate or high intensity. What they do say is general:\n\n- Statins are \"effective in lowering apolipoprotein B and LDL cholesterol,\" with no figures given.\n- The effect of atorvastatin on outcomes is \"dose-dependent and is amplified at higher doses.\" A 2014 meta-analysis found high-dose statin therapy \"significantly superior\" to moderate or low-intensity therapy in reducing plaque volume in people with acute coronary syndrome. That concerns plaque, not LDL percentages.\n- Rosuvastatin was billed as a \"super-statin\" with \"improved cholesterol reduction\" versus rivals, but no numbers are given.\n\nThe first statin to reach the market was lovastatin (brand name Mevacor, from Merck), first marketed in 1987. The Atorvastatin article states: \"Mevacor, which was first marketed in 1987, was the industry's first statin.\"\n\nOne caveat: the notes say \"first marketed in 1987\" and do not explicitly mention FDA approval or give an approval date. Marketing in 1987 implies approval by then, but no source states the approval date itself.\n\nFor background, mevastatin was isolated in 1976 by Akira Endo, and lovastatin in 1979 by Hoffman and colleagues. Mevastatin was not marketed."
+}

@@ -1,0 +1,10 @@
+{
+ "seconds": 16.9,
+ "calls": 6,
+ "input_tokens": 21597,
+ "output_tokens": 1418,
+ "gate": false,
+ "injected": null,
+ "drafts": 1,
+ "answer": "Penicillin was discovered in 1928 by the Scottish physician Alexander Fleming, as a crude extract of P. rubens (the mould later named benzylpenicillin, or penicillin G, came from Penicillium rubens). He published the discovery in 1929.\n\nTurning it into a usable drug fell to Howard Florey, Ernst Chain and their Oxford team. The purified compound (penicillin F) was isolated in 1940, and several clinical trials followed. By mid-1942 the team had produced pure penicillin as a yellow powder.\n\nMass production is less clear-cut. The Alexander Fleming article says the team developed methods for mass production and distribution \"in 1945.\" However, the same article describes an earlier push: the Penicillin Committee was created on 5 April 1943 to produce penicillin rapidly in large quantities with American companies, and by D-Day in 1944 enough had been produced to treat all wounded Allied troops. So the notes give 1945 for mass production methods, but they also show large-scale production already under way by 1943\u20131944.\n\nFleming, Florey and Chain shared the 1945 Nobel Prize in Physiology or Medicine."
+}

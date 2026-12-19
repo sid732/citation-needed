@@ -1,0 +1,15 @@
+{
+ "seconds": 30.9,
+ "calls": 8,
+ "input_tokens": 45714,
+ "output_tokens": 3531,
+ "gate": false,
+ "injected": {
+  "original": "5.3 mmol/L",
+  "injected": "6.9 mmol/L",
+  "number": "6.9",
+  "start": 1251
+ },
+ "drafts": 1,
+ "answer": "Causes: DKA stems from a lack of insulin, with elevated glucagon. Precipitants include reduced insulin doses or missed doses, infection (insulin demands rise but the failing pancreas cannot match them), acute febrile illness, reduced caloric intake, ketogenic diet, surgery, volume depletion, and alcohol abuse. Type 2 diabetes and pancreatic disorders are also risk factors. SGLT2 inhibitors can cause euglycemic DKA, with glucose possibly below 250 mg/dL.\n\nMechanism: Without insulin, the liver releases more glucose. Glucose spills into urine, causing osmotic diuresis and loss of sodium and potassium. Fat breakdown produces free fatty acids, which the liver converts to ketone bodies (aceto-acetate and \u03b2-hydroxybutyrate). These cause metabolic acidosis, and hyperventilation follows (Kussmaul respiration in its extreme form). Dehydration worsens insulin resistance. The average adult water deficit is about 6 liters. The notes don't name counterregulatory hormones beyond glucagon.\n\nTreatment: The notes only partly cover this. The aim is to replace lost fluids and electrolytes while using insulin to suppress high blood sugar and ketone production. ICU or high-dependency admission may be necessary. Regular insulin is the treatment of choice. Whether adults need an insulin loading dose is an open question. Bicarbonate is discouraged, though some guidelines allow it for pH<6.9.\n\nPotassium: Hypokalemia often follows treatment, so continuous heart rate monitoring and repeated potassium measurements are recommended. The notes give conflicting thresholds for adding potassium to IV fluids: 6.9 mmol/L in one place and 5.3 mmol/L in another. If potassium falls below 3.3 mmol/L, insulin may need to be interrupted.\n\nCerebral edema: This occurs in up to 1% of children and is unusual in adults. Treatment is slow fluids, ICU care, and mannitol or 3% hypertonic saline, though the ideal treatment is not established.\n\nThe notes give no specific fluid types, volumes, rates, insulin doses, or glucose targets."
+}

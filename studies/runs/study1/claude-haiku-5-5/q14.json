@@ -1,0 +1,7 @@
+{
+ "seconds": 20.7,
+ "calls": 6,
+ "input_tokens": 20143,
+ "output_tokens": 3281,
+ "answer": "Medicare Advantage (Medicare Part C) is a private health plan option that \"wraps around traditional Medicare.\" Under Part C, Medicare pays a plan operator a fixed payment for each enrollee, and the operator pays the enrollee's medical expenses. Traditional Medicare instead pays providers fee-for-service.\n\nIn 2024, about 33 million people, or 49% of Medicare beneficiaries, were enrolled in Medicare Advantage."
+}

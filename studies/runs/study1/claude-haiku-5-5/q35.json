@@ -1,0 +1,7 @@
+{
+ "seconds": 20.5,
+ "calls": 6,
+ "input_tokens": 21808,
+ "output_tokens": 3363,
+ "answer": "HbA1c is glycated hemoglobin. Glucose bonds to hemoglobin without an enzyme (glycation). In hemoglobin, glucose condenses with the N-terminal end of the beta chain to form a Schiff base, which undergoes an Amadori rearrangement to become 1-deoxyfructose. HbA1c is defined as beta-N-1-deoxy fructosyl hemoglobin.\n\nOnce hemoglobin is glycated, it stays that way, so glycated hemoglobin in a red cell reflects average glucose exposure over the cell's life. Red cells live about 117 days in men and 106 days in women, so HbA1c is a weighted average in which recent days count most. The Glycated hemoglobin article describes the test as a three-month average because red cells live three to four months. The Diabetes Type 2 article describes A1C as the average blood glucose over the past 3 months.\n\nThe relationship between HbA1c and average glucose is linear. The Glycated hemoglobin article gives an approximate mapping from HbA1c (DCCT percentage, %) to estimated average glucose (eAG):\n\n- eAG (mg/dL) = 28.7 \u00d7 A1c \u2212 46.7\n- eAG (mmol/L) = 1.59 \u00d7 A1c \u2212 2.59\n\nThe article notes that 95% confidence intervals are given in parentheses, but those values are not included in the notes."
+}

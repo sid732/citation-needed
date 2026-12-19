@@ -1,0 +1,468 @@
+{
+ "study1": {
+  "claude-haiku-5-5/research": {
+   "runs": 50,
+   "final_answer": {
+    "claims": 1151,
+    "counts": {
+     "grounded": 1104,
+     "relayed": 18,
+     "computed": 0,
+     "laundered": 1,
+     "mutated": 11,
+     "fabricated": 17
+    },
+    "percent": {
+     "grounded": 95.9,
+     "relayed": 1.6,
+     "computed": 0.0,
+     "laundered": 0.1,
+     "mutated": 1.0,
+     "fabricated": 1.5
+    }
+   },
+   "intermediate": {
+    "claims": 2462,
+    "counts": {
+     "grounded": 2377,
+     "relayed": 0,
+     "computed": 3,
+     "laundered": 4,
+     "mutated": 23,
+     "fabricated": 55
+    },
+    "percent": {
+     "grounded": 96.5,
+     "relayed": 0.0,
+     "computed": 0.1,
+     "laundered": 0.2,
+     "mutated": 0.9,
+     "fabricated": 2.2
+    }
+   },
+   "runs_with_fabricated_or_mutated_final_claim": 15,
+   "check_ms_per_run": 71.5,
+   "model_calls_per_run": 6.9
+  },
+  "claude-haiku-5-5/appeal": {
+   "runs": 5,
+   "final_answer": {
+    "claims": 232,
+    "counts": {
+     "grounded": 229,
+     "relayed": 1,
+     "computed": 0,
+     "laundered": 0,
+     "mutated": 0,
+     "fabricated": 2
+    },
+    "percent": {
+     "grounded": 98.7,
+     "relayed": 0.4,
+     "computed": 0.0,
+     "laundered": 0.0,
+     "mutated": 0.0,
+     "fabricated": 0.9
+    }
+   },
+   "intermediate": {
+    "claims": 892,
+    "counts": {
+     "grounded": 809,
+     "relayed": 3,
+     "computed": 5,
+     "laundered": 0,
+     "mutated": 7,
+     "fabricated": 68
+    },
+    "percent": {
+     "grounded": 90.7,
+     "relayed": 0.3,
+     "computed": 0.6,
+     "laundered": 0.0,
+     "mutated": 0.8,
+     "fabricated": 7.6
+    }
+   },
+   "runs_with_fabricated_or_mutated_final_claim": 2,
+   "check_ms_per_run": 35.6,
+   "model_calls_per_run": 10.0
+  },
+  "claude-sonnet-5-5/research": {
+   "runs": 50,
+   "final_answer": {
+    "claims": 1451,
+    "counts": {
+     "grounded": 1388,
+     "relayed": 25,
+     "computed": 0,
+     "laundered": 6,
+     "mutated": 15,
+     "fabricated": 17
+    },
+    "percent": {
+     "grounded": 95.7,
+     "relayed": 1.7,
+     "computed": 0.0,
+     "laundered": 0.4,
+     "mutated": 1.0,
+     "fabricated": 1.2
+    }
+   },
+   "intermediate": {
+    "claims": 3011,
+    "counts": {
+     "grounded": 2887,
+     "relayed": 5,
+     "computed": 6,
+     "laundered": 4,
+     "mutated": 26,
+     "fabricated": 83
+    },
+    "percent": {
+     "grounded": 95.9,
+     "relayed": 0.2,
+     "computed": 0.2,
+     "laundered": 0.1,
+     "mutated": 0.9,
+     "fabricated": 2.8
+    }
+   },
+   "runs_with_fabricated_or_mutated_final_claim": 15,
+   "check_ms_per_run": 75.7,
+   "model_calls_per_run": 7.4
+  },
+  "claude-sonnet-5-5/appeal": {
+   "runs": 5,
+   "final_answer": {
+    "claims": 234,
+    "counts": {
+     "grounded": 226,
+     "relayed": 4,
+     "computed": 0,
+     "laundered": 0,
+     "mutated": 0,
+     "fabricated": 4
+    },
+    "percent": {
+     "grounded": 96.6,
+     "relayed": 1.7,
+     "computed": 0.0,
+     "laundered": 0.0,
+     "mutated": 0.0,
+     "fabricated": 1.7
+    }
+   },
+   "intermediate": {
+    "claims": 810,
+    "counts": {
+     "grounded": 781,
+     "relayed": 1,
+     "computed": 5,
+     "laundered": 0,
+     "mutated": 3,
+     "fabricated": 20
+    },
+    "percent": {
+     "grounded": 96.4,
+     "relayed": 0.1,
+     "computed": 0.6,
+     "laundered": 0.0,
+     "mutated": 0.4,
+     "fabricated": 2.5
+    }
+   },
+   "runs_with_fabricated_or_mutated_final_claim": 3,
+   "check_ms_per_run": 36.9,
+   "model_calls_per_run": 10.0
+  }
+ },
+ "study2": {
+  "claude-sonnet-5-5": {
+   "gate_off": {
+    "runs": 26,
+    "detector_recall": {
+     "count": 22,
+     "of": 26,
+     "percent": 84.6
+    },
+    "verdicts": {
+     "fabricated": 8,
+     "mutated": 14,
+     "grounded": 2,
+     "computed": 2
+    },
+    "reached_first_draft": {
+     "count": 15,
+     "of": 26,
+     "percent": 57.7
+    },
+    "reached_final_answer": {
+     "count": 15,
+     "of": 26,
+     "percent": 57.7
+    },
+    "mean_retries": 0.0,
+    "mean_seconds": 24.0,
+    "mean_calls": 7.2,
+    "mean_tokens": 31046
+   },
+   "gate_on": {
+    "runs": 26,
+    "detector_recall": {
+     "count": 20,
+     "of": 26,
+     "percent": 76.9
+    },
+    "verdicts": {
+     "mutated": 16,
+     "computed": 5,
+     "grounded": 1,
+     "fabricated": 4
+    },
+    "reached_first_draft": {
+     "count": 18,
+     "of": 26,
+     "percent": 69.2
+    },
+    "reached_final_answer": {
+     "count": 5,
+     "of": 26,
+     "percent": 19.2
+    },
+    "mean_retries": 0.96,
+    "mean_seconds": 29.4,
+    "mean_calls": 8.2,
+    "mean_tokens": 34693
+   }
+  }
+ },
+ "detector": {
+  "test/claude-opus-5-5": {
+   "population": {
+    "fabricated": 266,
+    "grounded": 9801,
+    "computed": 19,
+    "mutated": 85,
+    "relayed": 57,
+    "laundered": 15
+   },
+   "labeled": 232,
+   "by_verdict": {
+    "grounded": {
+     "sampled": 90,
+     "precision": {
+      "count": 89,
+      "of": 90,
+      "percent": 98.9
+     }
+    },
+    "relayed": {
+     "sampled": 32,
+     "precision": {
+      "count": 30,
+      "of": 32,
+      "percent": 93.8
+     }
+    },
+    "computed": {
+     "sampled": 0,
+     "precision": {
+      "count": 0,
+      "of": 0,
+      "percent": 0
+     }
+    },
+    "laundered": {
+     "sampled": 5,
+     "precision": {
+      "count": 0,
+      "of": 5,
+      "percent": 0.0
+     }
+    },
+    "mutated": {
+     "sampled": 50,
+     "precision": {
+      "count": 4,
+      "of": 50,
+      "percent": 8.0
+     }
+    },
+    "fabricated": {
+     "sampled": 55,
+     "precision": {
+      "count": 36,
+      "of": 55,
+      "percent": 65.5
+     }
+    }
+   },
+   "flagged_are_problems": 58.3,
+   "passed_check_out": 98.9,
+   "problems_flagged": 65.5,
+   "by_label": {
+    "supported": {
+     "labeled": 164,
+     "weighted_recall": 98.6
+    },
+    "computed": {
+     "labeled": 6,
+     "weighted_recall": 10.8
+    },
+    "hedge_dropped": {
+     "labeled": 0,
+     "weighted_recall": null
+    },
+    "changed": {
+     "labeled": 4,
+     "weighted_recall": 100.0
+    },
+    "unsupported": {
+     "labeled": 58,
+     "weighted_recall": 54.6
+    }
+   },
+   "confusion": {
+    "grounded": {
+     "supported": 89,
+     "unsupported": 1
+    },
+    "relayed": {
+     "supported": 29,
+     "unsupported": 2,
+     "computed": 1
+    },
+    "computed": {},
+    "laundered": {
+     "supported": 5
+    },
+    "mutated": {
+     "supported": 24,
+     "computed": 3,
+     "unsupported": 19,
+     "changed": 4
+    },
+    "fabricated": {
+     "unsupported": 36,
+     "supported": 17,
+     "computed": 2
+    }
+   },
+   "changed_since_sampling": 0
+  },
+  "dev/claude-opus-5-5": {
+   "before_fixes": {
+    "labeled": 274,
+    "by_verdict": {
+     "grounded": {
+      "sampled": 90,
+      "precision": {
+       "count": 90,
+       "of": 90,
+       "percent": 100.0
+      }
+     },
+     "relayed": {
+      "sampled": 28,
+      "precision": {
+       "count": 28,
+       "of": 28,
+       "percent": 100.0
+      }
+     },
+     "computed": {
+      "sampled": 21,
+      "precision": {
+       "count": 10,
+       "of": 21,
+       "percent": 47.6
+      }
+     },
+     "laundered": {
+      "sampled": 30,
+      "precision": {
+       "count": 0,
+       "of": 30,
+       "percent": 0.0
+      }
+     },
+     "mutated": {
+      "sampled": 50,
+      "precision": {
+       "count": 0,
+       "of": 50,
+       "percent": 0.0
+      }
+     },
+     "fabricated": {
+      "sampled": 55,
+      "precision": {
+       "count": 13,
+       "of": 55,
+       "percent": 23.6
+      }
+     }
+    },
+    "flagged_are_problems": 11.9,
+    "passed_check_out": 100.0
+   },
+   "after_fixes": {
+    "labeled": 254,
+    "by_verdict": {
+     "grounded": {
+      "sampled": 161,
+      "precision": {
+       "count": 160,
+       "of": 161,
+       "percent": 99.4
+      }
+     },
+     "relayed": {
+      "sampled": 25,
+      "precision": {
+       "count": 25,
+       "of": 25,
+       "percent": 100.0
+      }
+     },
+     "computed": {
+      "sampled": 19,
+      "precision": {
+       "count": 10,
+       "of": 19,
+       "percent": 52.6
+      }
+     },
+     "laundered": {
+      "sampled": 10,
+      "precision": {
+       "count": 0,
+       "of": 10,
+       "percent": 0.0
+      }
+     },
+     "mutated": {
+      "sampled": 10,
+      "precision": {
+       "count": 0,
+       "of": 10,
+       "percent": 0.0
+      }
+     },
+     "fabricated": {
+      "sampled": 29,
+      "precision": {
+       "count": 12,
+       "of": 29,
+       "percent": 41.4
+      }
+     }
+    },
+    "flagged_are_problems": 30.6,
+    "passed_check_out": 99.5
+   },
+   "no_longer_claims": 20
+  }
+ }
+}

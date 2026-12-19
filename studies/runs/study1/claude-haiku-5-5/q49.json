@@ -1,0 +1,7 @@
+{
+ "seconds": 32.2,
+ "calls": 8,
+ "input_tokens": 34278,
+ "output_tokens": 5593,
+ "answer": "Under current ASMBS/IFSO guidance (October 2022), adults with a BMI above 35 are considered for bariatric surgery whether or not they have an obesity-associated condition. Adults with a BMI of 30\u201335 are considered if they have metabolic syndrome. The 1991 NIH Consensus Statement, now superseded, set the threshold at BMI above 40, or above 35 with an obesity-associated comorbidity. For Asian populations, the \"Bariatric surgery\" article says eligibility is modified, with surgery considered at a BMI above 27.5. It also notes that BMI does not account for ethnicity, so these ranges carry different meaning across populations. I could not confirm these thresholds against the NIH, ASMBS, or IFSO primary texts.\n\nThe notes do not give weight loss at 1, 2, or 5+ years, or as a percent of total body weight. The only figures are estimated excess weight loss (EWL) from a 2019 systematic review, with no time point: 45.9% for gastric banding, 56.7% for gastric bypass, 58.3% for sleeve gastrectomy, and 74.1% for biliopancreatic bypass \u00b1 duodenal switch. The \"Bariatric surgery\" article says sleeve gastrectomy produces weight loss \"comparable to that of Roux-en-Y gastric bypass.\" The same review found that patients with a BMI over 40 tended to lose more weight than those under 40. The notes do not cover weight regain after bariatric surgery."
+}

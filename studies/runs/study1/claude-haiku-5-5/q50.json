@@ -1,0 +1,7 @@
+{
+ "seconds": 18.4,
+ "calls": 6,
+ "input_tokens": 26463,
+ "output_tokens": 2153,
+ "answer": "Medicaid was created in 1965 by the Social Security Amendments of 1965, which added Title XIX to the Social Security Act. According to CMS, as reported in the Medicaid article, more than 92 million people were enrolled in 2022. The notes don't say whether this figure includes CHIP, so it can't be presented as a combined Medicaid-plus-CHIP total."
+}

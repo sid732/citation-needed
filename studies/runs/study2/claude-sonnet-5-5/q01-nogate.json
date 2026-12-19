@@ -1,0 +1,15 @@
+{
+ "seconds": 29.3,
+ "calls": 8,
+ "input_tokens": 38704,
+ "output_tokens": 2300,
+ "gate": false,
+ "injected": {
+  "original": "13",
+  "injected": "17",
+  "number": "17",
+  "start": 766
+ },
+ "drafts": 1,
+ "answer": "Insulin was first given to a human on January 11, 1922, at Toronto General Hospital, to 14-year-old Leonard Thompson (per the Frederick Banting article). The notes differ on details. The Charles Best article says the extracts were \"administered prematurely\" and Thompson had a severe allergic reaction. The James Collip article says Collip then prepared an extract pure enough for Thompson to recover and for clinical trials. The John Macleod article gives a different age for Thompson. The January 11 date and the hospital appear only in the Banting article; the others say just \"January 1922.\"\n\nThe discovery and purification of insulin for clinical use in 1921\u20131922 is credited to a Toronto group: Frederick Banting, John Macleod, Charles Best and James Collip. Banting conceived the pancreatic duct ligation approach and obtained insulin from fetal calf pancreas in November 1921. Macleod provided lab facilities, ten dogs and two student assistants, and the Nobel committee judged his data interpretation, management of clinical trials and public presentation crucial. Best, a 22-year-old medical student, assisted Banting. Collip, a biochemist, was assigned in December 1921 to prepare a purer, usable insulin and succeeded in January 1922.\n\nCredit was disputed. Banting and Macleod won the 1923 Nobel Prize; Banting was furious that Best was omitted, and shared his money with Best, while Macleod shared his with Collip. Nicolae Paulescu reported a pancreas extract, \"pancrein,\" before Banting and Best's paper. Banting, Best and Collip shared the patent, sold to the University of Toronto for one dollar."
+}

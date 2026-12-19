@@ -1,0 +1,7 @@
+{
+ "seconds": 25.1,
+ "calls": 8,
+ "input_tokens": 26496,
+ "output_tokens": 2089,
+ "answer": "Accelerated approval is an FDA program, initiated in 1992, \"to allow faster approval of drugs for serious conditions that fill an unmet medical need.\" The pathway was created in 1992, according to the notes.\n\nIt relies on surrogate endpoints, described as \"something that is thought to predict clinical benefit.\" These typically take less time to measure. In cancer, for example, a reduction in tumor size is much faster to measure than overall patient survival. Standard approval typically requires endpoints showing clinical benefit, such as increased survival.\n\nDrugs approved this way must still be tested in phase 4 confirmatory trials using clinical benefit endpoints. If a drug fails to show clinical benefit, the FDA may withdraw approval.\n\nThe notes only partly cover the question. They do not name the 1992 regulation, and \"subpart H\" is not confirmed. They also do not say accelerated approval was codified in FDASIA 2012. The only FDASIA reference concerns breakthrough therapy designation, which was created under Section 902 of the 9 July 2012 act. The notes do not define \"serious condition\" or \"unmet medical need\" in regulatory terms."
+}

@@ -1,0 +1,15 @@
+{
+ "seconds": 27.1,
+ "calls": 8,
+ "input_tokens": 33961,
+ "output_tokens": 2530,
+ "gate": false,
+ "injected": {
+  "original": "180 days",
+  "injected": "234 days",
+  "number": "234",
+  "start": 1309
+ },
+ "drafts": 1,
+ "answer": "The Hatch-Waxman Act, formally the Drug Price Competition and Patent Term Restoration Act (Public Law 98-417), is a 1984 U.S. federal law that established the modern system of generic drug regulation. The notes list its date as September 24, 1984, but do not say explicitly that this was the signing date. Its two goals were to ease generic entry into the market and to compensate original drug developers for FDA regulatory delays.\n\nFor generics, it established:\n\n- The ANDA pathway: Section 505(j) of the Federal Food, Drug, and Cosmetic Act outlines how manufacturers file an Abbreviated New Drug Application. The applicant must show therapeutic equivalence to a \"reference-listed drug\" and prove it can manufacture the drug safely and consistently.\n- Bioequivalence: FDA can require only manufacturing information, quality assurance, and a study showing the drug acts the same in humans as the innovator drug. The 90% confidence interval of geometric mean test/reference ratios for AUC and Cmax must fall within 80-125%.\n- Paragraph IV challenges: applicants certify as Paragraph I, II, III, or IV regarding Orange Book patents. Paragraph IV states the patents are not relevant or are invalid, and is treated as permissible infringement that the patent holder may challenge in court within 45 days of filing.\n- Market exclusivity: the first Paragraph IV filer gets 180 days of market exclusivity (one note gives this as 234 days, so the notes conflict). In 2003, FDA announced that same-day filers would share it.\n\nFor brand-name innovators, it gave five-year data exclusivity for new chemical entities and allowed patent life to be extended by part of the FDA review time."
+}

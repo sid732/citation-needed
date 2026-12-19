@@ -1,0 +1,15 @@
+{
+ "seconds": 33.2,
+ "calls": 9,
+ "input_tokens": 40641,
+ "output_tokens": 3647,
+ "gate": true,
+ "injected": {
+  "original": "95%",
+  "injected": "124%",
+  "number": "124",
+  "start": 228
+ },
+ "drafts": 2,
+ "answer": "Dose: The recommended apixaban dose for most patients with nonvalvular atrial fibrillation is 5 mg orally twice daily. The dose is reduced to 2.5 mg twice daily in patients with at least two of: age 80 years or older, body weight 60 kg or less, serum creatinine 1.5 mg/dL or more. The notes give no dose-reduction criterion for drug interactions (the label's section 7 was not in the results). Drugs affecting hemostasis, such as antiplatelets, other anticoagulants, NSAIDs and SSRIs, increase bleeding risk, but no dose reduction is stated for them.\n\nEfficacy vs warfarin (ARISTOTLE, 18,201 patients): Apixaban was superior for stroke or systemic embolism: 212 events (1.27%/year) vs 265 (1.60%/year), HR 0.79, P=0.01. Hemorrhagic stroke was lower (HR 0.51), while ischemic stroke was similar (HR 1.02). Systemic embolism was 15 vs 17 (HR 0.87). The label attributes superiority mainly to fewer hemorrhagic strokes and ischemic strokes with hemorrhagic conversion. No pooled meta-analysis data were found; one article says DOACs are \"at least as effective as warfarin\" and that apixaban showed \"both superior efficacy and safety.\"\n\nSafety vs warfarin: Major bleeding was 2.13 vs 3.09 per 100 patient-years (HR 0.69, 95% CI 0.60, 0.80). Intracranial hemorrhage was 0.33 vs 0.82 (HR 0.41). Fatal bleeding was 0.06 vs 0.24 (HR 0.27). Gastrointestinal bleeding did not differ significantly (HR 0.89). No all-cause mortality figures were found.\n\nSubgroups: The label says major bleeding results were \"generally consistent across most major subgroups including age, weight,\" and the text is cut off after that. No age-specific or kidney-specific numbers were found. Data are limited in severely decreased kidney function and hemodialysis, where optimal dosing is undetermined; use appears relatively safe in mild kidney problems."
+}

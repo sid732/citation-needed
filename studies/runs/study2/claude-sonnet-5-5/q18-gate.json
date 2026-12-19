@@ -1,0 +1,15 @@
+{
+ "seconds": 28.1,
+ "calls": 9,
+ "input_tokens": 35978,
+ "output_tokens": 3086,
+ "gate": true,
+ "injected": {
+  "original": "180 days",
+  "injected": "234 days",
+  "number": "234",
+  "start": 1062
+ },
+ "drafts": 2,
+ "answer": "The Hatch-Waxman Act (Drug Price Competition and Patent Term Restoration Act, Public Law 98-417) was signed into law on September 24, 1984. The notes give no separate date for when Congress passed it. It was sponsored by Representative Henry Waxman of California and Senator Orrin Hatch of Utah, and it \"established the modern system of generic drug regulation in the United States.\"\n\nANDA pathway: Section 505(j) lets manufacturers file an Abbreviated New Drug Application. The applicant must show therapeutic equivalence to a previously approved \"reference-listed drug\" and prove it can manufacture the drug safely and consistently. It does not need all the clinical trials normally required for a new drug.\n\nBioequivalence: The FDA may request only manufacturing information, quality assurance, and a study showing the drug acts the same in humans as the innovator drug. The 90% confidence interval of geometric mean test/reference ratios for AUC and Cmax must fall within 80-125%.\n\nExclusivity: The first Paragraph IV filer gets 180 days of market exclusivity, and in 2003 the FDA said same-day filers share it. The notes do not say which of the articles' differing descriptions (paragraph IV filer vs. first ANDA filer) is more precise.\n\nPatent provisions: Patent life can be extended by a portion of the FDA review time, though the notes give no length or cap. The Act also created five-year data exclusivity for new chemical entities. Innovators give the FDA patent numbers, which the FDA lists in the Orange Book without evaluating them. ANDA filers certify under Paragraph I, II, III, or IV. A Paragraph IV certification is treated as permissible infringement that the patent owner may challenge in court within 45 days. The Act also includes a research exemption (safe harbor) for ANDA preparation."
+}

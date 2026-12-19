@@ -1,0 +1,15 @@
+{
+ "seconds": 26.4,
+ "calls": 7,
+ "input_tokens": 22037,
+ "output_tokens": 2738,
+ "gate": true,
+ "injected": {
+  "original": "30%",
+  "injected": "39%",
+  "number": "39",
+  "start": 613
+ },
+ "drafts": 2,
+ "answer": "Type 2 diabetes accounts for most cases, roughly 85-95% depending on the source. The International Diabetes Federation estimated nearly 537 million people lived with diabetes worldwide in 2021, \"90-95% of whom have type 2 diabetes,\" while another article says it \"accounts for 85-90% of all cases worldwide.\" The notes give no overall figure for type 1 or other types.\n\nModifiable risk factors:\n- Obesity (BMI greater than 30), with overweight defined as BMI greater than 25\n- Lack of physical activity, believed to cause 7% of cases\n- Poor diet, such as Western Pattern Diet. Sugar-sweetened drinks, saturated and trans fats, and excess white rice raise risk, while polyunsaturated and monounsaturated fats lower it\n- Stress, urbanization, smoking, and lack of sleep\n- Adverse childhood experiences (32% higher likelihood)\n- Side effects of antipsychotics, SSRIs, and SNRIs\n\nExcess body fat is associated with 60-80% of cases in people of European and African descent, and 100% in Pima Indians and Pacific Islanders.\n\nNon-modifiable risk factors:\n- Family history (parent or sibling)\n- Older age\n- Genetic predisposition\n- High-risk ethnic groups (African American, Hispanic, Native American, Asian American, Pacific Islander)\n- History of gestational diabetes, or a baby over 9 lb (4 kg)\n\nFor children, listed factors are ethnicity, family history, a mother with gestational diabetes, and female gender.\n\nThe notes give no specific age cutoff for risk itself, only screening ages such as the ADA's 35 years."
+}

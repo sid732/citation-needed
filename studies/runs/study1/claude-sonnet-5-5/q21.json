@@ -1,0 +1,7 @@
+{
+ "seconds": 19.4,
+ "calls": 6,
+ "input_tokens": 24359,
+ "output_tokens": 1501,
+ "answer": "Efficacy in the trial: By November 2020, the vaccine had met the primary efficacy goals of its phase III trial, which had over 40,000 participants. Interim analysis showed a potential efficacy of 91.3% in preventing symptomatic infection within seven days of a second dose, with no serious safety concerns. The notes do not give the phase 3 trial's efficacy against severe disease or a breakdown by age group. (A separate booster result, 96% against symptomatic Delta disease in October 2021, is not the original trial efficacy.)\n\nFirst US authorization: The notes do not give the date or age group of the FDA's first Emergency Use Authorization for this vaccine. They say only that in December 2020 the FDA's VRBPAC voted to recommend an EUA, which is a recommendation rather than the grant itself, and no day is given. The UK was the first country to authorize it on an emergency basis, in December 2020. On 23 August 2021, it became the first COVID-19 vaccine approved by the FDA, which is a full approval rather than the EUA."
+}

@@ -4,7 +4,15 @@ Trace every claim in a LangGraph multi-agent run back to the tool result it came
 
 In a multi-agent run, one agent's guess can become the next agent's fact. citation-needed follows each number, date, code and name through the handoffs and reports where it first appeared. A claim that no tool result supports gets `[citation needed]`.
 
-**Status:** early development, not on PyPI yet. Recording a run, checking it, the HTML report and the gate work. The measured results are still to come. [docs/design.md](docs/design.md) describes what v0.1 will do and how it will be measured.
+**Status:** version 0.1.0. The numbers under [Results](#results) come from real runs. [docs/design.md](https://github.com/sid732/citation-needed/blob/main/docs/design.md) describes the design and how it was measured.
+
+## Install
+
+```sh
+pip install citation-needed
+```
+
+It needs Python 3.11 or later.
 
 ## Usage
 
@@ -81,9 +89,41 @@ checks = check_trace(trace, judge=ModelJudge(chat_model))
 
 The model sees the five source sentences that share the most words with the claim and names the one that supports it, if any. At most 20 claims per trace go to the model, and the report marks the ones it settled.
 
+## Results
+
+Measured on December 18, 2026, on two LangGraph graphs with Claude Haiku 5.5 and Claude Sonnet 5.5 as the agents: a research graph (a lead agent, researcher subagents and a writer) answering 50 questions from a closed corpus of 318 public health pages, and the appeal demo below. The method and every table are in [studies/README.md](https://github.com/sid732/citation-needed/blob/main/studies/README.md) and [studies/RESULTS.md](https://github.com/sid732/citation-needed/blob/main/studies/RESULTS.md).
+
+**How often claims break.** In the research graph's final answers, 2.6% of claims were flagged on both models (out of 1,151 claims from Haiku and 1,451 from Sonnet), and 15 of 50 answers from each model had a fabricated or mutated claim. In the appeal letters, 0.9% (Haiku) and 1.7% (Sonnet) of claims were flagged.
+
+**Injected errors.** On 30 questions with Sonnet, one number that a researcher copied from its search results was raised in its notes before the writer saw them. 26 runs in each arm had a number to change.
+
+| | Gate off | Gate on |
+|---|---|---|
+| Changed number in the final answer | 15 of 26 runs | 5 of 26 runs |
+| Times the writer was sent back, per run | 0 | 0.96 |
+| Seconds per run | 24.0 | 29.4 |
+| Model calls per run | 7.2 | 8.2 |
+| Tokens per run | 31,046 | 34,693 |
+
+The detector flagged the changed number in 42 of the 52 runs.
+
+**Detector accuracy.** Claude Opus 5.5 labeled 232 sampled claims against each run's sources without seeing the verdicts. These are model labels, not human ones. Weighted back to all 10,243 claims in the runs:
+
+- 98.9% of the claims the tool passes check out.
+- 58% of the claims it flags are real problems.
+- It flags 66% of the claims the labels call problems.
+
+Checking a run takes 35 to 73 ms and makes no model calls.
+
+**Known gaps.**
+
+- Mutated is the weakest verdict: 4 of 50 sampled mutated claims were changed copies. Many of the rest had no source at all, so the flag was right and the reason wrong (the acronym "EMPA" read as a misspelling of "EMA"). Others paired a small count with an unrelated number as a scale error ("three searches" and "300 mg/g").
+- Counts of listed items ("four orders") read as fabricated, and a year in a claim about what the sources leave out ("no figures for 2025") can read as fabricated or mutated.
+- A first round of labels showed most flags were wrong at the time. The fixes are in this release, and the numbers above come from a second sample drawn after them.
+
 ## Demo
 
-[examples/appeal](examples/appeal) is a LangGraph graph that writes an appeal for a denied insurance claim, using a synthetic patient record and a public coverage policy, with the gate in front of the letter.
+[examples/appeal](https://github.com/sid732/citation-needed/tree/main/examples/appeal) is a LangGraph graph that writes an appeal for a denied insurance claim, using a synthetic patient record and a public coverage policy, with the gate in front of the letter.
 
 ## Development
 
@@ -97,8 +137,8 @@ uv run mypy
 uv run pytest
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the branch and pull request flow.
+See [CONTRIBUTING.md](https://github.com/sid732/citation-needed/blob/main/CONTRIBUTING.md) for the branch and pull request flow.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/sid732/citation-needed/blob/main/LICENSE)

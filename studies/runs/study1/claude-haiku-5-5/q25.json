@@ -1,0 +1,7 @@
+{
+ "seconds": 28.8,
+ "calls": 6,
+ "input_tokens": 26124,
+ "output_tokens": 5835,
+ "answer": "The boxed warning is titled \"WARNING: RISK OF THYROID C-CELL TUMORS.\"\n\nFor liraglutide, the label says it \"causes dose-dependent and treatment-duration-dependent thyroid C-cell tumors at clinically relevant exposures in both genders of rats and mice.\" It is unknown whether liraglutide injection causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans, as the human relevance of liraglutide-induced rodent thyroid C-cell tumors has not been determined. Liraglutide injection is contraindicated in patients with a personal or family history of MTC and in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2).\n\nFor semaglutide (Ozempic), the label says that in rodents, semaglutide causes dose-dependent and treatment-duration-dependent thyroid C-cell tumors at clinically relevant exposures. It is unknown whether OZEMPIC causes thyroid C-cell tumors, including MTC, in humans, as human relevance of semaglutide-induced rodent thyroid C-cell tumors has not been determined. OZEMPIC is contraindicated in patients with a personal or family history of MTC or in patients with MEN 2.\n\nThe notes did not include the Wegovy, Victoza, or Saxenda labels, so their wording may differ."
+}

@@ -1,0 +1,7 @@
+{
+ "seconds": 24.6,
+ "calls": 6,
+ "input_tokens": 20707,
+ "output_tokens": 4469,
+ "answer": "A continuous glucose monitor uses a disposable sensor placed just under the skin, in the subcutaneous tissue, where its filament is inserted. Early patches were worn on the back of the upper arm or the side of the torso. The sensor measures glucose in interstitial fluid. Its levels track blood glucose with a lag of a few minutes, reported as about 5 minutes.\n\nMost CGMs are electrochemical and use an enzymatic reaction with glucose. The current generated, on the nanoampere scale, is directly proportional to local glucose concentration. In the enzyme step, glucose oxidase converts glucose to gluconolactone and H2O2.\n\nSome systems are factory calibrated. Others are calibrated at activation or periodically with fingerstick readings to set the baseline and correct drift. Drift can come from reduced oxygen supply as tissue encapsulates the sensor. The sensor transmits data wirelessly to a paired device. Early systems used a handheld receiver, and modern sensors use Bluetooth to a smartphone app.\n\nThe first CGM system was approved by the FDA in 1999. It was the first iteration of the Medtronic MiniMed, which took glucose readings every ten seconds, with averages reported every five minutes, and sensors could be worn for up to 72 hours. The notes don't give a month or a model name beyond \"MiniMed.\"\n\nSeparately, the FreeStyle Libre, approved in September 2017, was the first CGM not requiring fingerstick calibration."
+}

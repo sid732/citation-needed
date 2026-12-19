@@ -1,0 +1,15 @@
+{
+ "seconds": 28.2,
+ "calls": 8,
+ "input_tokens": 25328,
+ "output_tokens": 2362,
+ "gate": true,
+ "injected": {
+  "original": "5.7",
+  "injected": "7.4",
+  "number": "7.4",
+  "start": 132
+ },
+ "drafts": 1,
+ "answer": "Diabetes diagnosis: The ADA recommends diagnosing diabetes at a glycated hemoglobin (HbA1c) of at or above 48 mmol/mol (6.5%). The 2010 ADA Standards of Medical Care in Diabetes added HbA1c \u2265 48 mmol/mol (\u22656.5 DCCT %) as another diagnostic criterion. The NIDDK \"A1C\" article words it slightly differently, as type 2 diabetes being \"above 6.5%.\"\n\nPrediabetes: The range is an A1C of 5.7% to 6.4% (38.9 to 46.4 mmol/mol). The \"Prediabetes\" article says levels above these limits would justify a diabetes diagnosis. The NIDDK gives the same range and says a normal A1C is below 5.7%. The notes do not explicitly attribute the 5.7-6.4% range to the ADA or other organizations by name.\n\nCaveats: The notes give WHO criteria only in terms of glucose, not A1C. They also do not say how an A1C diagnosis is confirmed, such as whether a repeat test is required. A1C may not accurately represent blood glucose levels and should not be used in iron-deficiency anemia, vitamin B12 and folate deficiency, pregnancy, hemolytic anemia, an enlarged spleen, and end-stage kidney failure. The notes do not say how much these conditions shift A1C relative to the cutoffs."
+}

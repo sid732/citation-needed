@@ -1,0 +1,7 @@
+{
+ "seconds": 34.9,
+ "calls": 8,
+ "input_tokens": 34791,
+ "output_tokens": 6695,
+ "answer": "Lecanemab is a humanized monoclonal antibody sold as Leqembi, jointly developed by Eisai, Biogen, and BioArctic. The FDA label describes it as a recombinant humanized IgG1 antibody directed against aggregated soluble and insoluble forms of amyloid beta. It is indicated for Alzheimer's disease in patients with mild cognitive impairment or mild dementia.\n\nThe FDA approved lecanemab in January 2023 under accelerated approval and converted it to traditional approval in July 2023.\n\nThe safety concern is amyloid-related imaging abnormalities (ARIA). ARIA usually occurs early in treatment and is usually asymptomatic, though serious and life-threatening events, including seizure, can occur, and ARIA can be fatal. ARIA-E appears on MRI as brain edema or sulcal effusions, and ARIA-H includes microhemorrhage and superficial siderosis."
+}

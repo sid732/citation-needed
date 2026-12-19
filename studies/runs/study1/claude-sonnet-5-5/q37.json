@@ -1,0 +1,7 @@
+{
+ "seconds": 22.0,
+ "calls": 8,
+ "input_tokens": 21412,
+ "output_tokens": 1711,
+ "answer": "FHIR (Fast Healthcare Interoperability Resources) is a technical standard for health information exchange. It describes data formats and elements, known as \"resources,\" and an API for exchanging electronic health records (EHR). It is designed for a wide range of settings and health care information systems. Its goals include facilitating interoperability between legacy systems, making health care information easier to provide to providers and individuals on devices from computers to tablets to cell phones, and letting third-party developers build medical applications that integrate easily into existing systems.\n\nFHIR builds on HL7 version 2.x and 3.x but is easier to implement because it uses a modern web-based API suite, including a REST protocol, and a choice of JSON, XML or RDF for data representation. It is implemented on top of HTTPS.\n\nPublisher: HL7 International develops and publishes FHIR. Reference implementations also come from HL7 in a variety of languages.\n\nFirst release: The notes do not say. The excerpts contain no date for FHIR's first release or initial draft publication, nor for later milestone versions such as DSTU or normative releases. The only version-related details are indirect: Brazil's National Health Data Network, started in 2020, uses \"HL7 FHIR r4,\" and other dates in the notes concern adoption rather than releases. Answering this would require the article's history or release section."
+}

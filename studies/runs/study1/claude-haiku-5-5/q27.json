@@ -1,0 +1,7 @@
+{
+ "seconds": 20.7,
+ "calls": 6,
+ "input_tokens": 21595,
+ "output_tokens": 3360,
+ "answer": "Alexander Fleming discovered penicillin in 1928. The \"Penicillin\" article says it was \"discovered in 1928 by the Scottish physician Alexander Fleming as a crude extract of P. rubens.\" Fleming presented the discovery on 13 February 1929 and published it in 1929 in the British Journal of Experimental Pathology.\n\nThe notes don't give a single start date for mass production. They give these points:\n\n1942: After the Oxford team produced pure penicillin as yellow powder by mid-1942, Allison informed the British Ministry of Health of the need for mass production. Sir Cecil Weir, Director General of Equipment, called a War Cabinet meeting on 28 September 1942.\n\n1943: The Penicillin Committee was created on 5 April 1943, chaired by Weir. Its goals were rapid large-scale production with American companies and supply to Allied armed forces.\n\n1944: By D-Day, enough penicillin had been produced to treat all Allied wounded.\n\n1945: The Oxford team developed methods for mass production and distribution.\n\nLeaders: Howard Florey and Ernst Chain led the Oxford research to mass-produce penicillin, with support from British and US military projects during World War II. Norman Heatley contributed a key extraction method.\n\nThe notes don't name Pfizer or describe its penicillin work."
+}

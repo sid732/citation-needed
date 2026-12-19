@@ -1,0 +1,15 @@
+{
+ "seconds": 29.6,
+ "calls": 9,
+ "input_tokens": 29827,
+ "output_tokens": 2990,
+ "gate": true,
+ "injected": {
+  "original": "107 people",
+  "injected": "139 people",
+  "number": "139",
+  "start": 236
+ },
+ "drafts": 2,
+ "answer": "In 1937, the S. E. Massengill Company sold Elixir Sulfanilamide, an oral sulfanilamide (sulfonamide antibiotic) preparation. Its chief pharmacist and chemist, Harold Watkins, mixed raspberry flavoring into the powdered drug and dissolved it in diethylene glycol (DEG), which is poisonous to humans and other mammals. He did not know this. Medical journal studies had said DEG could cause kidney damage or failure, but its toxicity was not widely known. Animal testing was not required by law, and Massengill did none. Executives admitted their testing only examined appearance, flavor, and fragrance. Sales began in September 1937.\n\nBy October 11, the American Medical Association had received a report of several deaths. The FDA was notified and conducted an extensive search to recover the distributed medicine. Frances Oldham Kelsey assisted on a research project that verified the DEG solvent caused the fatal effects.\n\nDeath toll: the poisoning is believed to have killed 107 people, and another passage says at least 100 deaths were blamed on it. The Federal Food, Drug, and Cosmetic Act article says \"more than 100 patients\" died.\n\nMassengill paid a minimum fine under the 1906 Pure Food and Drugs Act, which barred calling a preparation an \"elixir\" if it contained no ethanol. Watkins died by suicide while awaiting trial.\n\nPublic outrage led to the 1938 Federal Food, Drug, and Cosmetic Act. It required companies to perform animal safety tests on new drugs and submit the data to the FDA before marketing, and it significantly increased the FDA's powers to regulate drugs."
+}

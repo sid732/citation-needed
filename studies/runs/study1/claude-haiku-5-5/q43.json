@@ -1,0 +1,7 @@
+{
+ "seconds": 23.4,
+ "calls": 6,
+ "input_tokens": 19441,
+ "output_tokens": 4180,
+ "answer": "Finerenone (Kerendia) is indicated in the U.S. for three conditions:\n1. Reducing the risk of sustained eGFR decline, end-stage kidney disease, cardiovascular death, non-fatal myocardial infarction, and heart failure hospitalization in adults with chronic kidney disease (CKD) associated with type 2 diabetes.\n2. Reducing urinary albumin-to-creatinine ratio in adults with CKD associated with type 1 diabetes.\n3. Reducing the risk of cardiovascular death, heart failure hospitalization, and urgent heart failure visits in adults with heart failure and LVEF \u226540%.\n\nThe EU indication is narrower: treatment of CKD associated with type 2 diabetes in adults.\n\nThe FDA approved finerenone for medical use in the United States in July 2021. The notes do not say which indications were included in that original approval, and they give no dates for the type 1 diabetes or heart failure indications. The CHMP adopted a positive opinion in December 2021, and finerenone was approved for medical use in the EU in February 2022, for CKD associated with type 2 diabetes in adults."
+}

@@ -1,0 +1,7 @@
+{
+ "seconds": 25.2,
+ "calls": 6,
+ "input_tokens": 21502,
+ "output_tokens": 4467,
+ "answer": "The Orphan Drug Act of 1983 offers drug makers these incentives:\n- Seven-year market exclusivity, beginning at FDA approval and independent of patent status. A competitor seeking to market a drug for the same indication must prove it is therapeutically superior.\n- Tax credits equal to half of development costs. These were later changed to a fifteen-year carry-forward and a three-year carry-back applicable in profitable years.\n- Grants for drug development.\n- Fast-track approvals for drugs indicated for rare diseases.\n- Expanded access to the Investigational New Drug Program.\n- User fee waivers. The law was later amended to waive user fees charged under PDUFA.\n\nOrphan designation means only that the sponsor qualifies for benefits such as market exclusivity and reduced taxes. It does not indicate that the drug is safe, effective, or legal to market. Trial requirements are also eased; for example, a phase III trial need not enroll 1,000 patients.\n\nIn the US, a rare disease is one affecting fewer than 200,000 people. Under the Act, drugs, vaccines, and diagnostic agents qualify for orphan status if they are intended to treat a disease affecting less than 200,000 American citizens. President Ronald Reagan signed the Act into law on 4 January 1983."
+}

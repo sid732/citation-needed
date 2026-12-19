@@ -1,0 +1,15 @@
+{
+ "seconds": 20.0,
+ "calls": 6,
+ "input_tokens": 24298,
+ "output_tokens": 1855,
+ "gate": false,
+ "injected": {
+  "original": "6-phosphatase",
+  "injected": "8-phosphatase",
+  "number": "8",
+  "start": 746
+ },
+ "drafts": 1,
+ "answer": "Metformin's molecular mechanism is \"not completely understood,\" but several mechanisms are proposed:\n\n- Reduced liver glucose production: The average person with type 2 diabetes has three times the normal rate of gluconeogenesis, and metformin reduces this by over one-third. Proposed routes include mitochondrial complex I inhibition and complex IV\u2013mediated inhibition of GPD2. It also inhibits cAMP production, blocking glucagon's action and lowering fasting glucose.\n- AMPK activation: AMPK was required for the inhibitory effect on liver glucose production, via increased small heterodimer partner, which suppresses PEPCK and glucose 8-phosphatase expression. However, the article says AMPK likely has a modest overall effect and is not likely to directly decrease hepatic gluconeogenesis, and some actions are AMPK-independent.\n- Insulin sensitivity and peripheral uptake: Metformin increases insulin sensitivity, enhances peripheral glucose uptake (phosphorylation of GLUT4 enhancer factor), and may improve insulin binding to its receptors. AMPK in skeletal muscle drives GLUT4 deployment and insulin-independent uptake.\n- Gut: It decreases glucose absorption from the gastrointestinal tract. It shifts faecal microbial communities in diabetic mice, possibly via GLP-1 secretion, and increases bacterial agmatine production, though the relative importance is uncertain.\n- Other: an anorexiant effect, decreasing caloric intake.\n\nUS availability: Metformin was approved in Canada in 1972 but \"did not receive approval by the U.S. Food and Drug Administration (FDA) for type 2 diabetes until 1994.\" The notes give no month or day for the approval. Glucophage, produced under license by Bristol-Myers Squibb, was the first branded formulation of metformin marketed in the U.S., beginning on 3 March 1995."
+}

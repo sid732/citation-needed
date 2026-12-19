@@ -1,0 +1,15 @@
+{
+ "seconds": 17.7,
+ "calls": 6,
+ "input_tokens": 20441,
+ "output_tokens": 1693,
+ "gate": false,
+ "injected": {
+  "original": "10.4 million globally",
+  "injected": "13.5 million globally",
+  "number": "13.5",
+  "start": 286
+ },
+ "drafts": 1,
+ "answer": "Hypertension is high blood pressure. According to the notes, it is present when resting blood pressure is \"persistently at or above 130/80 (stage 1) or 140/90 (stage 2) mmHg.\" Normal is under 120/80 mmHg, and elevated is 120\u2013129 systolic with diastolic under 80. The article does not say which guideline uses which cutoff. Diagnosis requires elevated measurements on at least two separate occasions, and thresholds differ for office, home and ambulatory readings. In pregnancy, two readings taken six hours apart of greater than 140/90 mmHg are diagnostic. The notes give no ESC/ESH diagnostic thresholds and do not name the ACC/AHA 2017 guideline. The 2025 American Heart Association guidelines recommend medication for average blood pressure of 140/90 mmHg or higher, or at 130/80 mmHg or higher with a 10-year cardiovascular risk of 7.5% or more.\n\nOn prevalence, the \"Hypertension\" article says high blood pressure affects 33% of the population globally, and about half of people with it do not know they have it. It says that in 2019 high blood pressure was believed to have been a factor in 19% of all deaths (13.5 million globally). That 33% figure is not attributed to WHO in the text provided.\n\nThe notes give no prevalence figure for hypertension among US adults, and no CDC or WHO statistic by name. The 38% US adult figure in the \"Prediabetes\" article concerns prediabetes, not hypertension."
+}

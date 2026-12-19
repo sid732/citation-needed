@@ -1,0 +1,15 @@
+{
+ "seconds": 22.4,
+ "calls": 6,
+ "input_tokens": 25084,
+ "output_tokens": 1486,
+ "gate": false,
+ "injected": {
+  "original": "2 mg",
+  "injected": "3 mg",
+  "number": "3",
+  "start": 39
+ },
+ "drafts": 1,
+ "answer": "The notes do not give the date of the FDA's first approval of semaglutide (Ozempic). None of the sources states it, and a search for \"Ozempic type 2 diabetes approval 2017\" returned no document with an approval date, so I can't confirm it. The notes show only that type 2 diabetes glycemic control is the core indication in these sources, though they don't confirm it was the initial one.\n\nFor the highest weekly dose, the notes conflict with themselves. One line says the highest recommended weekly dose is 3 mg once weekly. However, the Ozempic label, section 2.2 \"Recommended Dosage,\" is quoted as saying \"The maximum recommended dosage is 2 mg once weekly.\" The rest of the notes support 2 mg: the titration path runs 0.25 mg, 0.5 mg, 1 mg, then 2 mg, the maintenance dosages are 0.5 mg, 1 mg, or 2 mg once weekly, and the \"Dosage forms and strengths\" section lists a 2 mg dose per injection from the 8 mg/3 mL pen. The 3 mg figure is not supported anywhere else, so the answer is 2 mg once weekly, going by the label quote.\n\nThe notes give no effective date for the label, so I can't confirm it is the latest version."
+}

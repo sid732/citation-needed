@@ -1,0 +1,7 @@
+{
+ "seconds": 31.7,
+ "calls": 8,
+ "input_tokens": 30584,
+ "output_tokens": 5694,
+ "answer": "MRSA is a group of *Staphylococcus aureus* strains resistant to \u03b2-lactam antibiotics such as methicillin, oxacillin, and cephalosporins. Strains that are not resistant are called methicillin-susceptible *S. aureus* (MSSA).\n\nMy notes do not give the number of MRSA infections per year, either in the United States or globally.\n\nFor deaths, the \"Methicillin-resistant Staphylococcus aureus\" article says MRSA \"caused more than 100,000 deaths worldwide attributable to antimicrobial resistance in 2019.\" This is an antimicrobial resistance (AMR) attributable figure, not a total count of MRSA deaths. The notes give no annual US death count for MRSA.\n\nThe notes also distinguish deaths \"attributable\" or \"directly responsible\" to AMR from deaths \"associated\" with resistant infections, but they do not explain how either is calculated."
+}
