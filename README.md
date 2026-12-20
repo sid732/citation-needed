@@ -116,7 +116,7 @@ The detector flagged the changed number in 42 of the 52 runs.
 - 58% of the claims it flags are real problems.
 - It flags 66% of the claims the labels call problems.
 
-Checking a run takes 35 to 73 ms and makes no model calls.
+Checking a run takes 36 to 76 ms and makes no model calls.
 
 **Known gaps.**
 
